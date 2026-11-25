@@ -1,0 +1,17 @@
+{
+  "short_name": "AnimDraft",
+  "name": "AnimDraft AI - Next-Gen AI 2D Animation & Cinema Studio",
+  "description": "Create stunning 2D animations, consistent characters, and cinematic film storyboards with AI.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/dashboard",
+  "background_color": "#0d0e12",
+  "theme_color": "#0d0e12",
+  "display": "standalone",
+  "orientation": "any"
+}
