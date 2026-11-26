@@ -12,7 +12,7 @@ export default function GalleryPage() {
       title: 'Neon Cyberpunk Detective',
       prompt: 'gritty neo-tokyo cyberpunk detective walking under neon rain, cinematic lighting, 8k render, octane render, detailed trenchcoat',
       category: 'Sci-Fi',
-      image: 'https://assets.autodraft.kr/templates/aesthetic_anime.webp',
+      image: '/assets/backgrounds/CM2000348/templates/1.webp',
       author: 'StudioKitsune',
       aspectRatio: '16/9'
     },
@@ -21,7 +21,7 @@ export default function GalleryPage() {
       title: 'Cozy Ghibli Teahouse',
       prompt: 'charming Japanese teahouse surrounded by cherry blossoms, soft afternoon light, watercolor anime aesthetic, studio ghibli inspired',
       category: 'Anime',
-      image: 'https://assets.autodraft.kr/templates/painting_anime.webp',
+      image: '/assets/backgrounds/CM2000344/templates/1.webp',
       author: 'AnimaCraft',
       aspectRatio: '4/3'
     },
@@ -30,7 +30,7 @@ export default function GalleryPage() {
       title: 'Saturday Morning Cartoon Hero',
       prompt: 'energetic cartoon boy hero with red cape striking heroic pose on rooftop, bold outlines, expressive eyes, vibrant retro colors',
       category: 'Cartoons',
-      image: 'https://assets.autodraft.kr/templates/kids_animation.webp',
+      image: '/assets/backgrounds/CM2000346/templates/1.webp',
       author: 'PixelVibe',
       aspectRatio: '1/1'
     },
@@ -39,7 +39,7 @@ export default function GalleryPage() {
       title: 'Haunted Victorian Manor',
       prompt: 'gloomy gothic Victorian mansion atop foggy hill, moonlight breaking through dark clouds, bats flying, comic horror style',
       category: 'Comics',
-      image: 'https://assets.autodraft.kr/templates/thriller_and_horror.webp',
+      image: '/assets/backgrounds/CM2000347/templates/1.webp',
       author: 'DarkTales',
       aspectRatio: '16/9'
     },
@@ -48,7 +48,7 @@ export default function GalleryPage() {
       title: 'Cute Forest Creatures',
       prompt: 'adorable woodland creatures gathering around glowing mushroom campfire, magical fantasy forest, soft 3D stylized cartoon',
       category: 'Kids',
-      image: 'https://assets.autodraft.kr/templates/cartoon_backgrounds.webp',
+      image: '/assets/backgrounds/CM2000342/templates/1.webp',
       author: 'StoryTimeKids',
       aspectRatio: '4/3'
     },
@@ -57,7 +57,7 @@ export default function GalleryPage() {
       title: 'Webtoon Action Stunt',
       prompt: 'martial arts protagonist executing mid-air high kick with motion streaks, Korean webtoon manhwa action panel style, dynamic angle',
       category: 'Webtoon',
-      image: 'https://assets.autodraft.kr/templates/webtoon_3d.webp',
+      image: '/assets/backgrounds/CM2000343/templates/1.webp',
       author: 'ManhwaArt',
       aspectRatio: '16/9'
     },
@@ -66,7 +66,7 @@ export default function GalleryPage() {
       title: 'Ancient Village Market',
       prompt: 'bustling medieval village marketplace with wooden stalls, cobblestone paths, warm sunset lighting, detailed concept art',
       category: 'Fantasy',
-      image: 'https://assets.autodraft.kr/templates/village_backgrounds.webp',
+      image: '/assets/backgrounds/CM2000349/templates/1.webp',
       author: 'WorldBuilder',
       aspectRatio: '16/9'
     },
@@ -75,7 +75,7 @@ export default function GalleryPage() {
       title: 'Western Animation Detective',
       prompt: 'humorous detective with oversized magnifying glass searching for clues in classic 90s western cartoon animation style',
       category: 'Cartoons',
-      image: 'https://assets.autodraft.kr/templates/western_animation.webp',
+      image: '/assets/backgrounds/CM2000345/templates/1.webp',
       author: 'CartoonWorks',
       aspectRatio: '4/3'
     }

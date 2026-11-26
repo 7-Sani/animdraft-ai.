@@ -53,13 +53,14 @@ export default function EditorHeader({
 
   return (
     <header className="atd-editor-header" style={{
-      height: '56px',
+      height: '52px',
       backgroundColor: '#111215',
       borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '0 16px',
+      padding: '0 14px',
+      gap: '12px',
       zIndex: 50,
       userSelect: 'none',
       flexShrink: 0,
@@ -68,33 +69,14 @@ export default function EditorHeader({
       boxSizing: 'border-box'
     }}>
       {/* Left: Navigation, Title & Undo/Redo */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-        <Link 
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flexShrink: 1 }}>
+        <Link
           to="/"
           title="Back to Dashboard"
-          style={{
-            width: '32px',
-            height: '32px',
-            borderRadius: '8px',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'rgba(255, 255, 255, 0.7)',
-            textDecoration: 'none',
-            transition: 'all 0.15s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
-            e.currentTarget.style.color = '#fff';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-            e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)';
-          }}
+          className="atd-btn-tool atd-btn-icon"
+          style={{ textDecoration: 'none' }}
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} />
         </Link>
 
         {/* Brand Icon */}
@@ -106,13 +88,13 @@ export default function EditorHeader({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 0 12px rgba(66, 133, 244, 0.4)'
+          flexShrink: 0
         }}>
-          <Sparkles size={15} color="#fff" />
+          <Sparkles size={14} color="#fff" />
         </div>
 
         {/* Project Title Editor */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
           {isEditingTitle ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               <input
@@ -122,42 +104,48 @@ export default function EditorHeader({
                 onKeyDown={(e) => e.key === 'Enter' && handleTitleSubmit()}
                 autoFocus
                 style={{
-                  backgroundColor: 'rgba(0,0,0,0.5)',
+                  height: '28px',
+                  backgroundColor: 'rgba(0,0,0,0.45)',
                   border: '1px solid #4285F4',
                   borderRadius: '6px',
-                  padding: '3px 8px',
+                  padding: '0 8px',
                   color: '#fff',
-                  fontSize: '0.85rem',
-                  fontWeight: 700,
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
                   outline: 'none'
                 }}
               />
               <button
                 type="button"
                 onClick={handleTitleSubmit}
-                style={{
-                  padding: '4px',
-                  borderRadius: '6px',
-                  backgroundColor: '#4285F4',
-                  border: 'none',
-                  color: '#fff',
-                  cursor: 'pointer'
-                }}
+                className="atd-btn-tool is-primary"
+                style={{ height: '28px', padding: '0 8px' }}
               >
                 <Check size={13} />
               </button>
             </div>
           ) : (
-            <div 
+            <button
+              type="button"
               onClick={() => setIsEditingTitle(true)}
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                cursor: 'pointer',
+                background: 'transparent',
+                border: 'none',
+                padding: '4px 6px',
+                borderRadius: '6px',
+                minWidth: 0
+              }}
               title="Click to rename project"
             >
-              <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#fff', maxWidth: '90px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f3f4f6', maxWidth: '165px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {projectTitle}
               </span>
-              <PenLine size={13} color="rgba(255,255,255,0.4)" />
-            </div>
+              <PenLine size={12} color="rgba(255,255,255,0.4)" style={{ flexShrink: 0 }} />
+            </button>
           )}
 
           {/* AutoDraft Saved Indicator */}
@@ -165,73 +153,57 @@ export default function EditorHeader({
             display: 'flex',
             alignItems: 'center',
             gap: '5px',
-            padding: '2px 8px',
-            borderRadius: '12px',
-            backgroundColor: 'rgba(74, 222, 128, 0.1)',
-            border: '1px solid rgba(74, 222, 128, 0.25)',
+            padding: '0 8px',
+            height: '22px',
+            borderRadius: '999px',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            border: '1px solid rgba(16, 185, 129, 0.25)',
             fontSize: '0.65rem',
-            color: '#4ade80',
-            fontWeight: 700
+            color: '#34d399',
+            fontWeight: 700,
+            whiteSpace: 'nowrap',
+            flexShrink: 0
           }}>
-            <div style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#4ade80' }} />
+            <div style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#34d399' }} />
             <span>Saved</span>
           </div>
         </div>
 
-        <div className="atd-hide-mobile" style={{ width: '1px', height: '20px', backgroundColor: 'rgba(255, 255, 255, 0.08)' }} />
+        <div className="atd-hide-mobile" style={{ width: '1px', height: '18px', backgroundColor: 'rgba(255, 255, 255, 0.08)', flexShrink: 0 }} />
 
         {/* Undo / Redo */}
-        <div className="atd-hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+        <div className="atd-hide-mobile atd-seg-group" style={{ gap: '2px', flexShrink: 0 }}>
           <button
             type="button"
             title="Undo (Ctrl+Z)"
             onClick={onUndo}
             disabled={!canUndo}
-            style={{
-              padding: '6px',
-              borderRadius: '6px',
-              backgroundColor: 'transparent',
-              border: 'none',
-              color: canUndo ? 'rgba(255, 255, 255, 0.7)' : 'rgba(255, 255, 255, 0.25)',
-              cursor: canUndo ? 'pointer' : 'not-allowed'
-            }}
+            className="atd-seg-btn"
+            style={{ width: '28px', padding: 0, justifyContent: 'center' }}
           >
-            <RotateCcw size={14} />
+            <RotateCcw size={13} />
           </button>
           <button
             type="button"
             title="Redo (Ctrl+Y)"
             onClick={onRedo}
             disabled={!canRedo}
-            style={{
-              padding: '6px',
-              borderRadius: '6px',
-              backgroundColor: 'transparent',
-              border: 'none',
-              color: canRedo ? 'rgba(255, 255, 255, 0.7)' : 'rgba(255, 255, 255, 0.25)',
-              cursor: canRedo ? 'pointer' : 'not-allowed'
-            }}
+            className="atd-seg-btn"
+            style={{ width: '28px', padding: 0, justifyContent: 'center' }}
           >
-            <RotateCw size={14} />
+            <RotateCw size={13} />
           </button>
         </div>
       </div>
 
-      {/* Center: Aspect Ratio & Mode Switcher or Stepper */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+      {/* Center: Aspect Ratio, Zoom & Mode Switcher */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
         {children ? (
           children
         ) : (
           <>
             {/* Aspect Ratio Switcher */}
-            <div className="atd-hide-mobile" style={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '8px',
-              padding: '2px'
-            }}>
+            <div className="atd-hide-mobile atd-seg-group">
               {['16:9', '9:16', '1:1'].map((ratio) => {
                 const isSelected = aspectRatio === ratio;
                 return (
@@ -239,17 +211,8 @@ export default function EditorHeader({
                     key={ratio}
                     type="button"
                     onClick={() => onAspectRatioChange && onAspectRatioChange(ratio)}
-                    style={{
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      backgroundColor: isSelected ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                      border: isSelected ? '1px solid rgba(66, 133, 244, 0.4)' : '1px solid transparent',
-                      color: isSelected ? '#60a5fa' : 'rgba(255, 255, 255, 0.6)',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      transition: 'all 0.15s ease'
-                    }}
+                    className={`atd-seg-btn ${isSelected ? 'is-selected' : ''}`}
+                    style={{ padding: '0 8px' }}
                   >
                     {ratio}
                   </button>
@@ -258,31 +221,25 @@ export default function EditorHeader({
             </div>
 
             {/* Zoom Controls */}
-            <div className="atd-hide-mobile" style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              backgroundColor: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '8px',
-              padding: '2px 6px'
-            }}>
+            <div className="atd-hide-mobile atd-seg-group" style={{ gap: '2px' }}>
               <button
                 type="button"
                 onClick={onZoomOut}
                 title="Zoom Out"
-                style={{ padding: '4px', background: 'none', border: 'none', color: 'rgba(255,255,255,0.6)', cursor: 'pointer' }}
+                className="atd-seg-btn"
+                style={{ width: '26px', padding: 0, justifyContent: 'center' }}
               >
                 <ZoomOut size={13} />
               </button>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, minWidth: '38px', textAlign: 'center' }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, minWidth: '38px', textAlign: 'center', color: '#e5e7eb', fontVariantNumeric: 'tabular-nums' }}>
                 {zoomLevel}%
               </span>
               <button
                 type="button"
                 onClick={onZoomIn}
                 title="Zoom In"
-                style={{ padding: '4px', background: 'none', border: 'none', color: 'rgba(255,255,255,0.6)', cursor: 'pointer' }}
+                className="atd-seg-btn"
+                style={{ width: '26px', padding: 0, justifyContent: 'center' }}
               >
                 <ZoomIn size={13} />
               </button>
@@ -291,7 +248,8 @@ export default function EditorHeader({
                   type="button"
                   onClick={onFitScreen}
                   title="Fit to Screen"
-                  style={{ padding: '4px', background: 'none', border: 'none', color: 'rgba(255,255,255,0.6)', cursor: 'pointer' }}
+                  className="atd-seg-btn"
+                  style={{ width: '26px', padding: 0, justifyContent: 'center' }}
                 >
                   <Maximize2 size={12} />
                 </button>
@@ -301,29 +259,12 @@ export default function EditorHeader({
         )}
 
         {/* Mode Switcher Pill */}
-        <div style={{
-          display: 'flex',
-          backgroundColor: 'rgba(255, 255, 255, 0.04)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          borderRadius: '20px',
-          padding: '2px'
-        }}>
+        <div className="atd-seg-group" style={{ borderRadius: '999px', padding: '2px' }}>
           <button
             type="button"
             onClick={() => onStudioModeChange('timeline')}
-            style={{
-              background: studioMode === 'timeline' ? '#4285F4' : 'transparent',
-              color: studioMode === 'timeline' ? '#fff' : '#9ca3af',
-              border: 'none',
-              borderRadius: '16px',
-              padding: '4px 12px',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px'
-            }}
+            className={`atd-seg-btn ${studioMode === 'timeline' ? 'is-primary' : ''}`}
+            style={{ borderRadius: '999px', padding: '0 11px' }}
           >
             <Layers size={12} />
             <span className="atd-hide-mobile">2D Studio</span>
@@ -331,71 +272,32 @@ export default function EditorHeader({
           <button
             type="button"
             onClick={() => onStudioModeChange('cineprompt')}
-            style={{
-              background: studioMode === 'cineprompt' ? '#4285F4' : 'transparent',
-              color: studioMode === 'cineprompt' ? '#fff' : '#9ca3af',
-              border: 'none',
-              borderRadius: '16px',
-              padding: '4px 12px',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px'
-            }}
+            className={`atd-seg-btn ${studioMode === 'cineprompt' ? 'is-primary' : ''}`}
+            style={{ borderRadius: '999px', padding: '0 11px' }}
           >
             <Clapperboard size={12} />
             <span className="atd-hide-mobile">CinePrompt</span>
           </button>
         </div>
 
-        {/* Quick Panel Toggle Buttons (2D Studio Mode) */}
+        {/* Panel Visibility Toggles */}
         {studioMode === 'timeline' && (
-          <div className="atd-hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <div className="atd-hide-mobile atd-seg-group">
             <button
               type="button"
               onClick={() => onTogglePanel && onTogglePanel(activeDockPanel ? null : 'characters')}
-              title={activeDockPanel ? "Close Left Tool Panel" : "Open Left Tool Panel"}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                padding: '4px 10px',
-                borderRadius: '16px',
-                backgroundColor: activeDockPanel ? 'rgba(66, 133, 244, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid',
-                borderColor: activeDockPanel ? 'rgba(66, 133, 244, 0.5)' : 'rgba(255, 255, 255, 0.08)',
-                color: activeDockPanel ? '#60a5fa' : 'rgba(255, 255, 255, 0.65)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
+              title={activeDockPanel ? 'Close Tools Drawer' : 'Open Tools Drawer'}
+              className={`atd-seg-btn ${activeDockPanel ? 'is-selected' : ''}`}
             >
               <Layers size={12} />
-              <span>Tools Drawer</span>
+              <span>Tools</span>
             </button>
 
             <button
               type="button"
               onClick={onToggleInspector}
-              title={isInspectorOpen ? "Collapse Right Inspector" : "Open Right Inspector"}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                padding: '4px 10px',
-                borderRadius: '16px',
-                backgroundColor: isInspectorOpen ? 'rgba(66, 133, 244, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid',
-                borderColor: isInspectorOpen ? 'rgba(66, 133, 244, 0.5)' : 'rgba(255, 255, 255, 0.08)',
-                color: isInspectorOpen ? '#60a5fa' : 'rgba(255, 255, 255, 0.65)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
+              title={isInspectorOpen ? 'Collapse Properties Inspector' : 'Open Properties Inspector'}
+              className={`atd-seg-btn ${isInspectorOpen ? 'is-selected' : ''}`}
             >
               <Settings size={12} />
               <span>Properties</span>
@@ -404,70 +306,52 @@ export default function EditorHeader({
         )}
       </div>
 
-      {/* Right: Credits, Share & Signature AutoDraft Gradient Export Button */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        {/* Unlimited Free Credits Badge */}
-        <div className="atd-hide-mobile" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          padding: '5px 12px',
-          borderRadius: '16px',
-          backgroundColor: 'rgba(74, 222, 128, 0.12)',
-          border: '1px solid rgba(74, 222, 128, 0.3)',
-          fontSize: '0.75rem',
-          fontWeight: 800,
-          color: '#4ade80'
-        }}>
-          <Sparkles size={13} color="#4ade80" />
-          <span>UNLIMITED (Free)</span>
+      {/* Right: Credits, Share & Export Primary Action */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+        <div
+          className="atd-hide-mobile"
+          title="Unlimited Free Credits"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '5px',
+            height: '30px',
+            padding: '0 10px',
+            borderRadius: '8px',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            border: '1px solid rgba(16, 185, 129, 0.25)',
+            fontSize: '0.7rem',
+            fontWeight: 700,
+            color: '#34d399',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          <Sparkles size={12} color="#34d399" />
+          <span>UNLIMITED</span>
         </div>
 
-        {/* Share Button */}
         <button
           type="button"
           onClick={onShare}
           title="Share Project"
-          className="atd-hide-mobile"
-          style={{
-            padding: '7px 12px',
-            borderRadius: '8px',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            color: 'rgba(255, 255, 255, 0.8)',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px'
-          }}
+          className="atd-hide-mobile atd-btn-tool"
         >
           <Share2 size={13} />
           <span>Share</span>
         </button>
 
-        {/* AutoDraft Signature Gradient Export Button */}
         <button
           type="button"
           onClick={onExport}
+          className="atd-btn-tool"
           style={{
-            padding: '7px 16px',
-            borderRadius: '8px',
-            background: 'linear-gradient(90deg, #564DFF 0%, rgba(255, 163, 142, 0.89) 100%)',
+            background: 'linear-gradient(90deg, #564DFF 0%, rgba(255, 163, 142, 0.92) 100%)',
             border: 'none',
             color: '#fff',
-            fontSize: '0.78rem',
-            fontWeight: 800,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            boxShadow: '0 4px 16px rgba(86, 77, 255, 0.4)',
-            transition: 'transform 0.15s ease'
+            fontWeight: 700,
+            padding: '0 14px',
+            boxShadow: '0 2px 12px rgba(86, 77, 255, 0.35)'
           }}
-          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
-          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
         >
           <Download size={13} />
           <span className="atd-hide-mobile">Export Video</span>

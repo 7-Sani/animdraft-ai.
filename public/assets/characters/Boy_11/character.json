@@ -1,0 +1,67 @@
+{
+  "id": "Boy_11",
+  "baseId": "Boy_11",
+  "name": "Aditya Blue Shirt",
+  "category": "Kids & Children",
+  "tags": [
+    "Male",
+    "Uncle",
+    "Man",
+    "Shirt",
+    "Blue",
+    "Young",
+    "Collage"
+  ],
+  "isAnimal": false,
+  "completeSixViews": false,
+  "verifiedViewsCount": 1,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": false,
+      "folder": "front",
+      "status": "unavailable_upstream_auth",
+      "reason": "No dedicated *_Front Spine rig published on public V10/V11 CDN for this character."
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Boy_11",
+      "status": "verified",
+      "json": "/assets/characters/Boy_11/three-quarter-front/Boy_11.json",
+      "atlas": "/assets/characters/Boy_11/three-quarter-front/Boy_11.atlas",
+      "webp": "/assets/characters/Boy_11/three-quarter-front/Boy_11.webp",
+      "thumbnail": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/default.json",
+      "animationsCount": 394
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

@@ -71,7 +71,7 @@ export default function CharacterPanel({
                 objectPosition: 'top'
               }}
               onError={(e) => {
-                const fallback = character.sideAvatar || character.avatar || `https://assets.autodraft.kr/canvas-animations/characters/${character.baseId || 'deepak'}/Idle.png`;
+                const fallback = character.sideAvatar || character.avatar || `/assets/characters/${character.baseId || 'deepak'}/three-quarter-front/Idle.png`;
                 if (e.target.src !== fallback) {
                   e.target.src = fallback;
                 }

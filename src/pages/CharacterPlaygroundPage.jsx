@@ -1,16 +1,15 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import {
-  CHARACTERS_DATA
-} from '../data/charactersData';
+import { CHARACTERS_DATA } from '../data/charactersData';
 import { ALL_PROPS } from '../data/propsData';
-import {
-  AUTODRAFT_ANIMATIONS,
-  getAutodraftAnimationThumbnail
-} from '../data/autodraftAnimations';
+import { AUTODRAFT_ANIMATIONS } from '../data/autodraftAnimations';
 import { ANIMAL_ANIMATIONS } from '../data/animationSystem';
 import { isAnimalCharacter } from '../utils/spineConverter';
+import {
+  getCharacterAllSixViews,
+  resolveSupportedPose
+} from '../utils/sceneAnimationMath';
 import SpineCanvasActor from '../components/studio/SpineCanvasActor';
 import {
   Play,
@@ -25,10 +24,10 @@ import {
   Download,
   Sparkles,
   Upload,
-  Grid,
   FileCode,
   Film,
-  Menu
+  Menu,
+  Image as ImageIcon
 } from 'lucide-react';
 
 const SIDEBAR_WIDTH = 260;
@@ -68,14 +67,23 @@ const DEFAULT_SLOTS = [
   { id: 'R_Shoes', name: 'Right Shoes', visible: true }
 ];
 
+const getTrackLabel = (trackIdx) => {
+  if (trackIdx === 0) return 'Base Locomotion';
+  if (trackIdx === 1) return 'Upper Body Action';
+  if (trackIdx === 2) return 'Facial & LipSync';
+  return `Overlay Layer ${trackIdx + 1}`;
+};
+
 export default function CharacterPlaygroundPage() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const { showToast } = useAuth();
 
-  // Primary active character
+  // Primary active character (exclude auxiliary _Front rig rows from preset picker)
+  const presetCharacters = useMemo(() => CHARACTERS_DATA.filter(c => !c.isFront), []);
   const initialCharId = searchParams.get('character') || 'deepak';
-  const initialCharacter = CHARACTERS_DATA.find(c => c.id.toLowerCase() === initialCharId.toLowerCase()) || CHARACTERS_DATA[0];
+  const initialCharacter = presetCharacters.find(
+    c => c.id.toLowerCase() === initialCharId.toLowerCase() || (c.baseId || '').toLowerCase() === initialCharId.toLowerCase()
+  ) || presetCharacters[0];
 
   const [activeCharacter, setActiveCharacter] = useState(initialCharacter);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -92,32 +100,53 @@ export default function CharacterPlaygroundPage() {
 
   // Transformer Gizmo state (position, scale, rotation)
   const [actorX, setActorX] = useState(50); // percentage 0-100
-  const [actorY, setActorY] = useState(18); // percentage 0-100
-  const [actorScale, setActorScale] = useState(260); // pixel height
+  const [actorY, setActorY] = useState(14); // percentage 0-100
+  const [actorScale, setActorScale] = useState(() => (typeof window !== 'undefined' && window.innerWidth <= 640 ? 240 : 340)); // pixel height
   const [actorRotation, setActorRotation] = useState(0); // degrees -180 to 180
   const [isFlippedX, setIsFlippedX] = useState(false);
-  const [actorAngle, setActorAngle] = useState('side'); // 'side' or 'front'
+  const [actorAngle, setActorAngle] = useState(() => resolveSupportedPose(initialCharacter, 'front-side'));
+
+  // Custom uploaded Spine bundle (.atlas + .json + texture image)
+  const [customUpload, setCustomUpload] = useState({ atlasText: null, jsonData: null, textureUrl: null, name: null, id: 0 });
+  const isCustomBundleReady = Boolean(customUpload.atlasText && customUpload.jsonData && customUpload.textureUrl);
 
   // Dragging & Transforming state
   const [isDragging, setIsDragging] = useState(false);
   const [isRotating, setIsRotating] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
-  const [resizeHandleType, setResizeHandleType] = useState(null);
+  const resizeHandleTypeRef = useRef('topRight');
 
-  // Bones & Attachments
+  // Bones, Slots & Skeleton Metadata
   const [bones, setBones] = useState(DEFAULT_BONES);
   const [drawBones, setDrawBones] = useState(false);
   const [liveBones, setLiveBones] = useState({});
   const [attachedProps, setAttachedProps] = useState({}); // { [boneId]: propObject }
   const [activeBoneAttachModal, setActiveBoneAttachModal] = useState(null); // boneId
+  const [customAnimations, setCustomAnimations] = useState([]);
 
   // Slots visibility
   const [slots, setSlots] = useState(DEFAULT_SLOTS);
   const hiddenSlotSet = useMemo(() => new Set(slots.filter(s => !s.visible).map(s => s.id)), [slots]);
-  const isAnimalActor = isAnimalCharacter(activeCharacter);
+  const isAnimalActor = !isCustomBundleReady && isAnimalCharacter(activeCharacter);
+  const sixViews = useMemo(() => getCharacterAllSixViews(activeCharacter), [activeCharacter]);
+  const resolvedActorAngle = useMemo(() => resolveSupportedPose(activeCharacter, actorAngle), [activeCharacter, actorAngle]);
 
-  // Ensure track names remain valid when toggling between human and animal skeletons
+  // Keep track names valid when switching between human, animal, or custom skeletons
   useEffect(() => {
+    if (isCustomBundleReady && customAnimations.length > 0) {
+      const customSet = new Set(customAnimations.map(a => a.toLowerCase()));
+      setTrackAnimations(prev => prev.map((t, idx) => {
+        if (idx === 0 && !customSet.has((t.name || '').toLowerCase())) {
+          return { ...t, name: customAnimations[0] };
+        }
+        if (idx > 0 && t.name !== 'None' && !customSet.has((t.name || '').toLowerCase())) {
+          return { ...t, name: 'None' };
+        }
+        return t;
+      }));
+      return;
+    }
+
     if (isAnimalActor) {
       const animalIds = new Set(ANIMAL_ANIMATIONS.map(a => a.id.toLowerCase()));
       setTrackAnimations(prev => prev.map((t, idx) => {
@@ -130,23 +159,56 @@ export default function CharacterPlaygroundPage() {
         return t;
       }));
     }
-  }, [isAnimalActor, activeCharacter?.id]);
+  }, [isAnimalActor, activeCharacter?.id, isCustomBundleReady, customAnimations]);
+
+  // Keep actorAngle valid whenever character changes
+  useEffect(() => {
+    const validPose = resolveSupportedPose(activeCharacter, actorAngle);
+    if (validPose !== actorAngle) {
+      setActorAngle(validPose);
+    }
+  }, [activeCharacter, actorAngle]);
 
   // Stage Background
-  const [canvasBg, setCanvasBg] = useState('grid'); // 'grid' | 'black' | 'chroma-green' | 'chroma-blue' | 'white' | customUrl
+  const [canvasBg, setCanvasBg] = useState('grid'); // 'grid' | 'black' | 'chroma-green' | 'chroma-blue' | 'white'
 
   // DOM Refs
-  const canvasRef = useRef(null);
   const stageContainerRef = useRef(null);
-  const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 50, initialY: 18 });
-  const rotateStartRef = useRef({ mouseX: 0, mouseY: 0, initialRotation: 0, centerX: 0, centerY: 0 });
-  const resizeStartRef = useRef({ mouseX: 0, mouseY: 0, initialScale: 260 });
+  const dragStartRef = useRef({ mouseX: 0, mouseY: 0, initialX: 50, initialY: 14 });
+  const rotateStartRef = useRef({ initialRotation: 0, centerX: 0, centerY: 0 });
+  const resizeStartRef = useRef({ mouseX: 0, mouseY: 0, initialScale: 340 });
+
+  // Revoke any object URL on unmount or texture replacement
+  useEffect(() => {
+    const url = customUpload.textureUrl;
+    return () => {
+      if (url && url.startsWith('blob:')) {
+        URL.revokeObjectURL(url);
+      }
+    };
+  }, [customUpload.textureUrl]);
+
+  // Populate real skeleton bones, slots & animations whenever Spine rig loads
+  const handleSkeletonReady = useCallback((meta) => {
+    if (!meta) return;
+    if (Array.isArray(meta.bones) && meta.bones.length > 0) {
+      setBones(meta.bones);
+    }
+    if (Array.isArray(meta.slots) && meta.slots.length > 0) {
+      setSlots(meta.slots);
+    }
+    if (meta.isCustom && Array.isArray(meta.animations)) {
+      setCustomAnimations(meta.animations);
+    }
+  }, []);
 
   // Handle URL change
   useEffect(() => {
     const charParam = searchParams.get('character');
     if (charParam) {
-      const found = CHARACTERS_DATA.find(c => c.id.toLowerCase() === charParam.toLowerCase() || c.baseId?.toLowerCase() === charParam.toLowerCase());
+      const found = presetCharacters.find(
+        c => c.id.toLowerCase() === charParam.toLowerCase() || c.baseId?.toLowerCase() === charParam.toLowerCase()
+      );
       if (found) setActiveCharacter(found);
     }
     const animParam = searchParams.get('anim') || searchParams.get('animation');
@@ -154,11 +216,12 @@ export default function CharacterPlaygroundPage() {
       setTrackAnimations(prev => prev.map((t, idx) => idx === 0 ? { ...t, name: animParam } : t));
       setIsPlaying(true);
     }
-  }, [searchParams]);
+  }, [searchParams, presetCharacters]);
 
-  // Handle Dragging Actor on Canvas
-  const handleStageMouseDown = (e) => {
+  // Handle Dragging Actor via its bounding transformer box
+  const handleActorMouseDown = (e) => {
     if (e.target.closest('.transformer-handle') || e.target.closest('.transformer-rotate') || e.target.closest('button')) return;
+    e.stopPropagation();
     setIsDragging(true);
     dragStartRef.current = {
       mouseX: e.clientX,
@@ -183,12 +246,12 @@ export default function CharacterPlaygroundPage() {
     };
   };
 
-  // Handle Corner Resize Dragging
+  // Handle Corner Resize Dragging with accurate corner polarity
   const handleResizeMouseDown = (handleType) => (e) => {
     e.stopPropagation();
     e.preventDefault();
     setIsResizing(true);
-    setResizeHandleType(handleType);
+    resizeHandleTypeRef.current = handleType;
     resizeStartRef.current = {
       mouseX: e.clientX,
       mouseY: e.clientY,
@@ -216,8 +279,18 @@ export default function CharacterPlaygroundPage() {
       }
 
       if (isResizing) {
-        const dy = resizeStartRef.current.mouseY - e.clientY;
-        const newScale = Math.max(100, Math.min(600, resizeStartRef.current.initialScale + dy * 1.6));
+        const handle = resizeHandleTypeRef.current || 'topRight';
+        const isBottom = handle.startsWith('bottom');
+        const dy = isBottom
+          ? (e.clientY - resizeStartRef.current.mouseY)
+          : (resizeStartRef.current.mouseY - e.clientY);
+        const isLeft = handle.endsWith('Left');
+        const rawDx = isLeft
+          ? (resizeStartRef.current.mouseX - e.clientX)
+          : (e.clientX - resizeStartRef.current.mouseX);
+        const dx = isFlippedX ? -rawDx : rawDx;
+        const delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+        const newScale = Math.max(120, Math.min(580, resizeStartRef.current.initialScale + delta * 1.5));
         setActorScale(Math.round(newScale));
       }
     };
@@ -226,19 +299,20 @@ export default function CharacterPlaygroundPage() {
       setIsDragging(false);
       setIsRotating(false);
       setIsResizing(false);
-      setResizeHandleType(null);
     };
 
     if (isDragging || isRotating || isResizing) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
+      window.addEventListener('pointermove', handleMouseMove);
+      window.addEventListener('pointerup', handleMouseUp);
+      window.addEventListener('pointercancel', handleMouseUp);
     }
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handleMouseMove);
+      window.removeEventListener('pointerup', handleMouseUp);
+      window.removeEventListener('pointercancel', handleMouseUp);
     };
-  }, [isDragging, isRotating, isResizing]);
+  }, [isDragging, isRotating, isResizing, isFlippedX]);
 
   // Toggle Slot visibility
   const toggleSlot = (slotId) => {
@@ -264,91 +338,124 @@ export default function CharacterPlaygroundPage() {
     showToast(`Detached prop from ${boneId}`, 'info');
   };
 
-  // Export Snapshot PNG from Stage
-  const handleExportSnapshot = () => {
-    showToast('Preparing Canvas HD export snapshot...', 'info');
-    const canvas = document.createElement('canvas');
-    canvas.width = 1920;
-    canvas.height = 1080;
-    const ctx = canvas.getContext('2d');
+  // Export Live 1080p PNG Snapshot from Stage (capturing live WebGL Spine frame + props + background)
+  const handleExportSnapshot = async () => {
+    showToast('Rendering HD PNG snapshot from Animation Canvas...', 'info');
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = 1920;
+    outCanvas.height = 1080;
+    const ctx = outCanvas.getContext('2d');
 
-    // Draw background
     if (canvasBg === 'black') {
       ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
     } else if (canvasBg === 'chroma-green') {
       ctx.fillStyle = '#00b140';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
     } else if (canvasBg === 'chroma-blue') {
       ctx.fillStyle = '#0047bb';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
     } else if (canvasBg === 'white') {
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
     } else {
       ctx.fillStyle = '#0b0c0e';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      for (let gx = 20; gx < outCanvas.width; gx += 36) {
+        for (let gy = 20; gy < outCanvas.height; gy += 36) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const charW = actorScale * 2.2;
-      const charH = actorScale * 2.2;
-      const posX = (actorX / 100) * canvas.width - charW / 2;
-      const posY = canvas.height - ((actorY / 100) * canvas.height) - charH;
+    const stageRect = stageContainerRef.current?.getBoundingClientRect();
+    const scaleRatio = stageRect?.height ? outCanvas.height / stageRect.height : 1.5;
+    const spineCanvas = stageContainerRef.current?.querySelector('canvas[data-spine-actor="true"]');
+
+    if (spineCanvas && spineCanvas.width > 0 && spineCanvas.height > 0) {
+      const boxRect = spineCanvas.getBoundingClientRect();
+      const targetH = (boxRect.height || actorScale) * scaleRatio;
+      const aspect = spineCanvas.width / spineCanvas.height;
+      const targetW = targetH * aspect;
+      const anchorX = (actorX / 100) * outCanvas.width;
+      const anchorY = outCanvas.height - (actorY / 100) * outCanvas.height;
 
       ctx.save();
-      if (isFlippedX) {
-        ctx.translate(posX + charW, posY);
-        ctx.scale(-1, 1);
-        ctx.drawImage(img, 0, 0, charW, charH);
-      } else {
-        ctx.drawImage(img, posX, posY, charW, charH);
+      ctx.translate(anchorX, anchorY);
+      ctx.rotate((actorRotation * Math.PI) / 180);
+      if (isFlippedX) ctx.scale(-1, 1);
+      ctx.drawImage(spineCanvas, -targetW / 2, -targetH, targetW, targetH);
+
+      // Composite any bone-attached props accurately onto the exported frame
+      const propEntries = Object.entries(attachedProps);
+      for (const [boneId, prop] of propEntries) {
+        if (!prop?.url) continue;
+        try {
+          const propImg = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.crossOrigin = 'anonymous';
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = prop.url;
+          });
+          const liveMatch = findLiveBone(boneId);
+          const fallbackPos = getBoneAttachmentPosition(boneId);
+          const px = liveMatch ? ((liveMatch.xPct / 100) - 0.5) * targetW : fallbackPos.x * scaleRatio;
+          const py = liveMatch ? -(liveMatch.yPct / 100) * targetH : -fallbackPos.y * scaleRatio;
+          const rot = liveMatch ? liveMatch.rotation : fallbackPos.rotation;
+          const propSize = Math.round(targetH * 0.36);
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate((rot * Math.PI) / 180);
+          ctx.drawImage(propImg, -propSize / 2, -propSize / 2, propSize, propSize);
+          ctx.restore();
+        } catch {
+          // Skip unloadable prop image without blocking snapshot export
+        }
       }
       ctx.restore();
+    }
 
-      canvas.toBlob((blob) => {
-        if (!blob) {
-          handleExportJson();
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `animdraft-${activeCharacter.id}-${trackAnimations[0]?.name || 'pose'}.png`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(`Exported ${activeCharacter.name} PNG snapshot!`, 'success');
-      }, 'image/png');
-    };
-    img.onerror = () => {
-      handleExportJson();
-    };
-    img.src = actorImage;
+    outCanvas.toBlob((blob) => {
+      if (!blob) {
+        showToast('Could not encode PNG snapshot in browser', 'error');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `animdraft-${isCustomBundleReady ? 'custom' : activeCharacter.id}-${trackAnimations[0]?.name || 'pose'}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${activeCharacter.name} HD PNG snapshot!`, 'success');
+    }, 'image/png');
   };
 
   // Export Spine Rig Definition JSON
   const handleExportJson = () => {
     const rigData = {
-      character: activeCharacter.id,
-      name: activeCharacter.name,
-      engine: 'AnimDraft Spine2D v2.0',
+      character: isCustomBundleReady ? (customUpload.name || 'custom-rig') : activeCharacter.id,
+      name: isCustomBundleReady ? (customUpload.name || 'Custom Spine Rig') : activeCharacter.name,
+      engine: 'AnimDraft Spine2D v4.2',
+      angle: resolvedActorAngle,
       bones,
       slots,
       attachedProps,
-      activeTrack: trackAnimations[0],
+      tracks: trackAnimations,
       playbackSpeed,
-      actorTransform: { actorX, actorY, actorScale, actorRotation, isFlippedX, actorAngle },
+      actorTransform: { actorX, actorY, actorScale, actorRotation, isFlippedX, actorAngle: resolvedActorAngle },
       exportedAt: new Date().toISOString()
     };
     const blob = new Blob([JSON.stringify(rigData, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `animdraft-${activeCharacter.id}-rig.json`;
+    a.download = `animdraft-${isCustomBundleReady ? 'custom' : activeCharacter.id}-rig.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -356,24 +463,45 @@ export default function CharacterPlaygroundPage() {
     showToast(`Saved ${activeCharacter.name} Spine Rig JSON!`, 'success');
   };
 
-  // Bone position offset relative to actor for visual prop tracking
+  // Resolve any bone ID directly from live Spine world coordinates with smart alias mapping
+  const findLiveBone = (boneId) => {
+    const aliasMap = {
+      R_Palm: ['R_Palm', 'bone9', 'bone8'],
+      L_Palm: ['L_Palm', 'bone13', 'bone7'],
+      head: ['HEAD', 'head', 'Face', 'bone5', 'bone4'],
+      hip: ['PELVIS', 'hip', 'Body', 'bone2'],
+      torso: ['TORSO', 'TORSO2', 'Body', 'torso'],
+      neck: ['NECK', 'neck'],
+      root: ['root']
+    };
+    const candidates = [boneId, ...(aliasMap[boneId] || [])];
+    for (const c of candidates) {
+      const hit = liveBones[c] || liveBones[c.toLowerCase()] || liveBones[c.toUpperCase()];
+      if (hit) return hit;
+    }
+    return null;
+  };
+
+  // Bone position offset fallback relative to actor
   const getBoneAttachmentPosition = (boneId) => {
     const scaleFactor = actorScale / 250;
-    switch (boneId) {
-      case 'R_Palm':
-        return isFlippedX ? { x: -45 * scaleFactor, y: 110 * scaleFactor, rotation: -20 } : { x: 45 * scaleFactor, y: 110 * scaleFactor, rotation: 20 };
-      case 'L_Palm':
-        return isFlippedX ? { x: 35 * scaleFactor, y: 115 * scaleFactor, rotation: 15 } : { x: -35 * scaleFactor, y: 115 * scaleFactor, rotation: -15 };
-      case 'head':
-      case 'Head':
-        return { x: 0, y: 210 * scaleFactor, rotation: 0 };
-      case 'hip':
-      case 'Hip':
-        return { x: 0, y: 95 * scaleFactor, rotation: 0 };
-      case 'root':
-      default:
-        return { x: 50 * scaleFactor, y: 10 * scaleFactor, rotation: 0 };
+    const b = (boneId || '').toLowerCase();
+    if (b.includes('r_palm') || b.includes('arm_r') || b.includes('forearm_r')) {
+      return isFlippedX ? { x: -45 * scaleFactor, y: 110 * scaleFactor, rotation: -20 } : { x: 45 * scaleFactor, y: 110 * scaleFactor, rotation: 20 };
     }
+    if (b.includes('l_palm') || b.includes('arm_l') || b.includes('forearm_l')) {
+      return isFlippedX ? { x: 35 * scaleFactor, y: 115 * scaleFactor, rotation: 15 } : { x: -35 * scaleFactor, y: 115 * scaleFactor, rotation: -15 };
+    }
+    if (b.includes('head') || b.includes('face') || b.includes('mouth') || b.includes('eyeball') || b.includes('eyebrow') || b.includes('nose')) {
+      return { x: 0, y: 210 * scaleFactor, rotation: 0 };
+    }
+    if (b.includes('torso') || b.includes('pelvis') || b.includes('hip') || b.includes('body')) {
+      return { x: 0, y: 120 * scaleFactor, rotation: 0 };
+    }
+    if (b.includes('shoe') || b.includes('leg') || b.includes('thigh') || b.includes('calf')) {
+      return { x: 15 * scaleFactor, y: 24 * scaleFactor, rotation: 0 };
+    }
+    return { x: 0, y: 20 * scaleFactor, rotation: 0 };
   };
 
   // Background visual styling
@@ -402,47 +530,10 @@ export default function CharacterPlaygroundPage() {
     }
   };
 
-  // Procedural Skeletal Simulation Motion Helper
-  const getProceduralMotion = (animName, isPlaying, speed = 1.0) => {
-    if (!isPlaying) return { animation: 'none' };
-    const n = (animName || '').toLowerCase();
-    const speedSec = (1.0 / speed).toFixed(2);
-
-    if (['walk', 'step', 'jump', 'stairs', 'crawl', 'toe'].some(k => n.includes(k))) {
-      return { animation: `spineWalkLoop ${speedSec}s ease-in-out infinite alternate` };
-    }
-    if (['run', 'hurry', 'sprint', 'jog'].some(k => n.includes(k))) {
-      return { animation: `spineRunLoop ${(speedSec * 0.6).toFixed(2)}s ease-in-out infinite alternate` };
-    }
-    if (['talk', 'lipsing', 'speech', 'shout', 'sing', 'learn', 'point', 'whisper'].some(k => n.includes(k))) {
-      return { animation: `spineTalkLoop ${(speedSec * 0.75).toFixed(2)}s ease-in-out infinite alternate` };
-    }
-    if (['dance', 'clap', 'cheer', 'celebrat', 'party', 'carefree', 'groove'].some(k => n.includes(k))) {
-      return { animation: `spineDanceLoop ${speedSec}s ease-in-out infinite alternate` };
-    }
-    if (['fight', 'fire', 'ak_47', 'punch', 'kick', 'attack', 'sword', 'gun', 'hit', 'shield', 'beaten', 'stab'].some(k => n.includes(k))) {
-      return { animation: `spineCombatLoop ${(speedSec * 0.8).toFixed(2)}s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite alternate` };
-    }
-    if (['angry', 'happy', 'sad', 'cry', 'laugh', 'depressed', 'bored', 'shock', 'fear', 'confused'].some(k => n.includes(k))) {
-      return { animation: `spineEmotionLoop ${speedSec}s ease-in-out infinite alternate` };
-    }
-    return { animation: `spineBreatheLoop ${(speedSec * 1.5).toFixed(2)}s ease-in-out infinite alternate` };
-  };
-
-  // Active pose image with authentic AutoDraft motion GIF fallback for Deepak or character avatar
-  const primaryTrackAnim = trackAnimations[0]?.name;
-  const isDeepak = !activeCharacter || activeCharacter.id === 'deepak' || activeCharacter.baseId === 'deepak';
-  const animGif = getAutodraftAnimationThumbnail(primaryTrackAnim, actorAngle);
-  const actorImage = (isPlaying && isDeepak && primaryTrackAnim && primaryTrackAnim.toLowerCase() !== 'idle' && animGif)
-    ? animGif
-    : (actorAngle === 'front' && activeCharacter.frontAvatar 
-        ? activeCharacter.frontAvatar 
-        : (activeCharacter.avatar || activeCharacter.sideAvatar));
-
   return (
     <div style={{
       width: '100vw',
-      height: '100vh',
+      height: '100dvh',
       display: 'flex',
       backgroundColor: '#0B0C0E',
       color: '#fff',
@@ -598,13 +689,15 @@ export default function CharacterPlaygroundPage() {
             {/* Character Preset Picker */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <label style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>
-                Preset Character ({CHARACTERS_DATA.filter(c => !c.isFront).length} Models)
+                Preset Character ({presetCharacters.length} Models)
               </label>
               <select
                 value={activeCharacter.id}
                 onChange={(e) => {
-                  const found = CHARACTERS_DATA.find(c => c.id === e.target.value);
+                  const found = presetCharacters.find(c => c.id === e.target.value);
                   if (found) {
+                    setCustomUpload({ atlasText: null, jsonData: null, textureUrl: null, name: null, id: 0 });
+                    setCustomAnimations([]);
                     setActiveCharacter(found);
                     showToast(`Loaded ${found.name} onto Canvas`, 'success');
                   }
@@ -622,7 +715,7 @@ export default function CharacterPlaygroundPage() {
                   cursor: 'pointer'
                 }}
               >
-                {CHARACTERS_DATA.filter(c => !c.isFront).map(c => (
+                {presetCharacters.map(c => (
                   <option key={c.id} value={c.id} style={{ backgroundColor: '#131516', color: '#fff' }}>
                     {c.name} ({c.category})
                   </option>
@@ -630,49 +723,57 @@ export default function CharacterPlaygroundPage() {
               </select>
             </div>
 
-            {/* Custom Spine File Upload Trigger (AutoDraft Spec) */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
+            {/* Custom Spine File Upload Trigger (.atlas + .json + texture) */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '5px' }}>
               <label style={{
-                padding: '6px 8px',
+                padding: '6px 6px',
                 borderRadius: '6px',
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                fontSize: '0.68rem',
-                color: 'rgba(255, 255, 255, 0.8)',
+                backgroundColor: customUpload.atlasText ? 'rgba(74, 222, 128, 0.12)' : 'rgba(255, 255, 255, 0.04)',
+                border: customUpload.atlasText ? '1px solid rgba(74, 222, 128, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
+                fontSize: '0.66rem',
+                color: customUpload.atlasText ? '#4ade80' : 'rgba(255, 255, 255, 0.8)',
                 cursor: 'pointer',
                 textAlign: 'center',
                 transition: 'all 0.2s'
               }}>
-                <Upload size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                <Upload size={11} style={{ display: 'inline', marginRight: '3px' }} />
                 <span>.atlas</span>
-                <input 
-                  type="file" 
-                  accept=".atlas,.txt" 
-                  style={{ display: 'none' }} 
+                <input
+                  type="file"
+                  accept=".atlas,.txt"
+                  style={{ display: 'none' }}
                   onChange={(e) => {
                     const f = e.target.files?.[0];
-                    if (f) showToast(`Loaded custom Spine atlas "${f.name}"!`, 'success');
-                  }} 
+                    if (f) {
+                      const reader = new FileReader();
+                      reader.onload = (evt) => {
+                        setCustomUpload(prev => ({ ...prev, atlasText: String(evt.target.result || ''), name: f.name.replace(/\.atlas$/i, ''), id: prev.id + 1 }));
+                        showToast(`Loaded Spine atlas "${f.name}"`, 'success');
+                      };
+                      reader.readAsText(f);
+                    }
+                    e.target.value = '';
+                  }}
                 />
               </label>
 
               <label style={{
-                padding: '6px 8px',
+                padding: '6px 6px',
                 borderRadius: '6px',
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                fontSize: '0.68rem',
-                color: 'rgba(255, 255, 255, 0.8)',
+                backgroundColor: customUpload.jsonData ? 'rgba(74, 222, 128, 0.12)' : 'rgba(255, 255, 255, 0.04)',
+                border: customUpload.jsonData ? '1px solid rgba(74, 222, 128, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
+                fontSize: '0.66rem',
+                color: customUpload.jsonData ? '#4ade80' : 'rgba(255, 255, 255, 0.8)',
                 cursor: 'pointer',
                 textAlign: 'center',
                 transition: 'all 0.2s'
               }}>
-                <Upload size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                <Upload size={11} style={{ display: 'inline', marginRight: '3px' }} />
                 <span>.json</span>
-                <input 
-                  type="file" 
-                  accept=".json" 
-                  style={{ display: 'none' }} 
+                <input
+                  type="file"
+                  accept=".json"
+                  style={{ display: 'none' }}
                   onChange={(e) => {
                     const f = e.target.files?.[0];
                     if (f) {
@@ -680,20 +781,77 @@ export default function CharacterPlaygroundPage() {
                       reader.onload = (evt) => {
                         try {
                           const parsed = JSON.parse(evt.target.result);
-                          if (parsed.bones && Array.isArray(parsed.bones)) {
-                            setBones(parsed.bones.map(b => ({ id: b.name || b.id, name: b.name || b.id, type: 'custom' })));
+                          if (!parsed || !parsed.skeleton || !Array.isArray(parsed.bones)) {
+                            showToast(`"${f.name}" is missing Spine skeleton/bones metadata`, 'error');
+                            return;
                           }
-                          showToast(`Loaded ${f.name} with custom bone hierarchy!`, 'success');
+                          setCustomUpload(prev => ({
+                            ...prev,
+                            jsonData: parsed,
+                            name: parsed.skeleton?.name || f.name.replace(/\.json$/i, ''),
+                            id: prev.id + 1
+                          }));
+                          setBones(parsed.bones.map(b => ({ id: b.name || b.id, name: b.name || b.id, type: 'custom' })));
+                          showToast(`Loaded Spine skeleton "${f.name}"!`, 'success');
                         } catch {
-                          showToast(`Loaded ${f.name}!`, 'success');
+                          showToast(`Invalid JSON file "${f.name}"`, 'error');
                         }
                       };
                       reader.readAsText(f);
                     }
-                  }} 
+                    e.target.value = '';
+                  }}
+                />
+              </label>
+
+              <label style={{
+                padding: '6px 6px',
+                borderRadius: '6px',
+                backgroundColor: customUpload.textureUrl ? 'rgba(74, 222, 128, 0.12)' : 'rgba(255, 255, 255, 0.04)',
+                border: customUpload.textureUrl ? '1px solid rgba(74, 222, 128, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
+                fontSize: '0.66rem',
+                color: customUpload.textureUrl ? '#4ade80' : 'rgba(255, 255, 255, 0.8)',
+                cursor: 'pointer',
+                textAlign: 'center',
+                transition: 'all 0.2s'
+              }}>
+                <ImageIcon size={11} style={{ display: 'inline', marginRight: '3px' }} />
+                <span>.png</span>
+                <input
+                  type="file"
+                  accept=".png,.webp,image/png,image/webp"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) {
+                      const texUrl = URL.createObjectURL(f);
+                      setCustomUpload(prev => ({ ...prev, textureUrl: texUrl, id: prev.id + 1 }));
+                      showToast(`Loaded texture "${f.name}"`, 'success');
+                    }
+                    e.target.value = '';
+                  }}
                 />
               </label>
             </div>
+            {(customUpload.atlasText || customUpload.jsonData || customUpload.textureUrl) && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.64rem', color: isCustomBundleReady ? '#4ade80' : '#fbbf24' }}>
+                <span>
+                  {isCustomBundleReady
+                    ? `Custom Rig Active: ${customUpload.name || 'Custom'}`
+                    : 'Upload all 3 (.atlas + .json + .png/.webp) to render custom rig'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomUpload({ atlasText: null, jsonData: null, textureUrl: null, name: null, id: 0 });
+                    setCustomAnimations([]);
+                  }}
+                  style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontSize: '0.64rem', fontWeight: 700, padding: 0 }}
+                >
+                  Clear
+                </button>
+              </div>
+            )}
           </div>
 
           {/* SECTION 2: ANIMATIONS & MULTI-TRACK CONTROLS */}
@@ -711,8 +869,11 @@ export default function CharacterPlaygroundPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setTrackAnimations(prev => [...prev, { track: prev.length, name: 'Talk', loop: true }]);
-                  showToast('Added secondary animation track', 'success');
+                  const defaultNext = isCustomBundleReady && customAnimations.length > 0
+                    ? customAnimations[0]
+                    : (isAnimalActor ? (ANIMAL_ANIMATIONS[0]?.id || 'Idle') : 'Talk');
+                  setTrackAnimations(prev => [...prev, { track: prev.length, name: defaultNext, loop: true }]);
+                  showToast('Added animation overlay track', 'success');
                 }}
                 style={{
                   background: 'none',
@@ -734,7 +895,7 @@ export default function CharacterPlaygroundPage() {
             {/* Tracks List */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {trackAnimations.map((track, idx) => (
-                <div key={idx} style={{
+                <div key={track.track} style={{
                   padding: '8px 10px',
                   borderRadius: '8px',
                   backgroundColor: activeTrackIndex === idx ? 'rgba(66, 133, 244, 0.12)' : 'rgba(255, 255, 255, 0.03)',
@@ -745,22 +906,39 @@ export default function CharacterPlaygroundPage() {
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '0.68rem', fontWeight: 700, color: activeTrackIndex === idx ? '#60a5fa' : 'rgba(255,255,255,0.6)' }}>
-                      Track {track.track}: {track.track === 0 ? 'Base Locomotion' : track.track === 1 ? 'Upper Body Action' : 'Facial & LipSync'}
+                      Track {track.track}: {getTrackLabel(track.track)}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTrackIndex(idx)}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        color: activeTrackIndex === idx ? '#60a5fa' : 'rgba(255,255,255,0.4)',
-                        fontSize: '0.62rem',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {activeTrackIndex === idx ? 'ACTIVE' : 'SELECT'}
-                    </button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTrackIndex(idx)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: activeTrackIndex === idx ? '#60a5fa' : 'rgba(255,255,255,0.4)',
+                          fontSize: '0.62rem',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {activeTrackIndex === idx ? 'ACTIVE' : 'SELECT'}
+                      </button>
+                      {idx >= 3 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTrackAnimations(prev => prev
+                              .filter((_, tIdx) => tIdx !== idx)
+                              .map((item, newIdx) => ({ ...item, track: newIdx })));
+                            setActiveTrackIndex(prevIdx => (prevIdx >= idx ? Math.max(0, prevIdx - 1) : prevIdx));
+                          }}
+                          title="Remove Track"
+                          style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', padding: 0, display: 'flex' }}
+                        >
+                          <X size={11} />
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <select
@@ -787,7 +965,15 @@ export default function CharacterPlaygroundPage() {
                         None (Disabled)
                       </option>
                     )}
-                    {isAnimalActor ? (
+                    {isCustomBundleReady && customAnimations.length > 0 ? (
+                      <optgroup label={`Custom Rig Animations (${customAnimations.length})`}>
+                        {customAnimations.map(animName => (
+                          <option key={animName} value={animName} style={{ backgroundColor: '#131516', color: '#fff' }}>
+                            {animName.replace(/_/g, ' ')}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : isAnimalActor ? (
                       <optgroup label={`Animal Spine Animations (${ANIMAL_ANIMATIONS.length})`}>
                         {ANIMAL_ANIMATIONS.map(anim => (
                           <option key={anim.id} value={anim.id} style={{ backgroundColor: '#131516', color: '#fff' }}>
@@ -796,7 +982,7 @@ export default function CharacterPlaygroundPage() {
                         ))}
                       </optgroup>
                     ) : (
-                      <optgroup label="Official AnimDraft Animations (394)">
+                      <optgroup label={`Official AnimDraft Animations (${AUTODRAFT_ANIMATIONS.length})`}>
                         {AUTODRAFT_ANIMATIONS.map(anim => {
                           const raw = typeof anim === 'string' ? anim : (anim.id || anim.name);
                           return (
@@ -949,12 +1135,23 @@ export default function CharacterPlaygroundPage() {
               <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Slots &amp; Anatomy
               </span>
-              <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.4)', fontWeight: 600 }}>
-                {slots.filter(s => s.visible).length}/{slots.length} Visible
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {hiddenSlotSet.size > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSlots(prev => prev.map(s => ({ ...s, visible: true })))}
+                    style={{ background: 'none', border: 'none', color: '#60a5fa', cursor: 'pointer', fontSize: '0.62rem', fontWeight: 700, padding: 0 }}
+                  >
+                    Show All
+                  </button>
+                )}
+                <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.4)', fontWeight: 600 }}>
+                  {slots.filter(s => s.visible).length}/{slots.length}
+                </span>
+              </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', maxHeight: '200px', overflowY: 'auto' }}>
               {slots.map((s) => (
                 <div
                   key={s.id}
@@ -1063,7 +1260,6 @@ export default function CharacterPlaygroundPage() {
       {/* 2. MAIN ANIMATION CANVAS & STAGE */}
       <main
         ref={stageContainerRef}
-        onMouseDown={handleStageMouseDown}
         style={{
           flex: 1,
           height: '100%',
@@ -1077,219 +1273,225 @@ export default function CharacterPlaygroundPage() {
           userSelect: 'none'
         }}
       >
-        {/* Top Floating Utility Badges */}
-        <div className="atd-playground-top-left" style={{
-          position: 'absolute',
-          top: '16px',
-          left: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          zIndex: 10
-        }}>
-          <button
-            type="button"
-            className="atd-playground-toggle-btn"
-            onClick={() => setMobileSidebarOpen(true)}
-            title="Open Rigging & Spine Panel"
-          >
-            <Menu size={18} />
-          </button>
-          <div style={{
-            padding: '6px 12px',
-            borderRadius: '10px',
-            backgroundColor: 'rgba(17, 18, 21, 0.85)',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
-            backdropFilter: 'blur(8px)',
-            fontSize: '0.75rem',
-            fontWeight: 700,
+        {/* Top Responsive Stage Toolbar Bar (wraps cleanly without overlap on Mobile/Tablet/PC) */}
+        <div
+          className="atd-playground-topbar"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            pointerEvents: 'none'
+          }}
+        >
+          <div className="atd-playground-top-left" style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '8px'
+            gap: '8px',
+            flexWrap: 'wrap',
+            pointerEvents: 'auto'
           }}>
+            <button
+              type="button"
+              className="atd-playground-toggle-btn"
+              onClick={() => setMobileSidebarOpen(true)}
+              title="Open Rigging & Spine Panel"
+            >
+              <Menu size={18} />
+            </button>
             <div style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              backgroundColor: isPlaying ? '#4ade80' : '#fbbf24',
-              boxShadow: isPlaying ? '0 0 8px #4ade80' : 'none'
-            }} />
-            <span>{activeCharacter.name}</span>
-            <span style={{ color: '#60a5fa' }}>({trackAnimations[0]?.name || 'Idle'})</span>
-          </div>
-
-          <div className="atd-playground-fps-badge" style={{
-            padding: '6px 12px',
-            borderRadius: '10px',
-            backgroundColor: 'rgba(17, 18, 21, 0.85)',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
-            backdropFilter: 'blur(8px)',
-            fontSize: '0.72rem',
-            fontWeight: 700,
-            color: 'rgba(255, 255, 255, 0.7)'
-          }}>
-            100 FPS Canvas Engine
-          </div>
-        </div>
-
-        {/* Top Right Quick Turnaround Switcher */}
-        <div className="atd-playground-top-controls" style={{
-          position: 'absolute',
-          top: '16px',
-          right: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          zIndex: 10
-        }}>
-          {activeCharacter.frontAvatar && (
-            <div style={{
-              display: 'flex',
+              padding: '6px 12px',
+              borderRadius: '10px',
               backgroundColor: 'rgba(17, 18, 21, 0.85)',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '8px',
-              padding: '2px',
-              backdropFilter: 'blur(8px)'
+              backdropFilter: 'blur(8px)',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              maxWidth: 'calc(100vw - 84px)',
+              overflow: 'hidden'
             }}>
-              <button
-                type="button"
-                onClick={() => setActorAngle('side')}
-                style={{
-                  padding: '4px 10px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: actorAngle === 'side' ? '#4285F4' : 'transparent',
-                  color: actorAngle === 'side' ? '#fff' : 'rgba(255,255,255,0.6)',
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Side Turn
-              </button>
-              <button
-                type="button"
-                onClick={() => setActorAngle('front')}
-                style={{
-                  padding: '4px 10px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: actorAngle === 'front' ? '#4285F4' : 'transparent',
-                  color: actorAngle === 'front' ? '#fff' : 'rgba(255,255,255,0.6)',
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Front View
-              </button>
+              <div style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                backgroundColor: isPlaying ? '#4ade80' : '#fbbf24',
+                boxShadow: isPlaying ? '0 0 8px #4ade80' : 'none',
+                flexShrink: 0
+              }} />
+              <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {isCustomBundleReady ? (customUpload.name || 'Custom Rig') : activeCharacter.name}
+              </span>
+              <span style={{ color: '#60a5fa', whiteSpace: 'nowrap', flexShrink: 0 }}>({trackAnimations[0]?.name || 'Idle'})</span>
             </div>
-          )}
 
-          <button
-            type="button"
-            onClick={() => {
-              setActorX(50);
-              setActorY(18);
-              setActorScale(260);
-              setActorRotation(0);
-              setIsFlippedX(false);
-              showToast('Reset stage position & rotation', 'info');
-            }}
-            title="Reset Transform"
-            style={{
-              padding: '6px 10px',
-              borderRadius: '8px',
+            <div className="atd-playground-fps-badge" style={{
+              padding: '6px 12px',
+              borderRadius: '10px',
               backgroundColor: 'rgba(17, 18, 21, 0.85)',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: '#fff',
+              backdropFilter: 'blur(8px)',
               fontSize: '0.72rem',
               fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              backdropFilter: 'blur(8px)'
-            }}
-          >
-            <RotateCcw size={12} />
-            <span>Reset</span>
-          </button>
+              color: 'rgba(255, 255, 255, 0.7)'
+            }}>
+              100 FPS Canvas Engine
+            </div>
+          </div>
 
-          {/* Export PNG Snapshot Button */}
-          <button
-            type="button"
-            onClick={handleExportSnapshot}
-            title="Export PNG snapshot of canvas"
-            style={{
-              padding: '6px 12px',
-              borderRadius: '8px',
-              backgroundColor: '#4285F4',
-              border: 'none',
-              color: '#fff',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              boxShadow: '0 2px 10px rgba(66, 133, 244, 0.4)'
-            }}
-          >
-            <Download size={13} />
-            <span>Export PNG</span>
-          </button>
+          <div className="atd-playground-top-controls" style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            flexWrap: 'wrap',
+            pointerEvents: 'auto'
+          }}>
+            {!isCustomBundleReady && (
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2px',
+                backgroundColor: 'rgba(17, 18, 21, 0.85)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                borderRadius: '8px',
+                padding: '2px',
+                backdropFilter: 'blur(8px)'
+              }}>
+                {sixViews.filter(v => v.pose === 'front-side' || v.pose === 'front' || v.available).map(v => {
+                  const isActive = resolvedActorAngle === v.pose;
+                  return (
+                    <button
+                      key={v.pose}
+                      type="button"
+                      disabled={!v.available}
+                      onClick={() => v.available && setActorAngle(v.pose)}
+                      title={v.available
+                        ? `Switch to genuine ${v.shortLabel} Spine rig`
+                        : `${activeCharacter.name} does not have a dedicated ${v.shortLabel} rig`}
+                      style={{
+                        padding: '4px 9px',
+                        borderRadius: '6px',
+                        border: 'none',
+                        backgroundColor: isActive ? '#4285F4' : 'transparent',
+                        color: isActive ? '#fff' : (v.available ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.28)'),
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        cursor: v.available ? 'pointer' : 'not-allowed',
+                        opacity: v.available ? 1 : 0.6
+                      }}
+                    >
+                      {v.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-          {/* Export Spine Rig JSON */}
-          <button
-            type="button"
-            onClick={handleExportJson}
-            title="Export full Spine2D Rig Definition JSON"
-            style={{
-              padding: '6px 10px',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(17, 18, 21, 0.85)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: '#60a5fa',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              backdropFilter: 'blur(8px)'
-            }}
-          >
-            <FileCode size={12} />
-            <span>Rig JSON</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActorX(50);
+                setActorY(14);
+                setActorScale(typeof window !== 'undefined' && window.innerWidth <= 640 ? 240 : 340);
+                setActorRotation(0);
+                setIsFlippedX(false);
+                showToast('Reset stage position & rotation', 'info');
+              }}
+              title="Reset Transform"
+              style={{
+                padding: '6px 10px',
+                borderRadius: '8px',
+                backgroundColor: 'rgba(17, 18, 21, 0.85)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                backdropFilter: 'blur(8px)'
+              }}
+            >
+              <RotateCcw size={12} />
+              <span>Reset</span>
+            </button>
 
-          {/* Send to Studio Timeline */}
-          <Link
-            to={`/studio?mode=timeline&character=${activeCharacter.id}`}
-            title="Open character with current animation in Studio"
-            style={{
-              padding: '6px 12px',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#fff',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              textDecoration: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            <Film size={12} />
-            <span>Studio</span>
-          </Link>
+            <button
+              type="button"
+              onClick={handleExportSnapshot}
+              title="Export PNG snapshot of canvas"
+              style={{
+                padding: '6px 12px',
+                borderRadius: '8px',
+                backgroundColor: '#4285F4',
+                border: 'none',
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                boxShadow: '0 2px 10px rgba(66, 133, 244, 0.4)'
+              }}
+            >
+              <Download size={13} />
+              <span>Export PNG</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportJson}
+              title="Export full Spine2D Rig Definition JSON"
+              style={{
+                padding: '6px 10px',
+                borderRadius: '8px',
+                backgroundColor: 'rgba(17, 18, 21, 0.85)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                color: '#60a5fa',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                backdropFilter: 'blur(8px)'
+              }}
+            >
+              <FileCode size={12} />
+              <span>Rig JSON</span>
+            </button>
+
+            <Link
+              to={`/studio?mode=timeline&character=${activeCharacter.id}`}
+              title="Open character with current animation in Studio"
+              style={{
+                padding: '6px 12px',
+                borderRadius: '8px',
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
+            >
+              <Film size={12} />
+              <span>Studio</span>
+            </Link>
+          </div>
         </div>
 
         {/* 3. ACTIVE TRANSFORMER BOX & CHARACTER STAGE */}
         <div
           className="transformer-box"
+          onPointerDown={handleActorMouseDown}
           style={{
             position: 'absolute',
             left: `${actorX}%`,
@@ -1298,6 +1500,7 @@ export default function CharacterPlaygroundPage() {
             transformOrigin: 'bottom center',
             zIndex: 15,
             cursor: isDragging ? 'grabbing' : 'grab',
+            touchAction: 'none',
             transition: isDragging || isRotating || isResizing ? 'none' : 'bottom 0.1s ease, left 0.1s ease, transform 0.1s ease'
           }}
         >
@@ -1316,65 +1519,69 @@ export default function CharacterPlaygroundPage() {
                 {/* 4 Corner Scale Handles */}
                 <div
                   className="transformer-handle"
-                  onMouseDown={handleResizeMouseDown('topLeft')}
+                  onPointerDown={handleResizeMouseDown('topLeft')}
                   style={{
                     position: 'absolute',
                     top: '-6px',
                     left: '-6px',
-                    width: '10px',
-                    height: '10px',
+                    width: '12px',
+                    height: '12px',
                     backgroundColor: '#fff',
                     border: '1.5px solid #0284c7',
-                    borderRadius: '2px',
+                    borderRadius: '3px',
                     cursor: 'nwse-resize',
+                    touchAction: 'none',
                     zIndex: 30
                   }}
                 />
                 <div
                   className="transformer-handle"
-                  onMouseDown={handleResizeMouseDown('topRight')}
+                  onPointerDown={handleResizeMouseDown('topRight')}
                   style={{
                     position: 'absolute',
                     top: '-6px',
                     right: '-6px',
-                    width: '10px',
-                    height: '10px',
+                    width: '12px',
+                    height: '12px',
                     backgroundColor: '#fff',
                     border: '1.5px solid #0284c7',
-                    borderRadius: '2px',
+                    borderRadius: '3px',
                     cursor: 'nesw-resize',
+                    touchAction: 'none',
                     zIndex: 30
                   }}
                 />
                 <div
                   className="transformer-handle"
-                  onMouseDown={handleResizeMouseDown('bottomLeft')}
+                  onPointerDown={handleResizeMouseDown('bottomLeft')}
                   style={{
                     position: 'absolute',
                     bottom: '-6px',
                     left: '-6px',
-                    width: '10px',
-                    height: '10px',
+                    width: '12px',
+                    height: '12px',
                     backgroundColor: '#fff',
                     border: '1.5px solid #0284c7',
-                    borderRadius: '2px',
+                    borderRadius: '3px',
                     cursor: 'nesw-resize',
+                    touchAction: 'none',
                     zIndex: 30
                   }}
                 />
                 <div
                   className="transformer-handle"
-                  onMouseDown={handleResizeMouseDown('bottomRight')}
+                  onPointerDown={handleResizeMouseDown('bottomRight')}
                   style={{
                     position: 'absolute',
                     bottom: '-6px',
                     right: '-6px',
-                    width: '10px',
-                    height: '10px',
+                    width: '12px',
+                    height: '12px',
                     backgroundColor: '#fff',
                     border: '1.5px solid #0284c7',
-                    borderRadius: '2px',
+                    borderRadius: '3px',
                     cursor: 'nwse-resize',
+                    touchAction: 'none',
                     zIndex: 30
                   }}
                 />
@@ -1382,7 +1589,7 @@ export default function CharacterPlaygroundPage() {
                 {/* Top Rotation Lollipop Stem & Handle (AutoDraft Spec) */}
                 <div
                   className="transformer-rotate"
-                  onMouseDown={handleRotateMouseDown}
+                  onPointerDown={handleRotateMouseDown}
                   title="Drag to rotate character"
                   style={{
                     position: 'absolute',
@@ -1393,6 +1600,7 @@ export default function CharacterPlaygroundPage() {
                     height: '24px',
                     backgroundColor: '#38bdf8',
                     cursor: 'grab',
+                    touchAction: 'none',
                     zIndex: 30
                   }}
                 >
@@ -1405,7 +1613,9 @@ export default function CharacterPlaygroundPage() {
                     borderRadius: '50%',
                     backgroundColor: '#38bdf8',
                     border: '1.5px solid #fff',
-                    boxShadow: '0 0 6px #38bdf8'
+                    boxShadow: '0 0 6px #38bdf8',
+                    pointerEvents: 'none',
+                    touchAction: 'none'
                   }} />
                 </div>
 
@@ -1427,7 +1637,7 @@ export default function CharacterPlaygroundPage() {
                   zIndex: 35
                 }}>
                   <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#38bdf8' }}>
-                    {activeCharacter.name}
+                    {isCustomBundleReady ? (customUpload.name || 'Custom Rig') : activeCharacter.name}
                   </span>
                   <button
                     type="button"
@@ -1455,28 +1665,21 @@ export default function CharacterPlaygroundPage() {
             }}>
               <SpineCanvasActor
                 character={activeCharacter}
+                customBundle={isCustomBundleReady ? customUpload : null}
                 tracks={trackAnimations}
-                angle={actorAngle}
+                angle={resolvedActorAngle}
                 isPlaying={isPlaying}
                 playbackSpeed={playbackSpeed}
                 height={actorScale}
                 drawBones={drawBones}
                 hiddenSlots={hiddenSlotSet}
                 onBonePositions={setLiveBones}
+                onSkeletonReady={handleSkeletonReady}
               />
 
               {/* Attached Props Rendered Directly on Live Tracked Spine Bones */}
               {Object.entries(attachedProps).map(([boneId, prop]) => {
-                const candidateMap = {
-                  R_Palm: ['R_Palm', 'bone9', 'bone8'],
-                  L_Palm: ['L_Palm', 'bone13', 'bone7'],
-                  head: ['head', 'HEAD', 'bone5', 'bone4'],
-                  hip: ['hip', 'PELVIS', 'bone2'],
-                  root: ['root']
-                };
-                const liveMatch = (candidateMap[boneId] || [boneId])
-                  .map(k => liveBones[k] || liveBones[k.toLowerCase()] || liveBones[k.toUpperCase()])
-                  .find(Boolean);
+                const liveMatch = findLiveBone(boneId);
                 const fallbackPos = getBoneAttachmentPosition(boneId);
                 return (
                   <div
@@ -1495,7 +1698,7 @@ export default function CharacterPlaygroundPage() {
                       src={prop.url}
                       alt={prop.name}
                       style={{
-                        height: `${Math.round(actorScale * 0.38)}px`,
+                        height: `${Math.round(actorScale * 0.36)}px`,
                         objectFit: 'contain',
                         filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.5))'
                       }}

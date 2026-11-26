@@ -1,0 +1,1852 @@
+{
+  "generatedAt": "2026-11-25T20:36:07.450Z",
+  "source": "https://assets.autodraft.kr/canvas-animations/characters/V10 (public unauthenticated CDN)",
+  "totalBaseCharacters": 92,
+  "dualAngleFrontAndThreeQuarterCount": 42,
+  "completeSixViewCharacters": 0,
+  "totalSharedBankFiles": 3,
+  "totalMigratedFiles": 681,
+  "totalMigratedMB": 267.36,
+  "characters": [
+    {
+      "id": "deepak",
+      "name": "Deepak (Hero Villager)",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 3461573
+    },
+    {
+      "id": "Boy_5",
+      "name": "Sameer Office Youth",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1098948
+    },
+    {
+      "id": "Boy_6",
+      "name": "Gaurav School Teacher",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1108939
+    },
+    {
+      "id": "Boy_7",
+      "name": "Karan Denim Jacket",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1078000
+    },
+    {
+      "id": "Boy_8",
+      "name": "Nikhil Sweater Guy",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 853488
+    },
+    {
+      "id": "Boy_10",
+      "name": "Sunny Party Dude",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 939038
+    },
+    {
+      "id": "Boy_11",
+      "name": "Aditya Blue Shirt",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 831881
+    },
+    {
+      "id": "Prince",
+      "name": "Prince Rajkumar",
+      "category": "Royals & Warriors",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1920032
+    },
+    {
+      "id": "King1",
+      "name": "Maharaja King Vikram",
+      "category": "Royals & Warriors",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2020516
+    },
+    {
+      "id": "King2",
+      "name": "Emperor King Raja",
+      "category": "Royals & Warriors",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1985567
+    },
+    {
+      "id": "Senapati",
+      "name": "Senapati Commander",
+      "category": "Royals & Warriors",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1996312
+    },
+    {
+      "id": "women_in_dress_2",
+      "name": "Meera Elegant Woman",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1341916
+    },
+    {
+      "id": "women_in_dress",
+      "name": "Kavita Modern Woman",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1069561
+    },
+    {
+      "id": "Western_Boy",
+      "name": "Alex Trendy Boy",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1852280
+    },
+    {
+      "id": "Old_Man2",
+      "name": "Elder Grandfather Ram",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1983022
+    },
+    {
+      "id": "Village_Man_3",
+      "name": "Village Blacksmith Lohar",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2011986
+    },
+    {
+      "id": "Village_Women_2",
+      "name": "Gauri Village Woman",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2141530
+    },
+    {
+      "id": "Horror_Man1",
+      "name": "Haunted Spirit Bhoot",
+      "category": "Horror & Mystery",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2106245
+    },
+    {
+      "id": "Old_Women_1",
+      "name": "Dadi Ji Grandmother",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2104239
+    },
+    {
+      "id": "Horror_Man2",
+      "name": "Dark Phantom Shadow",
+      "category": "Horror & Mystery",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2993989
+    },
+    {
+      "id": "Muslim_Boy",
+      "name": "Kabir Young Scholar",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2100306
+    },
+    {
+      "id": "Sheikh",
+      "name": "Sheikh Amir",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2067873
+    },
+    {
+      "id": "Village_Man_4",
+      "name": "Village Trader Vyapari",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2248574
+    },
+    {
+      "id": "Doctor",
+      "name": "Dr. Sharma Physician",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2155165
+    },
+    {
+      "id": "Kankal",
+      "name": "Skeleton Kankal",
+      "category": "Horror & Mystery",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2084971
+    },
+    {
+      "id": "Western_Boy3",
+      "name": "Max Skater Kid",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1860287
+    },
+    {
+      "id": "Princess",
+      "name": "Princess Rajkumari",
+      "category": "Royals & Warriors",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 993592
+    },
+    {
+      "id": "Kids_Girl6",
+      "name": "Isha Innocent Kid",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 5435976
+    },
+    {
+      "id": "Kids_Girl5",
+      "name": "Aanya Toddler Girl",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 6677037
+    },
+    {
+      "id": "Cow",
+      "name": "Sacred Cow Gaumata",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1622019
+    },
+    {
+      "id": "Pig",
+      "name": "Playful Pig Suar",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1056021
+    },
+    {
+      "id": "Tiger",
+      "name": "Royal Bengal Tiger",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1827673
+    },
+    {
+      "id": "Fire_Man",
+      "name": "Fire Man",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4665315
+    },
+    {
+      "id": "Baba",
+      "name": "Wise Baba Ji",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4295549
+    },
+    {
+      "id": "Kids_Boy1",
+      "name": "Chintu Playful Kid",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4613900
+    },
+    {
+      "id": "Village_Women_3",
+      "name": "Kamala Village Homemaker",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4574498
+    },
+    {
+      "id": "Kids_Girl3",
+      "name": "Munni Little Girl",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4594676
+    },
+    {
+      "id": "Kids_Girl1",
+      "name": "Chinki Sweet Girl",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4447463
+    },
+    {
+      "id": "Village_Women_4",
+      "name": "Laxmi Village Artisan",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4764635
+    },
+    {
+      "id": "Village_Women_1",
+      "name": "Shanti Village Matron",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3970803
+    },
+    {
+      "id": "Western_Boy2",
+      "name": "Leo Casual Teen",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 5657797
+    },
+    {
+      "id": "Western_Girl1",
+      "name": "Emma Modern Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4544476
+    },
+    {
+      "id": "Western_Girl4",
+      "name": "Mia Campus Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4500157
+    },
+    {
+      "id": "Zebra",
+      "name": "Savannah Zebra",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1879499
+    },
+    {
+      "id": "Deer",
+      "name": "Forest Deer Hiran",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1343471
+    },
+    {
+      "id": "Cheetah",
+      "name": "Swift Cheetah",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1488178
+    },
+    {
+      "id": "Fox",
+      "name": "Cunning Fox Lomdi",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1845001
+    },
+    {
+      "id": "Lion",
+      "name": "King Lion Sher",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 2318573
+    },
+    {
+      "id": "Sadhu",
+      "name": "Swami Sadhu Maharaj",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4635023
+    },
+    {
+      "id": "Sadhu_2",
+      "name": "Mystic Sage Rishi",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4836764
+    },
+    {
+      "id": "Village_Girl",
+      "name": "Radha Village Belle",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4502920
+    },
+    {
+      "id": "Village_Man",
+      "name": "Village Farmer Kisaan",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4776416
+    },
+    {
+      "id": "Boy_2",
+      "name": "Rohan Blue Tee",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4461357
+    },
+    {
+      "id": "Boy_3",
+      "name": "Vikram Red Casual",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3562060
+    },
+    {
+      "id": "Office_Woman",
+      "name": "Executive Office Manager",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4592530
+    },
+    {
+      "id": "Boy_4",
+      "name": "Arjun College Guy",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3694589
+    },
+    {
+      "id": "Boy_9",
+      "name": "Harish Simple Village Boy",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3365987
+    },
+    {
+      "id": "Horror_Woman1",
+      "name": "Banshee Chudail",
+      "category": "Horror & Mystery",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4980085
+    },
+    {
+      "id": "Horror_Woman2",
+      "name": "Ghost Witch Pretni",
+      "category": "Horror & Mystery",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4740332
+    },
+    {
+      "id": "Kids_Girl2",
+      "name": "Guddi Playful Child",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4614109
+    },
+    {
+      "id": "Old_Man1",
+      "name": "Dada Ji Grandfather",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4460791
+    },
+    {
+      "id": "Western_Girl3",
+      "name": "Chloe Stylish Teen",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4519757
+    },
+    {
+      "id": "Western_Girl5",
+      "name": "Olivia Sporty Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4634747
+    },
+    {
+      "id": "business_man",
+      "name": "Business Executive Rajesh",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4435350
+    },
+    {
+      "id": "Kids_Boy2",
+      "name": "Sonu Cheerful Kid",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 5182490
+    },
+    {
+      "id": "Business_Woman",
+      "name": "Corporate CEO Anita",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4564523
+    },
+    {
+      "id": "Constable",
+      "name": "Constable Guard",
+      "category": "Law & Military",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3448131
+    },
+    {
+      "id": "Girl_in_tshirt",
+      "name": "Riya Casual Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 4550195
+    },
+    {
+      "id": "Modern_Army_Commander",
+      "name": "Army Commander",
+      "category": "Law & Military",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 2032996
+    },
+    {
+      "id": "Modern_Army_Soldier",
+      "name": "Brave Army Soldier",
+      "category": "Law & Military",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 2125720
+    },
+    {
+      "id": "Police",
+      "name": "Inspector Police Officer",
+      "category": "Law & Military",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 2325780
+    },
+    {
+      "id": "Girl_1",
+      "name": "Ananya School Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 2132814
+    },
+    {
+      "id": "Girl_in_dress_3",
+      "name": "Diya Cheerful Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 2034882
+    },
+    {
+      "id": "Kids_Boy_4",
+      "name": "Aarav School Boy",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 5390647
+    },
+    {
+      "id": "Kids_Boy_5",
+      "name": "Vihaan Toddler",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 5412864
+    },
+    {
+      "id": "Kids_Boy_6",
+      "name": "Reyansh Active Boy",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 5399139
+    },
+    {
+      "id": "Kids_Boy_7",
+      "name": "Dhruv Curious Boy",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 5409136
+    },
+    {
+      "id": "Kids_Girl7",
+      "name": "Pooja School Kid",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 5409347
+    },
+    {
+      "id": "Camel",
+      "name": "Desert Camel Oont",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 781666
+    },
+    {
+      "id": "Cow_2",
+      "name": "Spotted Cow",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 653118
+    },
+    {
+      "id": "Cow_3",
+      "name": "Dairy Cow",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 961080
+    },
+    {
+      "id": "Donkey",
+      "name": "Pack Donkey Gadha",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 811291
+    },
+    {
+      "id": "Donkey_2",
+      "name": "Working Donkey",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 909971
+    },
+    {
+      "id": "Goat",
+      "name": "Farm Goat Bakri",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 1859566
+    },
+    {
+      "id": "Goat_2",
+      "name": "Mountain Goat",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 912800
+    },
+    {
+      "id": "Horse",
+      "name": "Galloping Horse Ghoda",
+      "category": "Animals",
+      "isAnimal": true,
+      "hasFront": false,
+      "verifiedViews": [
+        "front-side"
+      ],
+      "missingViews": [
+        "front",
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 6,
+      "bytes": 926388
+    },
+    {
+      "id": "Girl_in_dress_2",
+      "name": "Pari Festive Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3406806
+    },
+    {
+      "id": "Kids_Girl4",
+      "name": "Khushi Happy Girl",
+      "category": "Kids & Children",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3296669
+    },
+    {
+      "id": "Old_Man3",
+      "name": "Village Elder Chacha",
+      "category": "Elders & Sages",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3424233
+    },
+    {
+      "id": "Sipahi",
+      "name": "Sipahi Royal Guard",
+      "category": "Royals & Warriors",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 2053361
+    },
+    {
+      "id": "Village_Man_2",
+      "name": "Village Elder Mukhiya",
+      "category": "Village & Rural",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3230060
+    },
+    {
+      "id": "Western_Girl2",
+      "name": "Sophia Chic Girl",
+      "category": "Modern & Casual",
+      "isAnimal": false,
+      "hasFront": true,
+      "verifiedViews": [
+        "front",
+        "front-side"
+      ],
+      "missingViews": [
+        "left-side",
+        "right-side",
+        "back",
+        "back-2"
+      ],
+      "completeSixViews": false,
+      "filesCount": 9,
+      "bytes": 3180307
+    }
+  ]
+}

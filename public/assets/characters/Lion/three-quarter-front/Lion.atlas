@@ -1,0 +1,90 @@
+
+Lion.png
+size: 2532,1536
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: true
+  xy: 2, 35
+  size: 505, 845
+  orig: 505, 845
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: false
+  xy: 1770, 811
+  size: 452, 723
+  orig: 452, 723
+  offset: 0, 0
+  index: -1
+Body
+  rotate: true
+  xy: 1119, 384
+  size: 1150, 649
+  orig: 1150, 649
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 1059, 2
+  size: 380, 705
+  orig: 380, 705
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 1770, 429
+  size: 380, 705
+  orig: 380, 705
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 2, 542
+  size: 992, 1115
+  orig: 992, 1115
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 849, 165
+  size: 62, 89
+  orig: 62, 89
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: true
+  xy: 849, 256
+  size: 284, 208
+  orig: 284, 208
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 2224, 1230
+  size: 292, 304
+  orig: 292, 304
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 1059, 451
+  size: 49, 89
+  orig: 49, 89
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 1766, 20
+  size: 763, 362
+  orig: 763, 362
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 2224, 879
+  size: 349, 165
+  orig: 349, 165
+  offset: 0, 0
+  index: -1

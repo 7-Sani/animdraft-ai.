@@ -84,7 +84,7 @@ export function getAnimationCategoryInfo(animName) {
 export default function AnimationCard({
   animation,
   character,
-  selectedAngle = 'front',
+  selectedAngle = 'front-side',
   isSelected = false,
   onSelect
 }) {
@@ -104,14 +104,14 @@ export default function AnimationCard({
   const catInfo = getAnimationCategoryInfo(rawTitle);
   const CategoryIcon = catInfo.Icon;
 
-  // AutoDraft thumbnail source: .gif from official CDN (human characters only; animals show animal portrait)
+  // AutoDraft thumbnail source: always use full-body .gif on cards so limbs/heads never look detached
   const isAnimal = isAnimalCharacter(character);
-  const gifUrl = isAnimal ? null : getAutodraftAnimationThumbnail(rawTitle, selectedAngle);
+  const gifUrl = isAnimal ? null : getAutodraftAnimationThumbnail(rawTitle, selectedAngle, true);
 
   // Character fallback portrait if gif not available
   const charFallback = (selectedAngle === 'front' && character?.frontAvatar)
     ? character.frontAvatar
-    : (character?.avatar || character?.sideAvatar || `https://assets.autodraft.kr/canvas-animations/characters/${character?.baseId || character?.id || 'deepak'}/Idle.png`);
+    : (character?.avatar || character?.sideAvatar || `/assets/characters/${character?.baseId || character?.id || 'deepak'}/three-quarter-front/Idle.png`);
 
   return (
     <div

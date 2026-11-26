@@ -18,12 +18,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.webp"
+    "avatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/deepak/three-quarter-front/deepak.atlas",
+    "spineJson": "/assets/characters/deepak/three-quarter-front/deepak.json",
+    "spineWebp": "/assets/characters/deepak/three-quarter-front/deepak.webp"
   },
   {
     "id": "Boy_5",
@@ -40,12 +40,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_5/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_5/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_5/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_5/Boy_5.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_5/Boy_5.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_5/Boy_5.webp"
+    "avatar": "/assets/characters/Boy_5/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_5/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_5/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_5/three-quarter-front/Boy_5.atlas",
+    "spineJson": "/assets/characters/Boy_5/three-quarter-front/Boy_5.json",
+    "spineWebp": "/assets/characters/Boy_5/three-quarter-front/Boy_5.webp"
   },
   {
     "id": "Boy_6",
@@ -62,12 +62,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_6/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_6/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_6/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_6/Boy_6.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_6/Boy_6.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_6/Boy_6.webp"
+    "avatar": "/assets/characters/Boy_6/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_6/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_6/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_6/three-quarter-front/Boy_6.atlas",
+    "spineJson": "/assets/characters/Boy_6/three-quarter-front/Boy_6.json",
+    "spineWebp": "/assets/characters/Boy_6/three-quarter-front/Boy_6.webp"
   },
   {
     "id": "Boy_7",
@@ -83,12 +83,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_7/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_7/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_7/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_7/Boy_7.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_7/Boy_7.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_7/Boy_7.webp"
+    "avatar": "/assets/characters/Boy_7/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_7/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_7/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_7/three-quarter-front/Boy_7.atlas",
+    "spineJson": "/assets/characters/Boy_7/three-quarter-front/Boy_7.json",
+    "spineWebp": "/assets/characters/Boy_7/three-quarter-front/Boy_7.webp"
   },
   {
     "id": "Boy_8",
@@ -105,12 +105,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_8/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_8/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_8/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_8/Boy_8.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_8/Boy_8.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_8/Boy_8.webp"
+    "avatar": "/assets/characters/Boy_8/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_8/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_8/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_8/three-quarter-front/Boy_8.atlas",
+    "spineJson": "/assets/characters/Boy_8/three-quarter-front/Boy_8.json",
+    "spineWebp": "/assets/characters/Boy_8/three-quarter-front/Boy_8.webp"
   },
   {
     "id": "Boy_10",
@@ -127,12 +127,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_10/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_10/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_10/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_10/Boy_10.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_10/Boy_10.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_10/Boy_10.webp"
+    "avatar": "/assets/characters/Boy_10/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_10/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_10/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_10/three-quarter-front/Boy_10.atlas",
+    "spineJson": "/assets/characters/Boy_10/three-quarter-front/Boy_10.json",
+    "spineWebp": "/assets/characters/Boy_10/three-quarter-front/Boy_10.webp"
   },
   {
     "id": "Boy_11",
@@ -149,12 +149,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_11/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_11/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_11/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_11/Boy_11.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_11/Boy_11.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_11/Boy_11.webp"
+    "avatar": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_11/three-quarter-front/Boy_11.atlas",
+    "spineJson": "/assets/characters/Boy_11/three-quarter-front/Boy_11.json",
+    "spineWebp": "/assets/characters/Boy_11/three-quarter-front/Boy_11.webp"
   },
   {
     "id": "Prince",
@@ -172,12 +172,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.webp"
+    "avatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Prince/three-quarter-front/Prince.atlas",
+    "spineJson": "/assets/characters/Prince/three-quarter-front/Prince.json",
+    "spineWebp": "/assets/characters/Prince/three-quarter-front/Prince.webp"
   },
   {
     "id": "King1",
@@ -194,12 +194,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.webp"
+    "avatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/King1/three-quarter-front/King1.atlas",
+    "spineJson": "/assets/characters/King1/three-quarter-front/King1.json",
+    "spineWebp": "/assets/characters/King1/three-quarter-front/King1.webp"
   },
   {
     "id": "King2",
@@ -217,12 +217,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/King2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/King2/King2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/King2/King2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/King2/King2.webp"
+    "avatar": "/assets/characters/King2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/King2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/King2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/King2/three-quarter-front/King2.atlas",
+    "spineJson": "/assets/characters/King2/three-quarter-front/King2.json",
+    "spineWebp": "/assets/characters/King2/three-quarter-front/King2.webp"
   },
   {
     "id": "Senapati",
@@ -239,12 +239,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Senapati/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Senapati/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Senapati/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Senapati/Senapati.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Senapati/Senapati.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Senapati/Senapati.webp"
+    "avatar": "/assets/characters/Senapati/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Senapati/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Senapati/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Senapati/three-quarter-front/Senapati.atlas",
+    "spineJson": "/assets/characters/Senapati/three-quarter-front/Senapati.json",
+    "spineWebp": "/assets/characters/Senapati/three-quarter-front/Senapati.webp"
   },
   {
     "id": "women_in_dress_2",
@@ -260,12 +260,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress_2/women_in_dress_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress_2/women_in_dress_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress_2/women_in_dress_2.webp"
+    "avatar": "/assets/characters/women_in_dress_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/women_in_dress_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/women_in_dress_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/women_in_dress_2/three-quarter-front/women_in_dress_2.atlas",
+    "spineJson": "/assets/characters/women_in_dress_2/three-quarter-front/women_in_dress_2.json",
+    "spineWebp": "/assets/characters/women_in_dress_2/three-quarter-front/women_in_dress_2.webp"
   },
   {
     "id": "women_in_dress",
@@ -281,12 +281,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress/women_in_dress.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress/women_in_dress.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress/women_in_dress.webp"
+    "avatar": "/assets/characters/women_in_dress/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/women_in_dress/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/women_in_dress/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/women_in_dress/three-quarter-front/women_in_dress.atlas",
+    "spineJson": "/assets/characters/women_in_dress/three-quarter-front/women_in_dress.json",
+    "spineWebp": "/assets/characters/women_in_dress/three-quarter-front/women_in_dress.webp"
   },
   {
     "id": "Western_Boy",
@@ -303,12 +303,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy/Western_Boy.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy/Western_Boy.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy/Western_Boy.webp"
+    "avatar": "/assets/characters/Western_Boy/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Boy/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Boy/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Boy/three-quarter-front/Western_Boy.atlas",
+    "spineJson": "/assets/characters/Western_Boy/three-quarter-front/Western_Boy.json",
+    "spineWebp": "/assets/characters/Western_Boy/three-quarter-front/Western_Boy.webp"
   },
   {
     "id": "Old_Man2",
@@ -325,12 +325,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man2/Old_Man2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man2/Old_Man2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man2/Old_Man2.webp"
+    "avatar": "/assets/characters/Old_Man2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Old_Man2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Old_Man2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Old_Man2/three-quarter-front/Old_Man2.atlas",
+    "spineJson": "/assets/characters/Old_Man2/three-quarter-front/Old_Man2.json",
+    "spineWebp": "/assets/characters/Old_Man2/three-quarter-front/Old_Man2.webp"
   },
   {
     "id": "Village_Man_3",
@@ -348,12 +348,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_3/Village_Man_3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_3/Village_Man_3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_3/Village_Man_3.webp"
+    "avatar": "/assets/characters/Village_Man_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man_3/three-quarter-front/Village_Man_3.atlas",
+    "spineJson": "/assets/characters/Village_Man_3/three-quarter-front/Village_Man_3.json",
+    "spineWebp": "/assets/characters/Village_Man_3/three-quarter-front/Village_Man_3.webp"
   },
   {
     "id": "Village_Women_2",
@@ -370,12 +370,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_2/Village_Women_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_2/Village_Women_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_2/Village_Women_2.webp"
+    "avatar": "/assets/characters/Village_Women_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_2/three-quarter-front/Village_Women_2.atlas",
+    "spineJson": "/assets/characters/Village_Women_2/three-quarter-front/Village_Women_2.json",
+    "spineWebp": "/assets/characters/Village_Women_2/three-quarter-front/Village_Women_2.webp"
   },
   {
     "id": "Horror_Man1",
@@ -393,12 +393,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.webp"
+    "avatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.atlas",
+    "spineJson": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.json",
+    "spineWebp": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.webp"
   },
   {
     "id": "Old_Women_1",
@@ -414,12 +414,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Women_1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Women_1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Women_1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Women_1/Old_Women_1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Women_1/Old_Women_1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Women_1/Old_Women_1.webp"
+    "avatar": "/assets/characters/Old_Women_1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Old_Women_1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Old_Women_1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Old_Women_1/three-quarter-front/Old_Women_1.atlas",
+    "spineJson": "/assets/characters/Old_Women_1/three-quarter-front/Old_Women_1.json",
+    "spineWebp": "/assets/characters/Old_Women_1/three-quarter-front/Old_Women_1.webp"
   },
   {
     "id": "Horror_Man2",
@@ -437,12 +437,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man2/Horror_Man2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man2/Horror_Man2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man2/Horror_Man2.webp"
+    "avatar": "/assets/characters/Horror_Man2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Man2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Man2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Man2/three-quarter-front/Horror_Man2.atlas",
+    "spineJson": "/assets/characters/Horror_Man2/three-quarter-front/Horror_Man2.json",
+    "spineWebp": "/assets/characters/Horror_Man2/three-quarter-front/Horror_Man2.webp"
   },
   {
     "id": "Muslim_Boy",
@@ -451,12 +451,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Muslim_Boy/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Muslim_Boy/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Muslim_Boy/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Muslim_Boy/Muslim_Boy.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Muslim_Boy/Muslim_Boy.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Muslim_Boy/Muslim_Boy.webp"
+    "avatar": "/assets/characters/Muslim_Boy/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Muslim_Boy/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Muslim_Boy/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Muslim_Boy/three-quarter-front/Muslim_Boy.atlas",
+    "spineJson": "/assets/characters/Muslim_Boy/three-quarter-front/Muslim_Boy.json",
+    "spineWebp": "/assets/characters/Muslim_Boy/three-quarter-front/Muslim_Boy.webp"
   },
   {
     "id": "Sheikh",
@@ -465,12 +465,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sheikh/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sheikh/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sheikh/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sheikh/Sheikh.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sheikh/Sheikh.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sheikh/Sheikh.webp"
+    "avatar": "/assets/characters/Sheikh/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sheikh/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sheikh/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sheikh/three-quarter-front/Sheikh.atlas",
+    "spineJson": "/assets/characters/Sheikh/three-quarter-front/Sheikh.json",
+    "spineWebp": "/assets/characters/Sheikh/three-quarter-front/Sheikh.webp"
   },
   {
     "id": "Village_Man_4",
@@ -479,12 +479,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_4/Village_Man_4.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_4/Village_Man_4.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_4/Village_Man_4.webp"
+    "avatar": "/assets/characters/Village_Man_4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man_4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man_4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man_4/three-quarter-front/Village_Man_4.atlas",
+    "spineJson": "/assets/characters/Village_Man_4/three-quarter-front/Village_Man_4.json",
+    "spineWebp": "/assets/characters/Village_Man_4/three-quarter-front/Village_Man_4.webp"
   },
   {
     "id": "Doctor",
@@ -493,12 +493,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Doctor/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Doctor/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Doctor/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Doctor/Doctor.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Doctor/Doctor.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Doctor/Doctor.webp"
+    "avatar": "/assets/characters/Doctor/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Doctor/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Doctor/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Doctor/three-quarter-front/Doctor.atlas",
+    "spineJson": "/assets/characters/Doctor/three-quarter-front/Doctor.json",
+    "spineWebp": "/assets/characters/Doctor/three-quarter-front/Doctor.webp"
   },
   {
     "id": "Kankal",
@@ -507,12 +507,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.webp"
+    "avatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kankal/three-quarter-front/Kankal.atlas",
+    "spineJson": "/assets/characters/Kankal/three-quarter-front/Kankal.json",
+    "spineWebp": "/assets/characters/Kankal/three-quarter-front/Kankal.webp"
   },
   {
     "id": "Western_Boy3",
@@ -521,12 +521,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy3/Western_Boy3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy3/Western_Boy3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy3/Western_Boy3.webp"
+    "avatar": "/assets/characters/Western_Boy3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Boy3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Boy3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Boy3/three-quarter-front/Western_Boy3.atlas",
+    "spineJson": "/assets/characters/Western_Boy3/three-quarter-front/Western_Boy3.json",
+    "spineWebp": "/assets/characters/Western_Boy3/three-quarter-front/Western_Boy3.webp"
   },
   {
     "id": "Princess",
@@ -535,12 +535,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.webp"
+    "avatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Princess/three-quarter-front/Princess.atlas",
+    "spineJson": "/assets/characters/Princess/three-quarter-front/Princess.json",
+    "spineWebp": "/assets/characters/Princess/three-quarter-front/Princess.webp"
   },
   {
     "id": "Kids_Girl6",
@@ -549,12 +549,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl6/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl6/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl6/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl6/Kids_Girl6.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl6/Kids_Girl6.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl6/Kids_Girl6.webp"
+    "avatar": "/assets/characters/Kids_Girl6/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl6/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl6/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl6/three-quarter-front/Kids_Girl6.atlas",
+    "spineJson": "/assets/characters/Kids_Girl6/three-quarter-front/Kids_Girl6.json",
+    "spineWebp": "/assets/characters/Kids_Girl6/three-quarter-front/Kids_Girl6.webp"
   },
   {
     "id": "Kids_Girl5",
@@ -563,12 +563,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl5/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl5/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl5/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl5/Kids_Girl5.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl5/Kids_Girl5.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl5/Kids_Girl5.webp"
+    "avatar": "/assets/characters/Kids_Girl5/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl5/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl5/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl5/three-quarter-front/Kids_Girl5.atlas",
+    "spineJson": "/assets/characters/Kids_Girl5/three-quarter-front/Kids_Girl5.json",
+    "spineWebp": "/assets/characters/Kids_Girl5/three-quarter-front/Kids_Girl5.webp"
   },
   {
     "id": "Cow",
@@ -577,12 +577,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.webp"
+    "avatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Cow/three-quarter-front/Cow.atlas",
+    "spineJson": "/assets/characters/Cow/three-quarter-front/Cow.json",
+    "spineWebp": "/assets/characters/Cow/three-quarter-front/Cow.webp"
   },
   {
     "id": "Pig",
@@ -591,12 +591,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Pig/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Pig/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Pig/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Pig/Pig.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Pig/Pig.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Pig/Pig.webp"
+    "avatar": "/assets/characters/Pig/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Pig/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Pig/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Pig/three-quarter-front/Pig.atlas",
+    "spineJson": "/assets/characters/Pig/three-quarter-front/Pig.json",
+    "spineWebp": "/assets/characters/Pig/three-quarter-front/Pig.webp"
   },
   {
     "id": "Tiger",
@@ -605,12 +605,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.webp"
+    "avatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Tiger/three-quarter-front/Tiger.atlas",
+    "spineJson": "/assets/characters/Tiger/three-quarter-front/Tiger.json",
+    "spineWebp": "/assets/characters/Tiger/three-quarter-front/Tiger.webp"
   },
   {
     "id": "Fire_Man",
@@ -619,12 +619,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man/Fire_Man.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man/Fire_Man.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man/Fire_Man.webp"
+    "avatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Fire_Man/three-quarter-front/Fire_Man.atlas",
+    "spineJson": "/assets/characters/Fire_Man/three-quarter-front/Fire_Man.json",
+    "spineWebp": "/assets/characters/Fire_Man/three-quarter-front/Fire_Man.webp"
   },
   {
     "id": "Fire_Man_Front",
@@ -633,12 +633,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man_Front/Fire_Man_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man_Front/Fire_Man_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man_Front/Fire_Man_Front.webp"
+    "avatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Fire_Man/front/Fire_Man_Front.atlas",
+    "spineJson": "/assets/characters/Fire_Man/front/Fire_Man_Front.json",
+    "spineWebp": "/assets/characters/Fire_Man/front/Fire_Man_Front.webp"
   },
   {
     "id": "Baba",
@@ -658,12 +658,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba/Baba.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba/Baba.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba/Baba.webp"
+    "avatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Baba/three-quarter-front/Baba.atlas",
+    "spineJson": "/assets/characters/Baba/three-quarter-front/Baba.json",
+    "spineWebp": "/assets/characters/Baba/three-quarter-front/Baba.webp"
   },
   {
     "id": "Baba_Front",
@@ -683,12 +683,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba_Front/Baba_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba_Front/Baba_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba_Front/Baba_Front.webp"
+    "avatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Baba/front/Baba_Front.atlas",
+    "spineJson": "/assets/characters/Baba/front/Baba_Front.json",
+    "spineWebp": "/assets/characters/Baba/front/Baba_Front.webp"
   },
   {
     "id": "Kids_Boy1",
@@ -706,12 +706,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.webp"
+    "avatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.atlas",
+    "spineJson": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.json",
+    "spineWebp": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.webp"
   },
   {
     "id": "Kids_Boy1_Front",
@@ -729,12 +729,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1_Front/Kids_Boy1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1_Front/Kids_Boy1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1_Front/Kids_Boy1_Front.webp"
+    "avatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy1/front/Kids_Boy1_Front.atlas",
+    "spineJson": "/assets/characters/Kids_Boy1/front/Kids_Boy1_Front.json",
+    "spineWebp": "/assets/characters/Kids_Boy1/front/Kids_Boy1_Front.webp"
   },
   {
     "id": "Village_Women_3",
@@ -750,12 +750,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3/Village_Women_3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3/Village_Women_3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3/Village_Women_3.webp"
+    "avatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_3/three-quarter-front/Village_Women_3.atlas",
+    "spineJson": "/assets/characters/Village_Women_3/three-quarter-front/Village_Women_3.json",
+    "spineWebp": "/assets/characters/Village_Women_3/three-quarter-front/Village_Women_3.webp"
   },
   {
     "id": "Village_Women_3_Front",
@@ -771,12 +771,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3_Front/Village_Women_3_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3_Front/Village_Women_3_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3_Front/Village_Women_3_Front.webp"
+    "avatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_3/front/Village_Women_3_Front.atlas",
+    "spineJson": "/assets/characters/Village_Women_3/front/Village_Women_3_Front.json",
+    "spineWebp": "/assets/characters/Village_Women_3/front/Village_Women_3_Front.webp"
   },
   {
     "id": "Kids_Girl3",
@@ -792,12 +792,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3/Kids_Girl3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3/Kids_Girl3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3/Kids_Girl3.webp"
+    "avatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl3/three-quarter-front/Kids_Girl3.atlas",
+    "spineJson": "/assets/characters/Kids_Girl3/three-quarter-front/Kids_Girl3.json",
+    "spineWebp": "/assets/characters/Kids_Girl3/three-quarter-front/Kids_Girl3.webp"
   },
   {
     "id": "Kids_Girl3_Front",
@@ -813,12 +813,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3_Front/Kids_Girl3_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3_Front/Kids_Girl3_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3_Front/Kids_Girl3_Front.webp"
+    "avatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl3/front/Kids_Girl3_Front.atlas",
+    "spineJson": "/assets/characters/Kids_Girl3/front/Kids_Girl3_Front.json",
+    "spineWebp": "/assets/characters/Kids_Girl3/front/Kids_Girl3_Front.webp"
   },
   {
     "id": "Kids_Girl1",
@@ -834,12 +834,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.webp"
+    "avatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.atlas",
+    "spineJson": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.json",
+    "spineWebp": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.webp"
   },
   {
     "id": "Kids_Girl1_Front",
@@ -855,12 +855,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1_Front/Kids_Girl1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1_Front/Kids_Girl1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1_Front/Kids_Girl1_Front.webp"
+    "avatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl1/front/Kids_Girl1_Front.atlas",
+    "spineJson": "/assets/characters/Kids_Girl1/front/Kids_Girl1_Front.json",
+    "spineWebp": "/assets/characters/Kids_Girl1/front/Kids_Girl1_Front.webp"
   },
   {
     "id": "Village_Women_4",
@@ -877,12 +877,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4/Village_Women_4.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4/Village_Women_4.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4/Village_Women_4.webp"
+    "avatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_4/three-quarter-front/Village_Women_4.atlas",
+    "spineJson": "/assets/characters/Village_Women_4/three-quarter-front/Village_Women_4.json",
+    "spineWebp": "/assets/characters/Village_Women_4/three-quarter-front/Village_Women_4.webp"
   },
   {
     "id": "Village_Women_4_Front",
@@ -899,12 +899,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4_Front/Village_Women_4_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4_Front/Village_Women_4_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4_Front/Village_Women_4_Front.webp"
+    "avatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_4/front/Village_Women_4_Front.atlas",
+    "spineJson": "/assets/characters/Village_Women_4/front/Village_Women_4_Front.json",
+    "spineWebp": "/assets/characters/Village_Women_4/front/Village_Women_4_Front.webp"
   },
   {
     "id": "Village_Women_1",
@@ -921,12 +921,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1/Village_Women_1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1/Village_Women_1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1/Village_Women_1.webp"
+    "avatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_1/three-quarter-front/Village_Women_1.atlas",
+    "spineJson": "/assets/characters/Village_Women_1/three-quarter-front/Village_Women_1.json",
+    "spineWebp": "/assets/characters/Village_Women_1/three-quarter-front/Village_Women_1.webp"
   },
   {
     "id": "Village_Women_1_Front",
@@ -943,12 +943,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1_Front/Village_Women_1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1_Front/Village_Women_1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1_Front/Village_Women_1_Front.webp"
+    "avatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Women_1/front/Village_Women_1_Front.atlas",
+    "spineJson": "/assets/characters/Village_Women_1/front/Village_Women_1_Front.json",
+    "spineWebp": "/assets/characters/Village_Women_1/front/Village_Women_1_Front.webp"
   },
   {
     "id": "Western_Boy2",
@@ -964,12 +964,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2/Western_Boy2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2/Western_Boy2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2/Western_Boy2.webp"
+    "avatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Boy2/three-quarter-front/Western_Boy2.atlas",
+    "spineJson": "/assets/characters/Western_Boy2/three-quarter-front/Western_Boy2.json",
+    "spineWebp": "/assets/characters/Western_Boy2/three-quarter-front/Western_Boy2.webp"
   },
   {
     "id": "Western_Boy2_Front",
@@ -985,12 +985,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2_Front/Western_Boy2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2_Front/Western_Boy2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2_Front/Western_Boy2_Front.webp"
+    "avatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Boy2/front/Western_Boy2_Front.atlas",
+    "spineJson": "/assets/characters/Western_Boy2/front/Western_Boy2_Front.json",
+    "spineWebp": "/assets/characters/Western_Boy2/front/Western_Boy2_Front.webp"
   },
   {
     "id": "Western_Girl1",
@@ -1007,12 +1007,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1/Western_Girl1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1/Western_Girl1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1/Western_Girl1.webp"
+    "avatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl1/three-quarter-front/Western_Girl1.atlas",
+    "spineJson": "/assets/characters/Western_Girl1/three-quarter-front/Western_Girl1.json",
+    "spineWebp": "/assets/characters/Western_Girl1/three-quarter-front/Western_Girl1.webp"
   },
   {
     "id": "Western_Girl1_Front",
@@ -1029,12 +1029,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1_Front/Western_Girl1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1_Front/Western_Girl1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1_Front/Western_Girl1_Front.webp"
+    "avatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl1/front/Western_Girl1_Front.atlas",
+    "spineJson": "/assets/characters/Western_Girl1/front/Western_Girl1_Front.json",
+    "spineWebp": "/assets/characters/Western_Girl1/front/Western_Girl1_Front.webp"
   },
   {
     "id": "Western_Girl4",
@@ -1043,12 +1043,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4/Western_Girl4.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4/Western_Girl4.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4/Western_Girl4.webp"
+    "avatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl4/three-quarter-front/Western_Girl4.atlas",
+    "spineJson": "/assets/characters/Western_Girl4/three-quarter-front/Western_Girl4.json",
+    "spineWebp": "/assets/characters/Western_Girl4/three-quarter-front/Western_Girl4.webp"
   },
   {
     "id": "Western_Girl4_Front",
@@ -1057,12 +1057,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4_Front/Western_Girl4_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4_Front/Western_Girl4_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4_Front/Western_Girl4_Front.webp"
+    "avatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl4/front/Western_Girl4_Front.atlas",
+    "spineJson": "/assets/characters/Western_Girl4/front/Western_Girl4_Front.json",
+    "spineWebp": "/assets/characters/Western_Girl4/front/Western_Girl4_Front.webp"
   },
   {
     "id": "Zebra",
@@ -1071,12 +1071,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Zebra/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Zebra/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Zebra/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Zebra/Zebra.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Zebra/Zebra.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Zebra/Zebra.webp"
+    "avatar": "/assets/characters/Zebra/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Zebra/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Zebra/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Zebra/three-quarter-front/Zebra.atlas",
+    "spineJson": "/assets/characters/Zebra/three-quarter-front/Zebra.json",
+    "spineWebp": "/assets/characters/Zebra/three-quarter-front/Zebra.webp"
   },
   {
     "id": "Deer",
@@ -1085,12 +1085,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Deer/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Deer/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Deer/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Deer/Deer.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Deer/Deer.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Deer/Deer.webp"
+    "avatar": "/assets/characters/Deer/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Deer/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Deer/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Deer/three-quarter-front/Deer.atlas",
+    "spineJson": "/assets/characters/Deer/three-quarter-front/Deer.json",
+    "spineWebp": "/assets/characters/Deer/three-quarter-front/Deer.webp"
   },
   {
     "id": "Cheetah",
@@ -1099,12 +1099,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cheetah/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cheetah/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cheetah/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cheetah/Cheetah.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cheetah/Cheetah.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cheetah/Cheetah.webp"
+    "avatar": "/assets/characters/Cheetah/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Cheetah/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Cheetah/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Cheetah/three-quarter-front/Cheetah.atlas",
+    "spineJson": "/assets/characters/Cheetah/three-quarter-front/Cheetah.json",
+    "spineWebp": "/assets/characters/Cheetah/three-quarter-front/Cheetah.webp"
   },
   {
     "id": "Fox",
@@ -1113,12 +1113,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Fox/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fox/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fox/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fox/Fox.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fox/Fox.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fox/Fox.webp"
+    "avatar": "/assets/characters/Fox/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Fox/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Fox/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Fox/three-quarter-front/Fox.atlas",
+    "spineJson": "/assets/characters/Fox/three-quarter-front/Fox.json",
+    "spineWebp": "/assets/characters/Fox/three-quarter-front/Fox.webp"
   },
   {
     "id": "Lion",
@@ -1127,12 +1127,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.webp"
+    "avatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Lion/three-quarter-front/Lion.atlas",
+    "spineJson": "/assets/characters/Lion/three-quarter-front/Lion.json",
+    "spineWebp": "/assets/characters/Lion/three-quarter-front/Lion.webp"
   },
   {
     "id": "Sadhu",
@@ -1141,12 +1141,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.webp"
+    "avatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sadhu/three-quarter-front/Sadhu.atlas",
+    "spineJson": "/assets/characters/Sadhu/three-quarter-front/Sadhu.json",
+    "spineWebp": "/assets/characters/Sadhu/three-quarter-front/Sadhu.webp"
   },
   {
     "id": "Sadhu_Front",
@@ -1155,12 +1155,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Elders & Sages",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_Front/Sadhu_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_Front/Sadhu_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_Front/Sadhu_Front.webp"
+    "avatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sadhu/front/Sadhu_Front.atlas",
+    "spineJson": "/assets/characters/Sadhu/front/Sadhu_Front.json",
+    "spineWebp": "/assets/characters/Sadhu/front/Sadhu_Front.webp"
   },
   {
     "id": "Sadhu_2",
@@ -1169,12 +1169,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2/Sadhu_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2/Sadhu_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2/Sadhu_2.webp"
+    "avatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sadhu_2/three-quarter-front/Sadhu_2.atlas",
+    "spineJson": "/assets/characters/Sadhu_2/three-quarter-front/Sadhu_2.json",
+    "spineWebp": "/assets/characters/Sadhu_2/three-quarter-front/Sadhu_2.webp"
   },
   {
     "id": "Sadhu_2_Front",
@@ -1183,12 +1183,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Elders & Sages",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2_Front/Sadhu_2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2_Front/Sadhu_2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2_Front/Sadhu_2_Front.webp"
+    "avatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sadhu_2/front/Sadhu_2_Front.atlas",
+    "spineJson": "/assets/characters/Sadhu_2/front/Sadhu_2_Front.json",
+    "spineWebp": "/assets/characters/Sadhu_2/front/Sadhu_2_Front.webp"
   },
   {
     "id": "Village_Girl",
@@ -1204,12 +1204,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.webp"
+    "avatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.atlas",
+    "spineJson": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.json",
+    "spineWebp": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.webp"
   },
   {
     "id": "Village_Girl_Front",
@@ -1225,12 +1225,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl_Front/Village_Girl_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl_Front/Village_Girl_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl_Front/Village_Girl_Front.webp"
+    "avatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Girl/front/Village_Girl_Front.atlas",
+    "spineJson": "/assets/characters/Village_Girl/front/Village_Girl_Front.json",
+    "spineWebp": "/assets/characters/Village_Girl/front/Village_Girl_Front.webp"
   },
   {
     "id": "Village_Man",
@@ -1245,12 +1245,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.webp"
+    "avatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man/three-quarter-front/Village_Man.atlas",
+    "spineJson": "/assets/characters/Village_Man/three-quarter-front/Village_Man.json",
+    "spineWebp": "/assets/characters/Village_Man/three-quarter-front/Village_Man.webp"
   },
   {
     "id": "Village_Man_Front",
@@ -1265,12 +1265,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_Front/Village_Man_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_Front/Village_Man_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_Front/Village_Man_Front.webp"
+    "avatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man/front/Village_Man_Front.atlas",
+    "spineJson": "/assets/characters/Village_Man/front/Village_Man_Front.json",
+    "spineWebp": "/assets/characters/Village_Man/front/Village_Man_Front.webp"
   },
   {
     "id": "Boy_2",
@@ -1286,12 +1286,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2/Boy_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2/Boy_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2/Boy_2.webp"
+    "avatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_2/three-quarter-front/Boy_2.atlas",
+    "spineJson": "/assets/characters/Boy_2/three-quarter-front/Boy_2.json",
+    "spineWebp": "/assets/characters/Boy_2/three-quarter-front/Boy_2.webp"
   },
   {
     "id": "Boy_2_Front",
@@ -1307,12 +1307,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2_Front/Boy_2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2_Front/Boy_2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2_Front/Boy_2_Front.webp"
+    "avatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_2/front/Boy_2_Front.atlas",
+    "spineJson": "/assets/characters/Boy_2/front/Boy_2_Front.json",
+    "spineWebp": "/assets/characters/Boy_2/front/Boy_2_Front.webp"
   },
   {
     "id": "Boy_3",
@@ -1329,12 +1329,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3/Boy_3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3/Boy_3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3/Boy_3.webp"
+    "avatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_3/three-quarter-front/Boy_3.atlas",
+    "spineJson": "/assets/characters/Boy_3/three-quarter-front/Boy_3.json",
+    "spineWebp": "/assets/characters/Boy_3/three-quarter-front/Boy_3.webp"
   },
   {
     "id": "Boy_3_Front",
@@ -1351,12 +1351,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3_Front/Boy_3_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3_Front/Boy_3_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3_Front/Boy_3_Front.webp"
+    "avatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_3/front/Boy_3_Front.atlas",
+    "spineJson": "/assets/characters/Boy_3/front/Boy_3_Front.json",
+    "spineWebp": "/assets/characters/Boy_3/front/Boy_3_Front.webp"
   },
   {
     "id": "Office_Woman",
@@ -1365,12 +1365,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman/Office_Woman.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman/Office_Woman.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman/Office_Woman.webp"
+    "avatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Office_Woman/three-quarter-front/Office_Woman.atlas",
+    "spineJson": "/assets/characters/Office_Woman/three-quarter-front/Office_Woman.json",
+    "spineWebp": "/assets/characters/Office_Woman/three-quarter-front/Office_Woman.webp"
   },
   {
     "id": "Office_Woman_Front",
@@ -1379,12 +1379,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman_Front/Office_Woman_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman_Front/Office_Woman_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman_Front/Office_Woman_Front.webp"
+    "avatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Office_Woman/front/Office_Woman_Front.atlas",
+    "spineJson": "/assets/characters/Office_Woman/front/Office_Woman_Front.json",
+    "spineWebp": "/assets/characters/Office_Woman/front/Office_Woman_Front.webp"
   },
   {
     "id": "Boy_4",
@@ -1401,12 +1401,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4/Boy_4.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4/Boy_4.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4/Boy_4.webp"
+    "avatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_4/three-quarter-front/Boy_4.atlas",
+    "spineJson": "/assets/characters/Boy_4/three-quarter-front/Boy_4.json",
+    "spineWebp": "/assets/characters/Boy_4/three-quarter-front/Boy_4.webp"
   },
   {
     "id": "Boy_4_Front",
@@ -1423,12 +1423,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4_Front/Boy_4_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4_Front/Boy_4_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4_Front/Boy_4_Front.webp"
+    "avatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_4/front/Boy_4_Front.atlas",
+    "spineJson": "/assets/characters/Boy_4/front/Boy_4_Front.json",
+    "spineWebp": "/assets/characters/Boy_4/front/Boy_4_Front.webp"
   },
   {
     "id": "Boy_9",
@@ -1445,12 +1445,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9/Boy_9.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9/Boy_9.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9/Boy_9.webp"
+    "avatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_9/three-quarter-front/Boy_9.atlas",
+    "spineJson": "/assets/characters/Boy_9/three-quarter-front/Boy_9.json",
+    "spineWebp": "/assets/characters/Boy_9/three-quarter-front/Boy_9.webp"
   },
   {
     "id": "Boy_9_Front",
@@ -1467,12 +1467,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9_Front/Boy_9_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9_Front/Boy_9_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9_Front/Boy_9_Front.webp"
+    "avatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Boy_9/front/Boy_9_Front.atlas",
+    "spineJson": "/assets/characters/Boy_9/front/Boy_9_Front.json",
+    "spineWebp": "/assets/characters/Boy_9/front/Boy_9_Front.webp"
   },
   {
     "id": "Horror_Woman1",
@@ -1493,12 +1493,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1/Horror_Woman1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1/Horror_Woman1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1/Horror_Woman1.webp"
+    "avatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Woman1/three-quarter-front/Horror_Woman1.atlas",
+    "spineJson": "/assets/characters/Horror_Woman1/three-quarter-front/Horror_Woman1.json",
+    "spineWebp": "/assets/characters/Horror_Woman1/three-quarter-front/Horror_Woman1.webp"
   },
   {
     "id": "Horror_Woman1_Front",
@@ -1519,12 +1519,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1_Front/Horror_Woman1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1_Front/Horror_Woman1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1_Front/Horror_Woman1_Front.webp"
+    "avatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Woman1/front/Horror_Woman1_Front.atlas",
+    "spineJson": "/assets/characters/Horror_Woman1/front/Horror_Woman1_Front.json",
+    "spineWebp": "/assets/characters/Horror_Woman1/front/Horror_Woman1_Front.webp"
   },
   {
     "id": "Horror_Woman2",
@@ -1540,12 +1540,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2/Horror_Woman2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2/Horror_Woman2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2/Horror_Woman2.webp"
+    "avatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Woman2/three-quarter-front/Horror_Woman2.atlas",
+    "spineJson": "/assets/characters/Horror_Woman2/three-quarter-front/Horror_Woman2.json",
+    "spineWebp": "/assets/characters/Horror_Woman2/three-quarter-front/Horror_Woman2.webp"
   },
   {
     "id": "Horror_Woman2_Front",
@@ -1561,12 +1561,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2_Front/Horror_Woman2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2_Front/Horror_Woman2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2_Front/Horror_Woman2_Front.webp"
+    "avatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Woman2/front/Horror_Woman2_Front.atlas",
+    "spineJson": "/assets/characters/Horror_Woman2/front/Horror_Woman2_Front.json",
+    "spineWebp": "/assets/characters/Horror_Woman2/front/Horror_Woman2_Front.webp"
   },
   {
     "id": "Kids_Girl2",
@@ -1582,12 +1582,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2/Kids_Girl2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2/Kids_Girl2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2/Kids_Girl2.webp"
+    "avatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl2/three-quarter-front/Kids_Girl2.atlas",
+    "spineJson": "/assets/characters/Kids_Girl2/three-quarter-front/Kids_Girl2.json",
+    "spineWebp": "/assets/characters/Kids_Girl2/three-quarter-front/Kids_Girl2.webp"
   },
   {
     "id": "Kids_Girl2_Front",
@@ -1603,12 +1603,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2_Front/Kids_Girl2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2_Front/Kids_Girl2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2_Front/Kids_Girl2_Front.webp"
+    "avatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl2/front/Kids_Girl2_Front.atlas",
+    "spineJson": "/assets/characters/Kids_Girl2/front/Kids_Girl2_Front.json",
+    "spineWebp": "/assets/characters/Kids_Girl2/front/Kids_Girl2_Front.webp"
   },
   {
     "id": "Old_Man1",
@@ -1625,12 +1625,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1/Old_Man1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1/Old_Man1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1/Old_Man1.webp"
+    "avatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Old_Man1/three-quarter-front/Old_Man1.atlas",
+    "spineJson": "/assets/characters/Old_Man1/three-quarter-front/Old_Man1.json",
+    "spineWebp": "/assets/characters/Old_Man1/three-quarter-front/Old_Man1.webp"
   },
   {
     "id": "Old_Man1_Front",
@@ -1647,12 +1647,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1_Front/Old_Man1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1_Front/Old_Man1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1_Front/Old_Man1_Front.webp"
+    "avatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Old_Man1/front/Old_Man1_Front.atlas",
+    "spineJson": "/assets/characters/Old_Man1/front/Old_Man1_Front.json",
+    "spineWebp": "/assets/characters/Old_Man1/front/Old_Man1_Front.webp"
   },
   {
     "id": "Western_Girl3",
@@ -1661,12 +1661,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3/Western_Girl3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3/Western_Girl3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3/Western_Girl3.webp"
+    "avatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl3/three-quarter-front/Western_Girl3.atlas",
+    "spineJson": "/assets/characters/Western_Girl3/three-quarter-front/Western_Girl3.json",
+    "spineWebp": "/assets/characters/Western_Girl3/three-quarter-front/Western_Girl3.webp"
   },
   {
     "id": "Western_Girl3_Front",
@@ -1675,12 +1675,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3_Front/Western_Girl3_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3_Front/Western_Girl3_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3_Front/Western_Girl3_Front.webp"
+    "avatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl3/front/Western_Girl3_Front.atlas",
+    "spineJson": "/assets/characters/Western_Girl3/front/Western_Girl3_Front.json",
+    "spineWebp": "/assets/characters/Western_Girl3/front/Western_Girl3_Front.webp"
   },
   {
     "id": "Western_Girl5",
@@ -1689,12 +1689,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5/Western_Girl5.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5/Western_Girl5.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5/Western_Girl5.webp"
+    "avatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl5/three-quarter-front/Western_Girl5.atlas",
+    "spineJson": "/assets/characters/Western_Girl5/three-quarter-front/Western_Girl5.json",
+    "spineWebp": "/assets/characters/Western_Girl5/three-quarter-front/Western_Girl5.webp"
   },
   {
     "id": "Western_Girl5_Front",
@@ -1703,12 +1703,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5_Front/Western_Girl5_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5_Front/Western_Girl5_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5_Front/Western_Girl5_Front.webp"
+    "avatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl5/front/Western_Girl5_Front.atlas",
+    "spineJson": "/assets/characters/Western_Girl5/front/Western_Girl5_Front.json",
+    "spineWebp": "/assets/characters/Western_Girl5/front/Western_Girl5_Front.webp"
   },
   {
     "id": "business_man",
@@ -1726,12 +1726,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man/business_man.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man/business_man.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man/business_man.webp"
+    "avatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/business_man/three-quarter-front/business_man.atlas",
+    "spineJson": "/assets/characters/business_man/three-quarter-front/business_man.json",
+    "spineWebp": "/assets/characters/business_man/three-quarter-front/business_man.webp"
   },
   {
     "id": "business_man_Front",
@@ -1749,12 +1749,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man_Front/business_man_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man_Front/business_man_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man_Front/business_man_Front.webp"
+    "avatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/business_man/front/business_man_Front.atlas",
+    "spineJson": "/assets/characters/business_man/front/business_man_Front.json",
+    "spineWebp": "/assets/characters/business_man/front/business_man_Front.webp"
   },
   {
     "id": "Kids_Boy2",
@@ -1763,12 +1763,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2/Kids_Boy2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2/Kids_Boy2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2/Kids_Boy2.webp"
+    "avatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy2/three-quarter-front/Kids_Boy2.atlas",
+    "spineJson": "/assets/characters/Kids_Boy2/three-quarter-front/Kids_Boy2.json",
+    "spineWebp": "/assets/characters/Kids_Boy2/three-quarter-front/Kids_Boy2.webp"
   },
   {
     "id": "Kids_Boy2_Front",
@@ -1777,12 +1777,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2_Front/Kids_Boy2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2_Front/Kids_Boy2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2_Front/Kids_Boy2_Front.webp"
+    "avatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy2/front/Kids_Boy2_Front.atlas",
+    "spineJson": "/assets/characters/Kids_Boy2/front/Kids_Boy2_Front.json",
+    "spineWebp": "/assets/characters/Kids_Boy2/front/Kids_Boy2_Front.webp"
   },
   {
     "id": "Business_Woman",
@@ -1799,12 +1799,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.webp"
+    "avatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.atlas",
+    "spineJson": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.json",
+    "spineWebp": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.webp"
   },
   {
     "id": "Business_Woman_Front",
@@ -1821,12 +1821,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman_Front/Business_Woman_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman_Front/Business_Woman_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman_Front/Business_Woman_Front.webp"
+    "avatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Business_Woman/front/Business_Woman_Front.atlas",
+    "spineJson": "/assets/characters/Business_Woman/front/Business_Woman_Front.json",
+    "spineWebp": "/assets/characters/Business_Woman/front/Business_Woman_Front.webp"
   },
   {
     "id": "Constable",
@@ -1843,12 +1843,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable/Constable.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable/Constable.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable/Constable.webp"
+    "avatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Constable/three-quarter-front/Constable.atlas",
+    "spineJson": "/assets/characters/Constable/three-quarter-front/Constable.json",
+    "spineWebp": "/assets/characters/Constable/three-quarter-front/Constable.webp"
   },
   {
     "id": "Constable_Front",
@@ -1865,12 +1865,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable_Front/Constable_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable_Front/Constable_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable_Front/Constable_Front.webp"
+    "avatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Constable/front/Constable_Front.atlas",
+    "spineJson": "/assets/characters/Constable/front/Constable_Front.json",
+    "spineWebp": "/assets/characters/Constable/front/Constable_Front.webp"
   },
   {
     "id": "Girl_in_tshirt",
@@ -1886,12 +1886,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt/Girl_in_tshirt.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt/Girl_in_tshirt.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt/Girl_in_tshirt.webp"
+    "avatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_in_tshirt/three-quarter-front/Girl_in_tshirt.atlas",
+    "spineJson": "/assets/characters/Girl_in_tshirt/three-quarter-front/Girl_in_tshirt.json",
+    "spineWebp": "/assets/characters/Girl_in_tshirt/three-quarter-front/Girl_in_tshirt.webp"
   },
   {
     "id": "Girl_in_tshirt_Front",
@@ -1907,12 +1907,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt_Front/Girl_in_tshirt_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt_Front/Girl_in_tshirt_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt_Front/Girl_in_tshirt_Front.webp"
+    "avatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_in_tshirt/front/Girl_in_tshirt_Front.atlas",
+    "spineJson": "/assets/characters/Girl_in_tshirt/front/Girl_in_tshirt_Front.json",
+    "spineWebp": "/assets/characters/Girl_in_tshirt/front/Girl_in_tshirt_Front.webp"
   },
   {
     "id": "Modern_Army_Commander",
@@ -1930,12 +1930,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.webp"
+    "avatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.atlas",
+    "spineJson": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.json",
+    "spineWebp": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.webp"
   },
   {
     "id": "Modern_Army_Commander_Front",
@@ -1953,12 +1953,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander_Front/Modern_Army_Commander_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander_Front/Modern_Army_Commander_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander_Front/Modern_Army_Commander_Front.webp"
+    "avatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Modern_Army_Commander/front/Modern_Army_Commander_Front.atlas",
+    "spineJson": "/assets/characters/Modern_Army_Commander/front/Modern_Army_Commander_Front.json",
+    "spineWebp": "/assets/characters/Modern_Army_Commander/front/Modern_Army_Commander_Front.webp"
   },
   {
     "id": "Modern_Army_Soldier",
@@ -1977,12 +1977,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier/Modern_Army_Soldier.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier/Modern_Army_Soldier.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier/Modern_Army_Soldier.webp"
+    "avatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Modern_Army_Soldier.atlas",
+    "spineJson": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Modern_Army_Soldier.json",
+    "spineWebp": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Modern_Army_Soldier.webp"
   },
   {
     "id": "Modern_Army_Soldier_Front",
@@ -2001,12 +2001,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier_Front/Modern_Army_Soldier_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier_Front/Modern_Army_Soldier_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier_Front/Modern_Army_Soldier_Front.webp"
+    "avatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Modern_Army_Soldier/front/Modern_Army_Soldier_Front.atlas",
+    "spineJson": "/assets/characters/Modern_Army_Soldier/front/Modern_Army_Soldier_Front.json",
+    "spineWebp": "/assets/characters/Modern_Army_Soldier/front/Modern_Army_Soldier_Front.webp"
   },
   {
     "id": "Police",
@@ -2024,12 +2024,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.webp"
+    "avatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Police/three-quarter-front/Police.atlas",
+    "spineJson": "/assets/characters/Police/three-quarter-front/Police.json",
+    "spineWebp": "/assets/characters/Police/three-quarter-front/Police.webp"
   },
   {
     "id": "Police_Front",
@@ -2047,12 +2047,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police_Front/Police_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police_Front/Police_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police_Front/Police_Front.webp"
+    "avatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Police/front/Police_Front.atlas",
+    "spineJson": "/assets/characters/Police/front/Police_Front.json",
+    "spineWebp": "/assets/characters/Police/front/Police_Front.webp"
   },
   {
     "id": "Girl_1",
@@ -2068,12 +2068,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1/Girl_1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1/Girl_1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1/Girl_1.webp"
+    "avatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_1/three-quarter-front/Girl_1.atlas",
+    "spineJson": "/assets/characters/Girl_1/three-quarter-front/Girl_1.json",
+    "spineWebp": "/assets/characters/Girl_1/three-quarter-front/Girl_1.webp"
   },
   {
     "id": "Girl_1_Front",
@@ -2089,12 +2089,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1_Front/Girl_1_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1_Front/Girl_1_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1_Front/Girl_1_Front.webp"
+    "avatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_1/front/Girl_1_Front.atlas",
+    "spineJson": "/assets/characters/Girl_1/front/Girl_1_Front.json",
+    "spineWebp": "/assets/characters/Girl_1/front/Girl_1_Front.webp"
   },
   {
     "id": "Girl_in_dress_3",
@@ -2110,12 +2110,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3/Girl_in_dress_3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3/Girl_in_dress_3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3/Girl_in_dress_3.webp"
+    "avatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_in_dress_3/three-quarter-front/Girl_in_dress_3.atlas",
+    "spineJson": "/assets/characters/Girl_in_dress_3/three-quarter-front/Girl_in_dress_3.json",
+    "spineWebp": "/assets/characters/Girl_in_dress_3/three-quarter-front/Girl_in_dress_3.webp"
   },
   {
     "id": "Girl_in_dress_3_Front",
@@ -2131,12 +2131,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3_Front/Girl_in_dress_3_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3_Front/Girl_in_dress_3_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3_Front/Girl_in_dress_3_Front.webp"
+    "avatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_in_dress_3/front/Girl_in_dress_3_Front.atlas",
+    "spineJson": "/assets/characters/Girl_in_dress_3/front/Girl_in_dress_3_Front.json",
+    "spineWebp": "/assets/characters/Girl_in_dress_3/front/Girl_in_dress_3_Front.webp"
   },
   {
     "id": "Kids_Boy_4",
@@ -2145,12 +2145,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_4/Kids_Boy_4.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_4/Kids_Boy_4.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_4/Kids_Boy_4.webp"
+    "avatar": "/assets/characters/Kids_Boy_4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy_4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy_4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy_4/three-quarter-front/Kids_Boy_4.atlas",
+    "spineJson": "/assets/characters/Kids_Boy_4/three-quarter-front/Kids_Boy_4.json",
+    "spineWebp": "/assets/characters/Kids_Boy_4/three-quarter-front/Kids_Boy_4.webp"
   },
   {
     "id": "Kids_Boy_5",
@@ -2159,12 +2159,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_5/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_5/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_5/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_5/Kids_Boy_5.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_5/Kids_Boy_5.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_5/Kids_Boy_5.webp"
+    "avatar": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.atlas",
+    "spineJson": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.json",
+    "spineWebp": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.webp"
   },
   {
     "id": "Kids_Boy_6",
@@ -2173,12 +2173,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_6/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_6/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_6/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_6/Kids_Boy_6.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_6/Kids_Boy_6.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_6/Kids_Boy_6.webp"
+    "avatar": "/assets/characters/Kids_Boy_6/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy_6/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy_6/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy_6/three-quarter-front/Kids_Boy_6.atlas",
+    "spineJson": "/assets/characters/Kids_Boy_6/three-quarter-front/Kids_Boy_6.json",
+    "spineWebp": "/assets/characters/Kids_Boy_6/three-quarter-front/Kids_Boy_6.webp"
   },
   {
     "id": "Kids_Boy_7",
@@ -2187,12 +2187,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_7/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_7/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_7/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_7/Kids_Boy_7.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_7/Kids_Boy_7.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_7/Kids_Boy_7.webp"
+    "avatar": "/assets/characters/Kids_Boy_7/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy_7/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy_7/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy_7/three-quarter-front/Kids_Boy_7.atlas",
+    "spineJson": "/assets/characters/Kids_Boy_7/three-quarter-front/Kids_Boy_7.json",
+    "spineWebp": "/assets/characters/Kids_Boy_7/three-quarter-front/Kids_Boy_7.webp"
   },
   {
     "id": "Kids_Girl7",
@@ -2201,12 +2201,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl7/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl7/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl7/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl7/Kids_Girl7.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl7/Kids_Girl7.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl7/Kids_Girl7.webp"
+    "avatar": "/assets/characters/Kids_Girl7/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl7/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl7/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl7/three-quarter-front/Kids_Girl7.atlas",
+    "spineJson": "/assets/characters/Kids_Girl7/three-quarter-front/Kids_Girl7.json",
+    "spineWebp": "/assets/characters/Kids_Girl7/three-quarter-front/Kids_Girl7.webp"
   },
   {
     "id": "Camel",
@@ -2215,12 +2215,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Camel/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Camel/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Camel/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Camel/Camel.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Camel/Camel.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Camel/Camel.webp"
+    "avatar": "/assets/characters/Camel/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Camel/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Camel/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Camel/three-quarter-front/Camel.atlas",
+    "spineJson": "/assets/characters/Camel/three-quarter-front/Camel.json",
+    "spineWebp": "/assets/characters/Camel/three-quarter-front/Camel.webp"
   },
   {
     "id": "Cow_2",
@@ -2229,12 +2229,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_2/Cow_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_2/Cow_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_2/Cow_2.webp"
+    "avatar": "/assets/characters/Cow_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Cow_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Cow_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Cow_2/three-quarter-front/Cow_2.atlas",
+    "spineJson": "/assets/characters/Cow_2/three-quarter-front/Cow_2.json",
+    "spineWebp": "/assets/characters/Cow_2/three-quarter-front/Cow_2.webp"
   },
   {
     "id": "Cow_3",
@@ -2243,12 +2243,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_3/Cow_3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_3/Cow_3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_3/Cow_3.webp"
+    "avatar": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Cow_3/three-quarter-front/Cow_3.atlas",
+    "spineJson": "/assets/characters/Cow_3/three-quarter-front/Cow_3.json",
+    "spineWebp": "/assets/characters/Cow_3/three-quarter-front/Cow_3.webp"
   },
   {
     "id": "Donkey",
@@ -2257,12 +2257,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey/Donkey.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey/Donkey.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey/Donkey.webp"
+    "avatar": "/assets/characters/Donkey/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Donkey/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Donkey/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Donkey/three-quarter-front/Donkey.atlas",
+    "spineJson": "/assets/characters/Donkey/three-quarter-front/Donkey.json",
+    "spineWebp": "/assets/characters/Donkey/three-quarter-front/Donkey.webp"
   },
   {
     "id": "Donkey_2",
@@ -2271,12 +2271,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey_2/Donkey_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey_2/Donkey_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey_2/Donkey_2.webp"
+    "avatar": "/assets/characters/Donkey_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Donkey_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Donkey_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Donkey_2/three-quarter-front/Donkey_2.atlas",
+    "spineJson": "/assets/characters/Donkey_2/three-quarter-front/Donkey_2.json",
+    "spineWebp": "/assets/characters/Donkey_2/three-quarter-front/Donkey_2.webp"
   },
   {
     "id": "Goat",
@@ -2285,12 +2285,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat/Goat.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat/Goat.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat/Goat.webp"
+    "avatar": "/assets/characters/Goat/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Goat/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Goat/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Goat/three-quarter-front/Goat.atlas",
+    "spineJson": "/assets/characters/Goat/three-quarter-front/Goat.json",
+    "spineWebp": "/assets/characters/Goat/three-quarter-front/Goat.webp"
   },
   {
     "id": "Goat_2",
@@ -2299,12 +2299,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat_2/Goat_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat_2/Goat_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat_2/Goat_2.webp"
+    "avatar": "/assets/characters/Goat_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Goat_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Goat_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Goat_2/three-quarter-front/Goat_2.atlas",
+    "spineJson": "/assets/characters/Goat_2/three-quarter-front/Goat_2.json",
+    "spineWebp": "/assets/characters/Goat_2/three-quarter-front/Goat_2.webp"
   },
   {
     "id": "Horse",
@@ -2313,12 +2313,12 @@ const BASE_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horse/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horse/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horse/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horse/Horse.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horse/Horse.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horse/Horse.webp"
+    "avatar": "/assets/characters/Horse/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horse/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horse/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horse/three-quarter-front/Horse.atlas",
+    "spineJson": "/assets/characters/Horse/three-quarter-front/Horse.json",
+    "spineWebp": "/assets/characters/Horse/three-quarter-front/Horse.webp"
   },
   {
     "id": "Girl_in_dress_2",
@@ -2334,12 +2334,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2/Girl_in_dress_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2/Girl_in_dress_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2/Girl_in_dress_2.webp"
+    "avatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_in_dress_2/three-quarter-front/Girl_in_dress_2.atlas",
+    "spineJson": "/assets/characters/Girl_in_dress_2/three-quarter-front/Girl_in_dress_2.json",
+    "spineWebp": "/assets/characters/Girl_in_dress_2/three-quarter-front/Girl_in_dress_2.webp"
   },
   {
     "id": "Girl_in_dress_2_Front",
@@ -2355,12 +2355,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2_Front/Girl_in_dress_2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2_Front/Girl_in_dress_2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2_Front/Girl_in_dress_2_Front.webp"
+    "avatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Girl_in_dress_2/front/Girl_in_dress_2_Front.atlas",
+    "spineJson": "/assets/characters/Girl_in_dress_2/front/Girl_in_dress_2_Front.json",
+    "spineWebp": "/assets/characters/Girl_in_dress_2/front/Girl_in_dress_2_Front.webp"
   },
   {
     "id": "Kids_Girl4",
@@ -2378,12 +2378,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4/Kids_Girl4.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4/Kids_Girl4.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4/Kids_Girl4.webp"
+    "avatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl4/three-quarter-front/Kids_Girl4.atlas",
+    "spineJson": "/assets/characters/Kids_Girl4/three-quarter-front/Kids_Girl4.json",
+    "spineWebp": "/assets/characters/Kids_Girl4/three-quarter-front/Kids_Girl4.webp"
   },
   {
     "id": "Kids_Girl4_Front",
@@ -2401,12 +2401,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4_Front/Kids_Girl4_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4_Front/Kids_Girl4_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4_Front/Kids_Girl4_Front.webp"
+    "avatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl4/front/Kids_Girl4_Front.atlas",
+    "spineJson": "/assets/characters/Kids_Girl4/front/Kids_Girl4_Front.json",
+    "spineWebp": "/assets/characters/Kids_Girl4/front/Kids_Girl4_Front.webp"
   },
   {
     "id": "Old_Man3",
@@ -2423,12 +2423,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3/Old_Man3.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3/Old_Man3.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3/Old_Man3.webp"
+    "avatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.atlas",
+    "spineJson": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.json",
+    "spineWebp": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.webp"
   },
   {
     "id": "Old_Man3_Front",
@@ -2445,12 +2445,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Elders & Sages",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3_Front/Old_Man3_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3_Front/Old_Man3_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3_Front/Old_Man3_Front.webp"
+    "avatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Old_Man3/front/Old_Man3_Front.atlas",
+    "spineJson": "/assets/characters/Old_Man3/front/Old_Man3_Front.json",
+    "spineWebp": "/assets/characters/Old_Man3/front/Old_Man3_Front.webp"
   },
   {
     "id": "Sipahi",
@@ -2467,12 +2467,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi/Sipahi.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi/Sipahi.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi/Sipahi.webp"
+    "avatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sipahi/three-quarter-front/Sipahi.atlas",
+    "spineJson": "/assets/characters/Sipahi/three-quarter-front/Sipahi.json",
+    "spineWebp": "/assets/characters/Sipahi/three-quarter-front/Sipahi.webp"
   },
   {
     "id": "Sipahi_Front",
@@ -2489,12 +2489,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi_Front/Sipahi_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi_Front/Sipahi_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi_Front/Sipahi_Front.webp"
+    "avatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sipahi/front/Sipahi_Front.atlas",
+    "spineJson": "/assets/characters/Sipahi/front/Sipahi_Front.json",
+    "spineWebp": "/assets/characters/Sipahi/front/Sipahi_Front.webp"
   },
   {
     "id": "Village_Man_2",
@@ -2512,12 +2512,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2/Village_Man_2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2/Village_Man_2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2/Village_Man_2.webp"
+    "avatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man_2/three-quarter-front/Village_Man_2.atlas",
+    "spineJson": "/assets/characters/Village_Man_2/three-quarter-front/Village_Man_2.json",
+    "spineWebp": "/assets/characters/Village_Man_2/three-quarter-front/Village_Man_2.webp"
   },
   {
     "id": "Village_Man_2_Front",
@@ -2535,12 +2535,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2_Front/Village_Man_2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2_Front/Village_Man_2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2_Front/Village_Man_2_Front.webp"
+    "avatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man_2/front/Village_Man_2_Front.atlas",
+    "spineJson": "/assets/characters/Village_Man_2/front/Village_Man_2_Front.json",
+    "spineWebp": "/assets/characters/Village_Man_2/front/Village_Man_2_Front.webp"
   },
   {
     "id": "Western_Girl2",
@@ -2555,12 +2555,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2/Western_Girl2.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2/Western_Girl2.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2/Western_Girl2.webp"
+    "avatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl2/three-quarter-front/Western_Girl2.atlas",
+    "spineJson": "/assets/characters/Western_Girl2/three-quarter-front/Western_Girl2.json",
+    "spineWebp": "/assets/characters/Western_Girl2/three-quarter-front/Western_Girl2.webp"
   },
   {
     "id": "Western_Girl2_Front",
@@ -2575,12 +2575,12 @@ const BASE_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": true,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2_Front/Western_Girl2_Front.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2_Front/Western_Girl2_Front.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2_Front/Western_Girl2_Front.webp"
+    "avatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Western_Girl2/front/Western_Girl2_Front.atlas",
+    "spineJson": "/assets/characters/Western_Girl2/front/Western_Girl2_Front.json",
+    "spineWebp": "/assets/characters/Western_Girl2/front/Western_Girl2_Front.webp"
   }
 ];
 
@@ -2604,12 +2604,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.webp"
+      "avatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/deepak/three-quarter-front/deepak.atlas",
+      "spineJson": "/assets/characters/deepak/three-quarter-front/deepak.json",
+      "spineWebp": "/assets/characters/deepak/three-quarter-front/deepak.webp"
     },
     {
       "id": "Village_Man_3",
@@ -2627,12 +2627,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_3/Village_Man_3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_3/Village_Man_3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_3/Village_Man_3.webp"
+      "avatar": "/assets/characters/Village_Man_3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Man_3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Man_3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Man_3/three-quarter-front/Village_Man_3.atlas",
+      "spineJson": "/assets/characters/Village_Man_3/three-quarter-front/Village_Man_3.json",
+      "spineWebp": "/assets/characters/Village_Man_3/three-quarter-front/Village_Man_3.webp"
     },
     {
       "id": "Village_Women_2",
@@ -2649,12 +2649,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_2/Village_Women_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_2/Village_Women_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_2/Village_Women_2.webp"
+      "avatar": "/assets/characters/Village_Women_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Women_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Women_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Women_2/three-quarter-front/Village_Women_2.atlas",
+      "spineJson": "/assets/characters/Village_Women_2/three-quarter-front/Village_Women_2.json",
+      "spineWebp": "/assets/characters/Village_Women_2/three-quarter-front/Village_Women_2.webp"
     },
     {
       "id": "Village_Man_4",
@@ -2663,12 +2663,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_4/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_4/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_4/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_4/Village_Man_4.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_4/Village_Man_4.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_4/Village_Man_4.webp"
+      "avatar": "/assets/characters/Village_Man_4/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Man_4/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Man_4/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Man_4/three-quarter-front/Village_Man_4.atlas",
+      "spineJson": "/assets/characters/Village_Man_4/three-quarter-front/Village_Man_4.json",
+      "spineWebp": "/assets/characters/Village_Man_4/three-quarter-front/Village_Man_4.webp"
     },
     {
       "id": "Village_Women_3",
@@ -2684,12 +2684,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3/Village_Women_3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3/Village_Women_3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_3/Village_Women_3.webp"
+      "avatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Women_3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Women_3/three-quarter-front/Village_Women_3.atlas",
+      "spineJson": "/assets/characters/Village_Women_3/three-quarter-front/Village_Women_3.json",
+      "spineWebp": "/assets/characters/Village_Women_3/three-quarter-front/Village_Women_3.webp"
     },
     {
       "id": "Village_Women_4",
@@ -2706,12 +2706,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_4/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4/Village_Women_4.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4/Village_Women_4.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_4/Village_Women_4.webp"
+      "avatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Women_4/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Women_4/three-quarter-front/Village_Women_4.atlas",
+      "spineJson": "/assets/characters/Village_Women_4/three-quarter-front/Village_Women_4.json",
+      "spineWebp": "/assets/characters/Village_Women_4/three-quarter-front/Village_Women_4.webp"
     },
     {
       "id": "Village_Women_1",
@@ -2728,12 +2728,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Women_1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1/Village_Women_1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1/Village_Women_1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Women_1/Village_Women_1.webp"
+      "avatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Women_1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Women_1/three-quarter-front/Village_Women_1.atlas",
+      "spineJson": "/assets/characters/Village_Women_1/three-quarter-front/Village_Women_1.json",
+      "spineWebp": "/assets/characters/Village_Women_1/three-quarter-front/Village_Women_1.webp"
     },
     {
       "id": "Village_Girl",
@@ -2749,12 +2749,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.webp"
+      "avatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.atlas",
+      "spineJson": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.json",
+      "spineWebp": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.webp"
     },
     {
       "id": "Village_Man",
@@ -2769,12 +2769,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.webp"
+      "avatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Man/three-quarter-front/Village_Man.atlas",
+      "spineJson": "/assets/characters/Village_Man/three-quarter-front/Village_Man.json",
+      "spineWebp": "/assets/characters/Village_Man/three-quarter-front/Village_Man.webp"
     },
     {
       "id": "Boy_9",
@@ -2791,12 +2791,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_9/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9/Boy_9.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9/Boy_9.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_9/Boy_9.webp"
+      "avatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_9/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_9/three-quarter-front/Boy_9.atlas",
+      "spineJson": "/assets/characters/Boy_9/three-quarter-front/Boy_9.json",
+      "spineWebp": "/assets/characters/Boy_9/three-quarter-front/Boy_9.webp"
     },
     {
       "id": "Village_Man_2",
@@ -2814,12 +2814,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Village & Rural",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2/Village_Man_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2/Village_Man_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man_2/Village_Man_2.webp"
+      "avatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Village_Man_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Village_Man_2/three-quarter-front/Village_Man_2.atlas",
+      "spineJson": "/assets/characters/Village_Man_2/three-quarter-front/Village_Man_2.json",
+      "spineWebp": "/assets/characters/Village_Man_2/three-quarter-front/Village_Man_2.webp"
     }
   ],
   "Royals & Warriors": [
@@ -2839,12 +2839,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Royals & Warriors",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.webp"
+      "avatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Prince/three-quarter-front/Prince.atlas",
+      "spineJson": "/assets/characters/Prince/three-quarter-front/Prince.json",
+      "spineWebp": "/assets/characters/Prince/three-quarter-front/Prince.webp"
     },
     {
       "id": "King1",
@@ -2861,12 +2861,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Royals & Warriors",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.webp"
+      "avatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/King1/three-quarter-front/King1.atlas",
+      "spineJson": "/assets/characters/King1/three-quarter-front/King1.json",
+      "spineWebp": "/assets/characters/King1/three-quarter-front/King1.webp"
     },
     {
       "id": "King2",
@@ -2884,12 +2884,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Royals & Warriors",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/King2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/King2/King2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/King2/King2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/King2/King2.webp"
+      "avatar": "/assets/characters/King2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/King2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/King2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/King2/three-quarter-front/King2.atlas",
+      "spineJson": "/assets/characters/King2/three-quarter-front/King2.json",
+      "spineWebp": "/assets/characters/King2/three-quarter-front/King2.webp"
     },
     {
       "id": "Senapati",
@@ -2906,12 +2906,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Royals & Warriors",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Senapati/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Senapati/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Senapati/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Senapati/Senapati.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Senapati/Senapati.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Senapati/Senapati.webp"
+      "avatar": "/assets/characters/Senapati/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Senapati/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Senapati/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Senapati/three-quarter-front/Senapati.atlas",
+      "spineJson": "/assets/characters/Senapati/three-quarter-front/Senapati.json",
+      "spineWebp": "/assets/characters/Senapati/three-quarter-front/Senapati.webp"
     },
     {
       "id": "Princess",
@@ -2920,12 +2920,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Royals & Warriors",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.webp"
+      "avatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Princess/three-quarter-front/Princess.atlas",
+      "spineJson": "/assets/characters/Princess/three-quarter-front/Princess.json",
+      "spineWebp": "/assets/characters/Princess/three-quarter-front/Princess.webp"
     },
     {
       "id": "Sipahi",
@@ -2942,12 +2942,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Royals & Warriors",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sipahi/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi/Sipahi.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi/Sipahi.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sipahi/Sipahi.webp"
+      "avatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Sipahi/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Sipahi/three-quarter-front/Sipahi.atlas",
+      "spineJson": "/assets/characters/Sipahi/three-quarter-front/Sipahi.json",
+      "spineWebp": "/assets/characters/Sipahi/three-quarter-front/Sipahi.webp"
     }
   ],
   "Law & Military": [
@@ -2966,12 +2966,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Law & Military",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Constable/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable/Constable.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable/Constable.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Constable/Constable.webp"
+      "avatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Constable/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Constable/three-quarter-front/Constable.atlas",
+      "spineJson": "/assets/characters/Constable/three-quarter-front/Constable.json",
+      "spineWebp": "/assets/characters/Constable/three-quarter-front/Constable.webp"
     },
     {
       "id": "Modern_Army_Commander",
@@ -2989,12 +2989,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Law & Military",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.webp"
+      "avatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.atlas",
+      "spineJson": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.json",
+      "spineWebp": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.webp"
     },
     {
       "id": "Modern_Army_Soldier",
@@ -3013,12 +3013,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Law & Military",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Soldier/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier/Modern_Army_Soldier.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier/Modern_Army_Soldier.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Soldier/Modern_Army_Soldier.webp"
+      "avatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Modern_Army_Soldier.atlas",
+      "spineJson": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Modern_Army_Soldier.json",
+      "spineWebp": "/assets/characters/Modern_Army_Soldier/three-quarter-front/Modern_Army_Soldier.webp"
     },
     {
       "id": "Police",
@@ -3036,12 +3036,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Law & Military",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.webp"
+      "avatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Police/three-quarter-front/Police.atlas",
+      "spineJson": "/assets/characters/Police/three-quarter-front/Police.json",
+      "spineWebp": "/assets/characters/Police/three-quarter-front/Police.webp"
     }
   ],
   "Kids & Children": [
@@ -3060,12 +3060,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_5/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_5/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_5/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_5/Boy_5.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_5/Boy_5.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_5/Boy_5.webp"
+      "avatar": "/assets/characters/Boy_5/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_5/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_5/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_5/three-quarter-front/Boy_5.atlas",
+      "spineJson": "/assets/characters/Boy_5/three-quarter-front/Boy_5.json",
+      "spineWebp": "/assets/characters/Boy_5/three-quarter-front/Boy_5.webp"
     },
     {
       "id": "Boy_6",
@@ -3082,12 +3082,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_6/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_6/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_6/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_6/Boy_6.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_6/Boy_6.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_6/Boy_6.webp"
+      "avatar": "/assets/characters/Boy_6/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_6/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_6/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_6/three-quarter-front/Boy_6.atlas",
+      "spineJson": "/assets/characters/Boy_6/three-quarter-front/Boy_6.json",
+      "spineWebp": "/assets/characters/Boy_6/three-quarter-front/Boy_6.webp"
     },
     {
       "id": "Boy_7",
@@ -3103,12 +3103,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_7/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_7/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_7/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_7/Boy_7.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_7/Boy_7.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_7/Boy_7.webp"
+      "avatar": "/assets/characters/Boy_7/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_7/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_7/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_7/three-quarter-front/Boy_7.atlas",
+      "spineJson": "/assets/characters/Boy_7/three-quarter-front/Boy_7.json",
+      "spineWebp": "/assets/characters/Boy_7/three-quarter-front/Boy_7.webp"
     },
     {
       "id": "Boy_8",
@@ -3125,12 +3125,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_8/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_8/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_8/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_8/Boy_8.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_8/Boy_8.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_8/Boy_8.webp"
+      "avatar": "/assets/characters/Boy_8/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_8/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_8/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_8/three-quarter-front/Boy_8.atlas",
+      "spineJson": "/assets/characters/Boy_8/three-quarter-front/Boy_8.json",
+      "spineWebp": "/assets/characters/Boy_8/three-quarter-front/Boy_8.webp"
     },
     {
       "id": "Boy_10",
@@ -3147,12 +3147,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_10/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_10/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_10/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_10/Boy_10.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_10/Boy_10.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_10/Boy_10.webp"
+      "avatar": "/assets/characters/Boy_10/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_10/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_10/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_10/three-quarter-front/Boy_10.atlas",
+      "spineJson": "/assets/characters/Boy_10/three-quarter-front/Boy_10.json",
+      "spineWebp": "/assets/characters/Boy_10/three-quarter-front/Boy_10.webp"
     },
     {
       "id": "Boy_11",
@@ -3169,12 +3169,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_11/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_11/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_11/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_11/Boy_11.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_11/Boy_11.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_11/Boy_11.webp"
+      "avatar": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_11/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_11/three-quarter-front/Boy_11.atlas",
+      "spineJson": "/assets/characters/Boy_11/three-quarter-front/Boy_11.json",
+      "spineWebp": "/assets/characters/Boy_11/three-quarter-front/Boy_11.webp"
     },
     {
       "id": "Western_Boy",
@@ -3191,12 +3191,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy/Western_Boy.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy/Western_Boy.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy/Western_Boy.webp"
+      "avatar": "/assets/characters/Western_Boy/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Boy/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Boy/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Boy/three-quarter-front/Western_Boy.atlas",
+      "spineJson": "/assets/characters/Western_Boy/three-quarter-front/Western_Boy.json",
+      "spineWebp": "/assets/characters/Western_Boy/three-quarter-front/Western_Boy.webp"
     },
     {
       "id": "Kids_Girl6",
@@ -3205,12 +3205,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl6/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl6/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl6/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl6/Kids_Girl6.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl6/Kids_Girl6.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl6/Kids_Girl6.webp"
+      "avatar": "/assets/characters/Kids_Girl6/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl6/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl6/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl6/three-quarter-front/Kids_Girl6.atlas",
+      "spineJson": "/assets/characters/Kids_Girl6/three-quarter-front/Kids_Girl6.json",
+      "spineWebp": "/assets/characters/Kids_Girl6/three-quarter-front/Kids_Girl6.webp"
     },
     {
       "id": "Kids_Girl5",
@@ -3219,12 +3219,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl5/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl5/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl5/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl5/Kids_Girl5.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl5/Kids_Girl5.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl5/Kids_Girl5.webp"
+      "avatar": "/assets/characters/Kids_Girl5/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl5/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl5/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl5/three-quarter-front/Kids_Girl5.atlas",
+      "spineJson": "/assets/characters/Kids_Girl5/three-quarter-front/Kids_Girl5.json",
+      "spineWebp": "/assets/characters/Kids_Girl5/three-quarter-front/Kids_Girl5.webp"
     },
     {
       "id": "Kids_Boy1",
@@ -3242,12 +3242,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.webp"
+      "avatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.atlas",
+      "spineJson": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.json",
+      "spineWebp": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.webp"
     },
     {
       "id": "Kids_Girl3",
@@ -3263,12 +3263,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3/Kids_Girl3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3/Kids_Girl3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl3/Kids_Girl3.webp"
+      "avatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl3/three-quarter-front/Kids_Girl3.atlas",
+      "spineJson": "/assets/characters/Kids_Girl3/three-quarter-front/Kids_Girl3.json",
+      "spineWebp": "/assets/characters/Kids_Girl3/three-quarter-front/Kids_Girl3.webp"
     },
     {
       "id": "Kids_Girl1",
@@ -3284,12 +3284,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.webp"
+      "avatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.atlas",
+      "spineJson": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.json",
+      "spineWebp": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.webp"
     },
     {
       "id": "Western_Boy2",
@@ -3305,12 +3305,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2/Western_Boy2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2/Western_Boy2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy2/Western_Boy2.webp"
+      "avatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Boy2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Boy2/three-quarter-front/Western_Boy2.atlas",
+      "spineJson": "/assets/characters/Western_Boy2/three-quarter-front/Western_Boy2.json",
+      "spineWebp": "/assets/characters/Western_Boy2/three-quarter-front/Western_Boy2.webp"
     },
     {
       "id": "Boy_2",
@@ -3326,12 +3326,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2/Boy_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2/Boy_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_2/Boy_2.webp"
+      "avatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_2/three-quarter-front/Boy_2.atlas",
+      "spineJson": "/assets/characters/Boy_2/three-quarter-front/Boy_2.json",
+      "spineWebp": "/assets/characters/Boy_2/three-quarter-front/Boy_2.webp"
     },
     {
       "id": "Boy_3",
@@ -3348,12 +3348,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3/Boy_3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3/Boy_3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_3/Boy_3.webp"
+      "avatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_3/three-quarter-front/Boy_3.atlas",
+      "spineJson": "/assets/characters/Boy_3/three-quarter-front/Boy_3.json",
+      "spineWebp": "/assets/characters/Boy_3/three-quarter-front/Boy_3.webp"
     },
     {
       "id": "Boy_4",
@@ -3370,12 +3370,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Boy_4/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4/Boy_4.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4/Boy_4.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Boy_4/Boy_4.webp"
+      "avatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Boy_4/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Boy_4/three-quarter-front/Boy_4.atlas",
+      "spineJson": "/assets/characters/Boy_4/three-quarter-front/Boy_4.json",
+      "spineWebp": "/assets/characters/Boy_4/three-quarter-front/Boy_4.webp"
     },
     {
       "id": "Kids_Girl2",
@@ -3391,12 +3391,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2/Kids_Girl2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2/Kids_Girl2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl2/Kids_Girl2.webp"
+      "avatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl2/three-quarter-front/Kids_Girl2.atlas",
+      "spineJson": "/assets/characters/Kids_Girl2/three-quarter-front/Kids_Girl2.json",
+      "spineWebp": "/assets/characters/Kids_Girl2/three-quarter-front/Kids_Girl2.webp"
     },
     {
       "id": "Kids_Boy2",
@@ -3405,12 +3405,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2/Kids_Boy2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2/Kids_Boy2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy2/Kids_Boy2.webp"
+      "avatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Boy2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Boy2/three-quarter-front/Kids_Boy2.atlas",
+      "spineJson": "/assets/characters/Kids_Boy2/three-quarter-front/Kids_Boy2.json",
+      "spineWebp": "/assets/characters/Kids_Boy2/three-quarter-front/Kids_Boy2.webp"
     },
     {
       "id": "Kids_Boy_4",
@@ -3419,12 +3419,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_4/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_4/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_4/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_4/Kids_Boy_4.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_4/Kids_Boy_4.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_4/Kids_Boy_4.webp"
+      "avatar": "/assets/characters/Kids_Boy_4/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Boy_4/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Boy_4/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Boy_4/three-quarter-front/Kids_Boy_4.atlas",
+      "spineJson": "/assets/characters/Kids_Boy_4/three-quarter-front/Kids_Boy_4.json",
+      "spineWebp": "/assets/characters/Kids_Boy_4/three-quarter-front/Kids_Boy_4.webp"
     },
     {
       "id": "Kids_Boy_5",
@@ -3433,12 +3433,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_5/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_5/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_5/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_5/Kids_Boy_5.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_5/Kids_Boy_5.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_5/Kids_Boy_5.webp"
+      "avatar": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.atlas",
+      "spineJson": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.json",
+      "spineWebp": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.webp"
     },
     {
       "id": "Kids_Boy_6",
@@ -3447,12 +3447,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_6/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_6/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_6/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_6/Kids_Boy_6.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_6/Kids_Boy_6.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_6/Kids_Boy_6.webp"
+      "avatar": "/assets/characters/Kids_Boy_6/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Boy_6/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Boy_6/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Boy_6/three-quarter-front/Kids_Boy_6.atlas",
+      "spineJson": "/assets/characters/Kids_Boy_6/three-quarter-front/Kids_Boy_6.json",
+      "spineWebp": "/assets/characters/Kids_Boy_6/three-quarter-front/Kids_Boy_6.webp"
     },
     {
       "id": "Kids_Boy_7",
@@ -3461,12 +3461,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_7/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_7/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy_7/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_7/Kids_Boy_7.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_7/Kids_Boy_7.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy_7/Kids_Boy_7.webp"
+      "avatar": "/assets/characters/Kids_Boy_7/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Boy_7/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Boy_7/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Boy_7/three-quarter-front/Kids_Boy_7.atlas",
+      "spineJson": "/assets/characters/Kids_Boy_7/three-quarter-front/Kids_Boy_7.json",
+      "spineWebp": "/assets/characters/Kids_Boy_7/three-quarter-front/Kids_Boy_7.webp"
     },
     {
       "id": "Kids_Girl7",
@@ -3475,12 +3475,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl7/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl7/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl7/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl7/Kids_Girl7.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl7/Kids_Girl7.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl7/Kids_Girl7.webp"
+      "avatar": "/assets/characters/Kids_Girl7/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl7/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl7/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl7/three-quarter-front/Kids_Girl7.atlas",
+      "spineJson": "/assets/characters/Kids_Girl7/three-quarter-front/Kids_Girl7.json",
+      "spineWebp": "/assets/characters/Kids_Girl7/three-quarter-front/Kids_Girl7.webp"
     },
     {
       "id": "Kids_Girl4",
@@ -3498,12 +3498,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Kids & Children",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl4/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4/Kids_Girl4.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4/Kids_Girl4.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl4/Kids_Girl4.webp"
+      "avatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kids_Girl4/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kids_Girl4/three-quarter-front/Kids_Girl4.atlas",
+      "spineJson": "/assets/characters/Kids_Girl4/three-quarter-front/Kids_Girl4.json",
+      "spineWebp": "/assets/characters/Kids_Girl4/three-quarter-front/Kids_Girl4.webp"
     }
   ],
   "Modern & Casual": [
@@ -3521,12 +3521,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress_2/women_in_dress_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress_2/women_in_dress_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress_2/women_in_dress_2.webp"
+      "avatar": "/assets/characters/women_in_dress_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/women_in_dress_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/women_in_dress_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/women_in_dress_2/three-quarter-front/women_in_dress_2.atlas",
+      "spineJson": "/assets/characters/women_in_dress_2/three-quarter-front/women_in_dress_2.json",
+      "spineWebp": "/assets/characters/women_in_dress_2/three-quarter-front/women_in_dress_2.webp"
     },
     {
       "id": "women_in_dress",
@@ -3542,12 +3542,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/women_in_dress/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress/women_in_dress.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress/women_in_dress.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/women_in_dress/women_in_dress.webp"
+      "avatar": "/assets/characters/women_in_dress/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/women_in_dress/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/women_in_dress/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/women_in_dress/three-quarter-front/women_in_dress.atlas",
+      "spineJson": "/assets/characters/women_in_dress/three-quarter-front/women_in_dress.json",
+      "spineWebp": "/assets/characters/women_in_dress/three-quarter-front/women_in_dress.webp"
     },
     {
       "id": "Muslim_Boy",
@@ -3556,12 +3556,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Muslim_Boy/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Muslim_Boy/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Muslim_Boy/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Muslim_Boy/Muslim_Boy.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Muslim_Boy/Muslim_Boy.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Muslim_Boy/Muslim_Boy.webp"
+      "avatar": "/assets/characters/Muslim_Boy/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Muslim_Boy/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Muslim_Boy/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Muslim_Boy/three-quarter-front/Muslim_Boy.atlas",
+      "spineJson": "/assets/characters/Muslim_Boy/three-quarter-front/Muslim_Boy.json",
+      "spineWebp": "/assets/characters/Muslim_Boy/three-quarter-front/Muslim_Boy.webp"
     },
     {
       "id": "Sheikh",
@@ -3570,12 +3570,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sheikh/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sheikh/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sheikh/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sheikh/Sheikh.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sheikh/Sheikh.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sheikh/Sheikh.webp"
+      "avatar": "/assets/characters/Sheikh/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Sheikh/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Sheikh/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Sheikh/three-quarter-front/Sheikh.atlas",
+      "spineJson": "/assets/characters/Sheikh/three-quarter-front/Sheikh.json",
+      "spineWebp": "/assets/characters/Sheikh/three-quarter-front/Sheikh.webp"
     },
     {
       "id": "Doctor",
@@ -3584,12 +3584,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Doctor/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Doctor/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Doctor/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Doctor/Doctor.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Doctor/Doctor.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Doctor/Doctor.webp"
+      "avatar": "/assets/characters/Doctor/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Doctor/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Doctor/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Doctor/three-quarter-front/Doctor.atlas",
+      "spineJson": "/assets/characters/Doctor/three-quarter-front/Doctor.json",
+      "spineWebp": "/assets/characters/Doctor/three-quarter-front/Doctor.webp"
     },
     {
       "id": "Western_Boy3",
@@ -3598,12 +3598,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Boy3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy3/Western_Boy3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy3/Western_Boy3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Boy3/Western_Boy3.webp"
+      "avatar": "/assets/characters/Western_Boy3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Boy3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Boy3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Boy3/three-quarter-front/Western_Boy3.atlas",
+      "spineJson": "/assets/characters/Western_Boy3/three-quarter-front/Western_Boy3.json",
+      "spineWebp": "/assets/characters/Western_Boy3/three-quarter-front/Western_Boy3.webp"
     },
     {
       "id": "Fire_Man",
@@ -3612,12 +3612,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fire_Man/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man/Fire_Man.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man/Fire_Man.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fire_Man/Fire_Man.webp"
+      "avatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Fire_Man/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Fire_Man/three-quarter-front/Fire_Man.atlas",
+      "spineJson": "/assets/characters/Fire_Man/three-quarter-front/Fire_Man.json",
+      "spineWebp": "/assets/characters/Fire_Man/three-quarter-front/Fire_Man.webp"
     },
     {
       "id": "Western_Girl1",
@@ -3634,12 +3634,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1/Western_Girl1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1/Western_Girl1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl1/Western_Girl1.webp"
+      "avatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Girl1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Girl1/three-quarter-front/Western_Girl1.atlas",
+      "spineJson": "/assets/characters/Western_Girl1/three-quarter-front/Western_Girl1.json",
+      "spineWebp": "/assets/characters/Western_Girl1/three-quarter-front/Western_Girl1.webp"
     },
     {
       "id": "Western_Girl4",
@@ -3648,12 +3648,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl4/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4/Western_Girl4.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4/Western_Girl4.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl4/Western_Girl4.webp"
+      "avatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Girl4/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Girl4/three-quarter-front/Western_Girl4.atlas",
+      "spineJson": "/assets/characters/Western_Girl4/three-quarter-front/Western_Girl4.json",
+      "spineWebp": "/assets/characters/Western_Girl4/three-quarter-front/Western_Girl4.webp"
     },
     {
       "id": "Office_Woman",
@@ -3662,12 +3662,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Office_Woman/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman/Office_Woman.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman/Office_Woman.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Office_Woman/Office_Woman.webp"
+      "avatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Office_Woman/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Office_Woman/three-quarter-front/Office_Woman.atlas",
+      "spineJson": "/assets/characters/Office_Woman/three-quarter-front/Office_Woman.json",
+      "spineWebp": "/assets/characters/Office_Woman/three-quarter-front/Office_Woman.webp"
     },
     {
       "id": "Western_Girl3",
@@ -3676,12 +3676,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3/Western_Girl3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3/Western_Girl3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl3/Western_Girl3.webp"
+      "avatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Girl3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Girl3/three-quarter-front/Western_Girl3.atlas",
+      "spineJson": "/assets/characters/Western_Girl3/three-quarter-front/Western_Girl3.json",
+      "spineWebp": "/assets/characters/Western_Girl3/three-quarter-front/Western_Girl3.webp"
     },
     {
       "id": "Western_Girl5",
@@ -3690,12 +3690,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl5/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5/Western_Girl5.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5/Western_Girl5.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl5/Western_Girl5.webp"
+      "avatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Girl5/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Girl5/three-quarter-front/Western_Girl5.atlas",
+      "spineJson": "/assets/characters/Western_Girl5/three-quarter-front/Western_Girl5.json",
+      "spineWebp": "/assets/characters/Western_Girl5/three-quarter-front/Western_Girl5.webp"
     },
     {
       "id": "business_man",
@@ -3713,12 +3713,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/business_man/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man/business_man.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man/business_man.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/business_man/business_man.webp"
+      "avatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/business_man/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/business_man/three-quarter-front/business_man.atlas",
+      "spineJson": "/assets/characters/business_man/three-quarter-front/business_man.json",
+      "spineWebp": "/assets/characters/business_man/three-quarter-front/business_man.webp"
     },
     {
       "id": "Business_Woman",
@@ -3735,12 +3735,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.webp"
+      "avatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.atlas",
+      "spineJson": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.json",
+      "spineWebp": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.webp"
     },
     {
       "id": "Girl_in_tshirt",
@@ -3756,12 +3756,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_tshirt/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt/Girl_in_tshirt.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt/Girl_in_tshirt.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_tshirt/Girl_in_tshirt.webp"
+      "avatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Girl_in_tshirt/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Girl_in_tshirt/three-quarter-front/Girl_in_tshirt.atlas",
+      "spineJson": "/assets/characters/Girl_in_tshirt/three-quarter-front/Girl_in_tshirt.json",
+      "spineWebp": "/assets/characters/Girl_in_tshirt/three-quarter-front/Girl_in_tshirt.webp"
     },
     {
       "id": "Girl_1",
@@ -3777,12 +3777,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1/Girl_1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1/Girl_1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_1/Girl_1.webp"
+      "avatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Girl_1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Girl_1/three-quarter-front/Girl_1.atlas",
+      "spineJson": "/assets/characters/Girl_1/three-quarter-front/Girl_1.json",
+      "spineWebp": "/assets/characters/Girl_1/three-quarter-front/Girl_1.webp"
     },
     {
       "id": "Girl_in_dress_3",
@@ -3798,12 +3798,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3/Girl_in_dress_3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3/Girl_in_dress_3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_3/Girl_in_dress_3.webp"
+      "avatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Girl_in_dress_3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Girl_in_dress_3/three-quarter-front/Girl_in_dress_3.atlas",
+      "spineJson": "/assets/characters/Girl_in_dress_3/three-quarter-front/Girl_in_dress_3.json",
+      "spineWebp": "/assets/characters/Girl_in_dress_3/three-quarter-front/Girl_in_dress_3.webp"
     },
     {
       "id": "Girl_in_dress_2",
@@ -3819,12 +3819,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Girl_in_dress_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2/Girl_in_dress_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2/Girl_in_dress_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Girl_in_dress_2/Girl_in_dress_2.webp"
+      "avatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Girl_in_dress_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Girl_in_dress_2/three-quarter-front/Girl_in_dress_2.atlas",
+      "spineJson": "/assets/characters/Girl_in_dress_2/three-quarter-front/Girl_in_dress_2.json",
+      "spineWebp": "/assets/characters/Girl_in_dress_2/three-quarter-front/Girl_in_dress_2.webp"
     },
     {
       "id": "Western_Girl2",
@@ -3839,12 +3839,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Modern & Casual",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Western_Girl2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2/Western_Girl2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2/Western_Girl2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Western_Girl2/Western_Girl2.webp"
+      "avatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Western_Girl2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Western_Girl2/three-quarter-front/Western_Girl2.atlas",
+      "spineJson": "/assets/characters/Western_Girl2/three-quarter-front/Western_Girl2.json",
+      "spineWebp": "/assets/characters/Western_Girl2/three-quarter-front/Western_Girl2.webp"
     }
   ],
   "Horror & Mystery": [
@@ -3864,12 +3864,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Horror & Mystery",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.webp"
+      "avatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.atlas",
+      "spineJson": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.json",
+      "spineWebp": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.webp"
     },
     {
       "id": "Horror_Man2",
@@ -3887,12 +3887,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Horror & Mystery",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man2/Horror_Man2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man2/Horror_Man2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man2/Horror_Man2.webp"
+      "avatar": "/assets/characters/Horror_Man2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Horror_Man2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Horror_Man2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Horror_Man2/three-quarter-front/Horror_Man2.atlas",
+      "spineJson": "/assets/characters/Horror_Man2/three-quarter-front/Horror_Man2.json",
+      "spineWebp": "/assets/characters/Horror_Man2/three-quarter-front/Horror_Man2.webp"
     },
     {
       "id": "Kankal",
@@ -3901,12 +3901,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Horror & Mystery",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.webp"
+      "avatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Kankal/three-quarter-front/Kankal.atlas",
+      "spineJson": "/assets/characters/Kankal/three-quarter-front/Kankal.json",
+      "spineWebp": "/assets/characters/Kankal/three-quarter-front/Kankal.webp"
     },
     {
       "id": "Horror_Woman1",
@@ -3927,12 +3927,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Horror & Mystery",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1/Horror_Woman1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1/Horror_Woman1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman1/Horror_Woman1.webp"
+      "avatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Horror_Woman1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Horror_Woman1/three-quarter-front/Horror_Woman1.atlas",
+      "spineJson": "/assets/characters/Horror_Woman1/three-quarter-front/Horror_Woman1.json",
+      "spineWebp": "/assets/characters/Horror_Woman1/three-quarter-front/Horror_Woman1.webp"
     },
     {
       "id": "Horror_Woman2",
@@ -3948,12 +3948,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Horror & Mystery",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Woman2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2/Horror_Woman2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2/Horror_Woman2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Woman2/Horror_Woman2.webp"
+      "avatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Horror_Woman2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Horror_Woman2/three-quarter-front/Horror_Woman2.atlas",
+      "spineJson": "/assets/characters/Horror_Woman2/three-quarter-front/Horror_Woman2.json",
+      "spineWebp": "/assets/characters/Horror_Woman2/three-quarter-front/Horror_Woman2.webp"
     }
   ],
   "Elders & Sages": [
@@ -3972,12 +3972,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man2/Old_Man2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man2/Old_Man2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man2/Old_Man2.webp"
+      "avatar": "/assets/characters/Old_Man2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Old_Man2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Old_Man2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Old_Man2/three-quarter-front/Old_Man2.atlas",
+      "spineJson": "/assets/characters/Old_Man2/three-quarter-front/Old_Man2.json",
+      "spineWebp": "/assets/characters/Old_Man2/three-quarter-front/Old_Man2.webp"
     },
     {
       "id": "Old_Women_1",
@@ -3993,12 +3993,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Women_1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Women_1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Women_1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Women_1/Old_Women_1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Women_1/Old_Women_1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Women_1/Old_Women_1.webp"
+      "avatar": "/assets/characters/Old_Women_1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Old_Women_1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Old_Women_1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Old_Women_1/three-quarter-front/Old_Women_1.atlas",
+      "spineJson": "/assets/characters/Old_Women_1/three-quarter-front/Old_Women_1.json",
+      "spineWebp": "/assets/characters/Old_Women_1/three-quarter-front/Old_Women_1.webp"
     },
     {
       "id": "Baba",
@@ -4018,12 +4018,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Baba/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba/Baba.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba/Baba.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Baba/Baba.webp"
+      "avatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Baba/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Baba/three-quarter-front/Baba.atlas",
+      "spineJson": "/assets/characters/Baba/three-quarter-front/Baba.json",
+      "spineWebp": "/assets/characters/Baba/three-quarter-front/Baba.webp"
     },
     {
       "id": "Sadhu",
@@ -4032,12 +4032,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.webp"
+      "avatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Sadhu/three-quarter-front/Sadhu.atlas",
+      "spineJson": "/assets/characters/Sadhu/three-quarter-front/Sadhu.json",
+      "spineWebp": "/assets/characters/Sadhu/three-quarter-front/Sadhu.webp"
     },
     {
       "id": "Sadhu_2",
@@ -4046,12 +4046,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2/Sadhu_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2/Sadhu_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu_2/Sadhu_2.webp"
+      "avatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Sadhu_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Sadhu_2/three-quarter-front/Sadhu_2.atlas",
+      "spineJson": "/assets/characters/Sadhu_2/three-quarter-front/Sadhu_2.json",
+      "spineWebp": "/assets/characters/Sadhu_2/three-quarter-front/Sadhu_2.webp"
     },
     {
       "id": "Old_Man1",
@@ -4068,12 +4068,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man1/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1/Old_Man1.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1/Old_Man1.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man1/Old_Man1.webp"
+      "avatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Old_Man1/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Old_Man1/three-quarter-front/Old_Man1.atlas",
+      "spineJson": "/assets/characters/Old_Man1/three-quarter-front/Old_Man1.json",
+      "spineWebp": "/assets/characters/Old_Man1/three-quarter-front/Old_Man1.webp"
     },
     {
       "id": "Old_Man3",
@@ -4090,12 +4090,12 @@ const BASE_CATEGORIES = {
       ],
       "category": "Elders & Sages",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Old_Man3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3/Old_Man3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3/Old_Man3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Old_Man3/Old_Man3.webp"
+      "avatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.atlas",
+      "spineJson": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.json",
+      "spineWebp": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.webp"
     }
   ],
   "Animals": [
@@ -4106,12 +4106,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.webp"
+      "avatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Cow/three-quarter-front/Cow.atlas",
+      "spineJson": "/assets/characters/Cow/three-quarter-front/Cow.json",
+      "spineWebp": "/assets/characters/Cow/three-quarter-front/Cow.webp"
     },
     {
       "id": "Pig",
@@ -4120,12 +4120,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Pig/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Pig/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Pig/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Pig/Pig.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Pig/Pig.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Pig/Pig.webp"
+      "avatar": "/assets/characters/Pig/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Pig/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Pig/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Pig/three-quarter-front/Pig.atlas",
+      "spineJson": "/assets/characters/Pig/three-quarter-front/Pig.json",
+      "spineWebp": "/assets/characters/Pig/three-quarter-front/Pig.webp"
     },
     {
       "id": "Tiger",
@@ -4134,12 +4134,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.webp"
+      "avatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Tiger/three-quarter-front/Tiger.atlas",
+      "spineJson": "/assets/characters/Tiger/three-quarter-front/Tiger.json",
+      "spineWebp": "/assets/characters/Tiger/three-quarter-front/Tiger.webp"
     },
     {
       "id": "Zebra",
@@ -4148,12 +4148,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Zebra/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Zebra/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Zebra/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Zebra/Zebra.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Zebra/Zebra.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Zebra/Zebra.webp"
+      "avatar": "/assets/characters/Zebra/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Zebra/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Zebra/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Zebra/three-quarter-front/Zebra.atlas",
+      "spineJson": "/assets/characters/Zebra/three-quarter-front/Zebra.json",
+      "spineWebp": "/assets/characters/Zebra/three-quarter-front/Zebra.webp"
     },
     {
       "id": "Deer",
@@ -4162,12 +4162,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Deer/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Deer/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Deer/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Deer/Deer.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Deer/Deer.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Deer/Deer.webp"
+      "avatar": "/assets/characters/Deer/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Deer/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Deer/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Deer/three-quarter-front/Deer.atlas",
+      "spineJson": "/assets/characters/Deer/three-quarter-front/Deer.json",
+      "spineWebp": "/assets/characters/Deer/three-quarter-front/Deer.webp"
     },
     {
       "id": "Cheetah",
@@ -4176,12 +4176,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cheetah/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cheetah/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cheetah/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cheetah/Cheetah.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cheetah/Cheetah.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cheetah/Cheetah.webp"
+      "avatar": "/assets/characters/Cheetah/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Cheetah/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Cheetah/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Cheetah/three-quarter-front/Cheetah.atlas",
+      "spineJson": "/assets/characters/Cheetah/three-quarter-front/Cheetah.json",
+      "spineWebp": "/assets/characters/Cheetah/three-quarter-front/Cheetah.webp"
     },
     {
       "id": "Fox",
@@ -4190,12 +4190,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Fox/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fox/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Fox/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fox/Fox.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fox/Fox.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Fox/Fox.webp"
+      "avatar": "/assets/characters/Fox/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Fox/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Fox/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Fox/three-quarter-front/Fox.atlas",
+      "spineJson": "/assets/characters/Fox/three-quarter-front/Fox.json",
+      "spineWebp": "/assets/characters/Fox/three-quarter-front/Fox.webp"
     },
     {
       "id": "Lion",
@@ -4204,12 +4204,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.webp"
+      "avatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Lion/three-quarter-front/Lion.atlas",
+      "spineJson": "/assets/characters/Lion/three-quarter-front/Lion.json",
+      "spineWebp": "/assets/characters/Lion/three-quarter-front/Lion.webp"
     },
     {
       "id": "Camel",
@@ -4218,12 +4218,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Camel/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Camel/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Camel/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Camel/Camel.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Camel/Camel.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Camel/Camel.webp"
+      "avatar": "/assets/characters/Camel/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Camel/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Camel/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Camel/three-quarter-front/Camel.atlas",
+      "spineJson": "/assets/characters/Camel/three-quarter-front/Camel.json",
+      "spineWebp": "/assets/characters/Camel/three-quarter-front/Camel.webp"
     },
     {
       "id": "Cow_2",
@@ -4232,12 +4232,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_2/Cow_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_2/Cow_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_2/Cow_2.webp"
+      "avatar": "/assets/characters/Cow_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Cow_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Cow_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Cow_2/three-quarter-front/Cow_2.atlas",
+      "spineJson": "/assets/characters/Cow_2/three-quarter-front/Cow_2.json",
+      "spineWebp": "/assets/characters/Cow_2/three-quarter-front/Cow_2.webp"
     },
     {
       "id": "Cow_3",
@@ -4246,12 +4246,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_3/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_3/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow_3/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_3/Cow_3.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_3/Cow_3.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow_3/Cow_3.webp"
+      "avatar": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Cow_3/three-quarter-front/Cow_3.atlas",
+      "spineJson": "/assets/characters/Cow_3/three-quarter-front/Cow_3.json",
+      "spineWebp": "/assets/characters/Cow_3/three-quarter-front/Cow_3.webp"
     },
     {
       "id": "Donkey",
@@ -4260,12 +4260,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey/Donkey.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey/Donkey.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey/Donkey.webp"
+      "avatar": "/assets/characters/Donkey/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Donkey/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Donkey/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Donkey/three-quarter-front/Donkey.atlas",
+      "spineJson": "/assets/characters/Donkey/three-quarter-front/Donkey.json",
+      "spineWebp": "/assets/characters/Donkey/three-quarter-front/Donkey.webp"
     },
     {
       "id": "Donkey_2",
@@ -4274,12 +4274,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Donkey_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey_2/Donkey_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey_2/Donkey_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Donkey_2/Donkey_2.webp"
+      "avatar": "/assets/characters/Donkey_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Donkey_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Donkey_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Donkey_2/three-quarter-front/Donkey_2.atlas",
+      "spineJson": "/assets/characters/Donkey_2/three-quarter-front/Donkey_2.json",
+      "spineWebp": "/assets/characters/Donkey_2/three-quarter-front/Donkey_2.webp"
     },
     {
       "id": "Goat",
@@ -4288,12 +4288,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat/Goat.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat/Goat.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat/Goat.webp"
+      "avatar": "/assets/characters/Goat/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Goat/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Goat/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Goat/three-quarter-front/Goat.atlas",
+      "spineJson": "/assets/characters/Goat/three-quarter-front/Goat.json",
+      "spineWebp": "/assets/characters/Goat/three-quarter-front/Goat.webp"
     },
     {
       "id": "Goat_2",
@@ -4302,12 +4302,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat_2/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat_2/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Goat_2/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat_2/Goat_2.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat_2/Goat_2.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Goat_2/Goat_2.webp"
+      "avatar": "/assets/characters/Goat_2/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Goat_2/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Goat_2/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Goat_2/three-quarter-front/Goat_2.atlas",
+      "spineJson": "/assets/characters/Goat_2/three-quarter-front/Goat_2.json",
+      "spineWebp": "/assets/characters/Goat_2/three-quarter-front/Goat_2.webp"
     },
     {
       "id": "Horse",
@@ -4316,12 +4316,12 @@ const BASE_CATEGORIES = {
       "tags": [],
       "category": "Animals",
       "isFront": false,
-      "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horse/Idle.png",
-      "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horse/Idle.png",
-      "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horse/Idle.png",
-      "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horse/Horse.atlas",
-      "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horse/Horse.json",
-      "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horse/Horse.webp"
+      "avatar": "/assets/characters/Horse/three-quarter-front/Idle.png",
+      "frontAvatar": "/assets/characters/Horse/three-quarter-front/Idle.png",
+      "sideAvatar": "/assets/characters/Horse/three-quarter-front/Idle.png",
+      "spineAtlas": "/assets/characters/Horse/three-quarter-front/Horse.atlas",
+      "spineJson": "/assets/characters/Horse/three-quarter-front/Horse.json",
+      "spineWebp": "/assets/characters/Horse/three-quarter-front/Horse.webp"
     }
   ]
 };
@@ -4347,12 +4347,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/deepak/deepak.webp"
+    "avatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/deepak/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/deepak/three-quarter-front/deepak.atlas",
+    "spineJson": "/assets/characters/deepak/three-quarter-front/deepak.json",
+    "spineWebp": "/assets/characters/deepak/three-quarter-front/deepak.webp"
   },
   {
     "id": "Prince",
@@ -4370,12 +4370,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Prince/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Prince/Prince.webp"
+    "avatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Prince/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Prince/three-quarter-front/Prince.atlas",
+    "spineJson": "/assets/characters/Prince/three-quarter-front/Prince.json",
+    "spineWebp": "/assets/characters/Prince/three-quarter-front/Prince.webp"
   },
   {
     "id": "King1",
@@ -4392,12 +4392,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/King1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/King1/King1.webp"
+    "avatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/King1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/King1/three-quarter-front/King1.atlas",
+    "spineJson": "/assets/characters/King1/three-quarter-front/King1.json",
+    "spineWebp": "/assets/characters/King1/three-quarter-front/King1.webp"
   },
   {
     "id": "Horror_Man1",
@@ -4415,12 +4415,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Horror_Man1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Horror_Man1/Horror_Man1.webp"
+    "avatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Horror_Man1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.atlas",
+    "spineJson": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.json",
+    "spineWebp": "/assets/characters/Horror_Man1/three-quarter-front/Horror_Man1.webp"
   },
   {
     "id": "Kankal",
@@ -4429,12 +4429,12 @@ export const FEATURED_CHARACTERS = [
     "tags": [],
     "category": "Horror & Mystery",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kankal/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kankal/Kankal.webp"
+    "avatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kankal/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kankal/three-quarter-front/Kankal.atlas",
+    "spineJson": "/assets/characters/Kankal/three-quarter-front/Kankal.json",
+    "spineWebp": "/assets/characters/Kankal/three-quarter-front/Kankal.webp"
   },
   {
     "id": "Princess",
@@ -4443,12 +4443,12 @@ export const FEATURED_CHARACTERS = [
     "tags": [],
     "category": "Royals & Warriors",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Princess/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Princess/Princess.webp"
+    "avatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Princess/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Princess/three-quarter-front/Princess.atlas",
+    "spineJson": "/assets/characters/Princess/three-quarter-front/Princess.json",
+    "spineWebp": "/assets/characters/Princess/three-quarter-front/Princess.webp"
   },
   {
     "id": "Cow",
@@ -4457,12 +4457,12 @@ export const FEATURED_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Cow/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Cow/Cow.webp"
+    "avatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Cow/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Cow/three-quarter-front/Cow.atlas",
+    "spineJson": "/assets/characters/Cow/three-quarter-front/Cow.json",
+    "spineWebp": "/assets/characters/Cow/three-quarter-front/Cow.webp"
   },
   {
     "id": "Tiger",
@@ -4471,12 +4471,12 @@ export const FEATURED_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Tiger/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Tiger/Tiger.webp"
+    "avatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Tiger/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Tiger/three-quarter-front/Tiger.atlas",
+    "spineJson": "/assets/characters/Tiger/three-quarter-front/Tiger.json",
+    "spineWebp": "/assets/characters/Tiger/three-quarter-front/Tiger.webp"
   },
   {
     "id": "Kids_Boy1",
@@ -4494,12 +4494,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Boy1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Boy1/Kids_Boy1.webp"
+    "avatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Boy1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.atlas",
+    "spineJson": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.json",
+    "spineWebp": "/assets/characters/Kids_Boy1/three-quarter-front/Kids_Boy1.webp"
   },
   {
     "id": "Kids_Girl1",
@@ -4515,12 +4515,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Kids & Children",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Kids_Girl1/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Kids_Girl1/Kids_Girl1.webp"
+    "avatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.atlas",
+    "spineJson": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.json",
+    "spineWebp": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.webp"
   },
   {
     "id": "Lion",
@@ -4529,12 +4529,12 @@ export const FEATURED_CHARACTERS = [
     "tags": [],
     "category": "Animals",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Lion/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Lion/Lion.webp"
+    "avatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Lion/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Lion/three-quarter-front/Lion.atlas",
+    "spineJson": "/assets/characters/Lion/three-quarter-front/Lion.json",
+    "spineWebp": "/assets/characters/Lion/three-quarter-front/Lion.webp"
   },
   {
     "id": "Sadhu",
@@ -4543,12 +4543,12 @@ export const FEATURED_CHARACTERS = [
     "tags": [],
     "category": "Elders & Sages",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Sadhu/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Sadhu/Sadhu.webp"
+    "avatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Sadhu/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Sadhu/three-quarter-front/Sadhu.atlas",
+    "spineJson": "/assets/characters/Sadhu/three-quarter-front/Sadhu.json",
+    "spineWebp": "/assets/characters/Sadhu/three-quarter-front/Sadhu.webp"
   },
   {
     "id": "Village_Girl",
@@ -4564,12 +4564,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Girl/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Girl/Village_Girl.webp"
+    "avatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Girl/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.atlas",
+    "spineJson": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.json",
+    "spineWebp": "/assets/characters/Village_Girl/three-quarter-front/Village_Girl.webp"
   },
   {
     "id": "Village_Man",
@@ -4584,12 +4584,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Village & Rural",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Village_Man/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Village_Man/Village_Man.webp"
+    "avatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Village_Man/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Village_Man/three-quarter-front/Village_Man.atlas",
+    "spineJson": "/assets/characters/Village_Man/three-quarter-front/Village_Man.json",
+    "spineWebp": "/assets/characters/Village_Man/three-quarter-front/Village_Man.webp"
   },
   {
     "id": "Business_Woman",
@@ -4606,12 +4606,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Modern & Casual",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Business_Woman/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Business_Woman/Business_Woman.webp"
+    "avatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Business_Woman/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.atlas",
+    "spineJson": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.json",
+    "spineWebp": "/assets/characters/Business_Woman/three-quarter-front/Business_Woman.webp"
   },
   {
     "id": "Modern_Army_Commander",
@@ -4629,12 +4629,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Modern_Army_Commander/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Modern_Army_Commander/Modern_Army_Commander.webp"
+    "avatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.atlas",
+    "spineJson": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.json",
+    "spineWebp": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.webp"
   },
   {
     "id": "Police",
@@ -4652,12 +4652,12 @@ export const FEATURED_CHARACTERS = [
     ],
     "category": "Law & Military",
     "isFront": false,
-    "avatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "frontAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "sideAvatar": "https://assets.autodraft.kr/canvas-animations/characters/Police/Idle.png",
-    "spineAtlas": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.atlas",
-    "spineJson": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.json",
-    "spineWebp": "https://assets.autodraft.kr/canvas-animations/characters/V10/Police/Police.webp"
+    "avatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "frontAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "sideAvatar": "/assets/characters/Police/three-quarter-front/Idle.png",
+    "spineAtlas": "/assets/characters/Police/three-quarter-front/Police.atlas",
+    "spineJson": "/assets/characters/Police/three-quarter-front/Police.json",
+    "spineWebp": "/assets/characters/Police/three-quarter-front/Police.webp"
   }
 ];
 

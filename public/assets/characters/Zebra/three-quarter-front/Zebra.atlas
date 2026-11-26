@@ -1,0 +1,90 @@
+
+Zebra.png
+size: 1804,1536
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: false
+  xy: 1081, 576
+  size: 291, 956
+  orig: 291, 956
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 778, 89
+  size: 209, 703
+  orig: 209, 703
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 535
+  size: 1077, 997
+  orig: 1077, 997
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: false
+  xy: 1374, 639
+  size: 270, 893
+  orig: 270, 893
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 778, 300
+  size: 233, 816
+  orig: 233, 816
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 2, 2
+  size: 531, 774
+  orig: 531, 774
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: true
+  xy: 778, 17
+  size: 70, 97
+  orig: 70, 97
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: false
+  xy: 1596, 439
+  size: 186, 198
+  orig: 186, 198
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 1483, 29
+  size: 229, 269
+  orig: 229, 269
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: true
+  xy: 877, 17
+  size: 70, 97
+  orig: 70, 97
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 1646, 965
+  size: 154, 567
+  orig: 154, 567
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 1646, 687
+  size: 276, 126
+  orig: 276, 126
+  offset: 0, 0
+  index: -1

@@ -275,7 +275,15 @@ export function evaluateCameraFrame(cameraState, currentTime = 0) {
 
   const tx = Number((50 - x).toFixed(2));
   const ty = Number((50 - y).toFixed(2));
-  const pitchScale = Math.abs(pitch) > 0 || Math.abs(tilt) > 0 ? 1.07 : 1.0;
+  const radTilt = (Math.abs(tilt) * Math.PI) / 180;
+  const radPitch = (Math.abs(pitch) * Math.PI) / 180;
+  const tiltScale = radTilt > 0.0001 ? Math.cos(radTilt) + 1.78 * Math.sin(radTilt) : 1.0;
+  const pitchComp = radPitch > 0.0001
+    ? (1 + 0.42 * Math.sin(radPitch)) / Math.max(0.75, Math.cos(radPitch))
+    : 1.0;
+  const pitchScale = (Math.abs(pitch) > 0.05 || Math.abs(tilt) > 0.05)
+    ? Number((tiltScale * pitchComp * 1.03).toFixed(3))
+    : 1.0;
   const effectiveZoom = Number((zoom * pitchScale).toFixed(3));
 
   const isNeutral =
@@ -285,9 +293,24 @@ export function evaluateCameraFrame(cameraState, currentTime = 0) {
     Math.abs(tilt) < 0.1 &&
     Math.abs(pitch) < 0.1;
 
-  const cssTransform = isNeutral
+  const has3DTilt = Math.abs(pitch) > 0.05 || Math.abs(tilt) > 0.05;
+  const transformParts = [];
+  if (Math.abs(pitch) > 0.05) {
+    transformParts.push('perspective(1100px)', `rotateX(${pitch.toFixed(1)}deg)`);
+  }
+  if (Math.abs(tilt) > 0.05) {
+    transformParts.push(`rotateZ(${tilt.toFixed(1)}deg)`);
+  }
+  if (Math.abs(effectiveZoom - 1) >= 0.005) {
+    transformParts.push(`scale(${effectiveZoom})`);
+  }
+  if (Math.abs(tx) >= 0.1 || Math.abs(ty) >= 0.1) {
+    transformParts.push(`translate(${tx}%, ${ty}%)`);
+  }
+  const cssTransform = isNeutral || transformParts.length === 0
     ? 'none'
-    : `perspective(1100px) rotateX(${pitch.toFixed(1)}deg) rotateZ(${tilt.toFixed(1)}deg) scale(${effectiveZoom}) translate(${tx}%, ${ty}%)`;
+    : transformParts.join(' ');
+  void has3DTilt;
 
   return {
     active: !isNeutral,
@@ -302,10 +325,23 @@ export function evaluateCameraFrame(cameraState, currentTime = 0) {
 }
 
 /**
+ * All 6 canonical turnaround views required by the character architecture.
+ */
+export const CHARACTER_TURNAROUND_VIEWS = [
+  { pose: 'front', folder: 'front', label: 'FRONT', shortLabel: 'Front' },
+  { pose: 'front-side', folder: 'three-quarter-front', label: '3/4 FRONT', shortLabel: '3/4 Front' },
+  { pose: 'left-side', folder: 'side', label: 'LEFT SIDE', shortLabel: 'Left Side' },
+  { pose: 'right-side', folder: 'side', label: 'RIGHT SIDE', shortLabel: 'Right Side' },
+  { pose: 'back', folder: 'three-quarter-back', label: '3/4 BACK', shortLabel: '3/4 Back' },
+  { pose: 'back-2', folder: 'back', label: 'BACK', shortLabel: 'Back' }
+];
+
+/**
  * Determine if a character has a dedicated `_Front` Spine rig in CHARACTERS_DATA.
  */
 export function hasDedicatedFrontRig(character) {
   if (!character) return false;
+  if (character.views?.front?.available) return true;
   const baseId = character.baseId || character.id;
   return CHARACTERS_DATA.some(
     (c) => c.id === `${baseId}_Front` || (c.baseId === baseId && c.isFront)
@@ -313,21 +349,50 @@ export function hasDedicatedFrontRig(character) {
 }
 
 /**
- * Compute subtle non-destructive visual camera-angle perspective cue for characters
- * across the 5 AutoDraft turnaround angles (`front`, `front-side`, `side`, `back`, `back-2`).
+ * Inspect all 6 canonical turnaround views for a character with honest availability status.
+ * Missing views stay marked unavailable instead of simulating 3D turnaround via CSS transforms.
  */
-export function getCharacterAngleTransform(angle = 'side', hasFrontSkeleton = false) {
-  switch (angle) {
-    case 'front':
-      return hasFrontSkeleton ? '' : ' perspective(650px) rotateY(-12deg)';
-    case 'front-side':
-      return ' perspective(650px) rotateY(-6deg)';
-    case 'back':
-      return ' perspective(650px) rotateY(14deg)';
-    case 'back-2':
-      return ' perspective(650px) rotateY(22deg)';
-    case 'side':
-    default:
-      return '';
-  }
+export function getCharacterAllSixViews(character) {
+  const hasFront = hasDedicatedFrontRig(character);
+  return CHARACTER_TURNAROUND_VIEWS.map((view) => {
+    const manifestView = character?.views?.[view.pose];
+    const isAvailable = manifestView
+      ? Boolean(manifestView.available)
+      : view.pose === 'front-side'
+      ? Boolean(character)
+      : view.pose === 'front'
+      ? hasFront
+      : false;
+    return {
+      ...view,
+      available: isAvailable,
+      status: isAvailable ? 'verified' : (manifestView?.status || 'unavailable_upstream_auth')
+    };
+  });
+}
+
+/**
+ * Return only verified genuine turnaround views currently rigged for `character`.
+ */
+export function getCharacterAvailablePoses(character) {
+  return getCharacterAllSixViews(character)
+    .filter((v) => v.available)
+    .map(({ pose, label, folder }) => ({ pose, label, folder }));
+}
+
+/**
+ * Resolve any requested angle to a verified view for `character`, falling back cleanly to `front-side`.
+ */
+export function resolveSupportedPose(character, requestedPose = 'front-side') {
+  const sixViews = getCharacterAllSixViews(character);
+  const match = sixViews.find((v) => v.pose === requestedPose && v.available);
+  if (match) return match.pose;
+  return sixViews.find((v) => v.pose === 'front-side' && v.available)?.pose || 'front-side';
+}
+
+/**
+ * Never fake missing camera turnaround views with CSS rotateY/skew/stretch transforms.
+ */
+export function getCharacterAngleTransform() {
+  return '';
 }

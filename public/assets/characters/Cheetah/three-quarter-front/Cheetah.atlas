@@ -1,0 +1,90 @@
+
+Cheetah.png
+size: 2164,1172
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: false
+  xy: 616, 336
+  size: 279, 832
+  orig: 279, 832
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 616, 24
+  size: 310, 705
+  orig: 310, 705
+  offset: 0, 0
+  index: -1
+Body
+  rotate: true
+  xy: 2, 72
+  size: 1096, 612
+  orig: 1096, 612
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: false
+  xy: 897, 445
+  size: 231, 723
+  orig: 231, 723
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: false
+  xy: 1130, 445
+  size: 231, 723
+  orig: 231, 723
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 1363, 499
+  size: 669, 566
+  orig: 669, 566
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: true
+  xy: 2, 2
+  size: 68, 96
+  orig: 68, 96
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: false
+  xy: 1931, 449
+  size: 179, 174
+  orig: 179, 174
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 1931, 933
+  size: 229, 235
+  orig: 229, 235
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: true
+  xy: 100, 2
+  size: 68, 96
+  orig: 68, 96
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: true
+  xy: 1323, 9
+  size: 434, 711
+  orig: 434, 711
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 1931, 625
+  size: 306, 187
+  orig: 306, 187
+  offset: 0, 0
+  index: -1

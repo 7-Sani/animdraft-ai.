@@ -3,446 +3,446 @@
 
 export const BACKGROUND_PRESETS = {
   "Horror Backgrounds": [
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000321/templates/30.webp"
+    "/assets/backgrounds/CM2000321/templates/1.webp",
+    "/assets/backgrounds/CM2000321/templates/2.webp",
+    "/assets/backgrounds/CM2000321/templates/3.webp",
+    "/assets/backgrounds/CM2000321/templates/4.webp",
+    "/assets/backgrounds/CM2000321/templates/5.webp",
+    "/assets/backgrounds/CM2000321/templates/6.webp",
+    "/assets/backgrounds/CM2000321/templates/7.webp",
+    "/assets/backgrounds/CM2000321/templates/8.webp",
+    "/assets/backgrounds/CM2000321/templates/9.webp",
+    "/assets/backgrounds/CM2000321/templates/10.webp",
+    "/assets/backgrounds/CM2000321/templates/11.webp",
+    "/assets/backgrounds/CM2000321/templates/12.webp",
+    "/assets/backgrounds/CM2000321/templates/13.webp",
+    "/assets/backgrounds/CM2000321/templates/14.webp",
+    "/assets/backgrounds/CM2000321/templates/15.webp",
+    "/assets/backgrounds/CM2000321/templates/16.webp",
+    "/assets/backgrounds/CM2000321/templates/17.webp",
+    "/assets/backgrounds/CM2000321/templates/18.webp",
+    "/assets/backgrounds/CM2000321/templates/19.webp",
+    "/assets/backgrounds/CM2000321/templates/20.webp",
+    "/assets/backgrounds/CM2000321/templates/21.webp",
+    "/assets/backgrounds/CM2000321/templates/22.webp",
+    "/assets/backgrounds/CM2000321/templates/23.webp",
+    "/assets/backgrounds/CM2000321/templates/24.webp",
+    "/assets/backgrounds/CM2000321/templates/25.webp",
+    "/assets/backgrounds/CM2000321/templates/26.webp",
+    "/assets/backgrounds/CM2000321/templates/27.webp",
+    "/assets/backgrounds/CM2000321/templates/28.webp",
+    "/assets/backgrounds/CM2000321/templates/29.webp",
+    "/assets/backgrounds/CM2000321/templates/30.webp"
   ],
   "Village 3D": [
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000326/templates/30.webp"
+    "/assets/backgrounds/CM2000326/templates/1.webp",
+    "/assets/backgrounds/CM2000326/templates/2.webp",
+    "/assets/backgrounds/CM2000326/templates/3.webp",
+    "/assets/backgrounds/CM2000326/templates/4.webp",
+    "/assets/backgrounds/CM2000326/templates/5.webp",
+    "/assets/backgrounds/CM2000326/templates/6.webp",
+    "/assets/backgrounds/CM2000326/templates/7.webp",
+    "/assets/backgrounds/CM2000326/templates/8.webp",
+    "/assets/backgrounds/CM2000326/templates/9.webp",
+    "/assets/backgrounds/CM2000326/templates/10.webp",
+    "/assets/backgrounds/CM2000326/templates/11.webp",
+    "/assets/backgrounds/CM2000326/templates/12.webp",
+    "/assets/backgrounds/CM2000326/templates/13.webp",
+    "/assets/backgrounds/CM2000326/templates/14.webp",
+    "/assets/backgrounds/CM2000326/templates/15.webp",
+    "/assets/backgrounds/CM2000326/templates/16.webp",
+    "/assets/backgrounds/CM2000326/templates/17.webp",
+    "/assets/backgrounds/CM2000326/templates/18.webp",
+    "/assets/backgrounds/CM2000326/templates/19.webp",
+    "/assets/backgrounds/CM2000326/templates/20.webp",
+    "/assets/backgrounds/CM2000326/templates/21.webp",
+    "/assets/backgrounds/CM2000326/templates/22.webp",
+    "/assets/backgrounds/CM2000326/templates/23.webp",
+    "/assets/backgrounds/CM2000326/templates/24.webp",
+    "/assets/backgrounds/CM2000326/templates/25.webp",
+    "/assets/backgrounds/CM2000326/templates/26.webp",
+    "/assets/backgrounds/CM2000326/templates/27.webp",
+    "/assets/backgrounds/CM2000326/templates/28.webp",
+    "/assets/backgrounds/CM2000326/templates/29.webp",
+    "/assets/backgrounds/CM2000326/templates/30.webp"
   ],
   "Village Style": [
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000335/templates/25.webp"
+    "/assets/backgrounds/CM2000335/templates/1.webp",
+    "/assets/backgrounds/CM2000335/templates/2.webp",
+    "/assets/backgrounds/CM2000335/templates/3.webp",
+    "/assets/backgrounds/CM2000335/templates/4.webp",
+    "/assets/backgrounds/CM2000335/templates/5.webp",
+    "/assets/backgrounds/CM2000335/templates/6.webp",
+    "/assets/backgrounds/CM2000335/templates/7.webp",
+    "/assets/backgrounds/CM2000335/templates/8.webp",
+    "/assets/backgrounds/CM2000335/templates/9.webp",
+    "/assets/backgrounds/CM2000335/templates/10.webp",
+    "/assets/backgrounds/CM2000335/templates/11.webp",
+    "/assets/backgrounds/CM2000335/templates/12.webp",
+    "/assets/backgrounds/CM2000335/templates/13.webp",
+    "/assets/backgrounds/CM2000335/templates/14.webp",
+    "/assets/backgrounds/CM2000335/templates/15.webp",
+    "/assets/backgrounds/CM2000335/templates/16.webp",
+    "/assets/backgrounds/CM2000335/templates/17.webp",
+    "/assets/backgrounds/CM2000335/templates/18.webp",
+    "/assets/backgrounds/CM2000335/templates/19.webp",
+    "/assets/backgrounds/CM2000335/templates/20.webp",
+    "/assets/backgrounds/CM2000335/templates/21.webp",
+    "/assets/backgrounds/CM2000335/templates/22.webp",
+    "/assets/backgrounds/CM2000335/templates/23.webp",
+    "/assets/backgrounds/CM2000335/templates/24.webp",
+    "/assets/backgrounds/CM2000335/templates/25.webp"
   ],
   "Character Vector Flat": [
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000336/templates/15.webp"
+    "/assets/backgrounds/CM2000336/templates/1.webp",
+    "/assets/backgrounds/CM2000336/templates/2.webp",
+    "/assets/backgrounds/CM2000336/templates/3.webp",
+    "/assets/backgrounds/CM2000336/templates/4.webp",
+    "/assets/backgrounds/CM2000336/templates/5.webp",
+    "/assets/backgrounds/CM2000336/templates/6.webp",
+    "/assets/backgrounds/CM2000336/templates/7.webp",
+    "/assets/backgrounds/CM2000336/templates/8.webp",
+    "/assets/backgrounds/CM2000336/templates/9.webp",
+    "/assets/backgrounds/CM2000336/templates/10.webp",
+    "/assets/backgrounds/CM2000336/templates/11.webp",
+    "/assets/backgrounds/CM2000336/templates/12.webp",
+    "/assets/backgrounds/CM2000336/templates/13.webp",
+    "/assets/backgrounds/CM2000336/templates/14.webp",
+    "/assets/backgrounds/CM2000336/templates/15.webp"
   ],
   "Character Vector": [
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000341/templates/15.webp"
+    "/assets/backgrounds/CM2000341/templates/1.webp",
+    "/assets/backgrounds/CM2000341/templates/2.webp",
+    "/assets/backgrounds/CM2000341/templates/3.webp",
+    "/assets/backgrounds/CM2000341/templates/4.webp",
+    "/assets/backgrounds/CM2000341/templates/5.webp",
+    "/assets/backgrounds/CM2000341/templates/6.webp",
+    "/assets/backgrounds/CM2000341/templates/7.webp",
+    "/assets/backgrounds/CM2000341/templates/8.webp",
+    "/assets/backgrounds/CM2000341/templates/9.webp",
+    "/assets/backgrounds/CM2000341/templates/10.webp",
+    "/assets/backgrounds/CM2000341/templates/11.webp",
+    "/assets/backgrounds/CM2000341/templates/12.webp",
+    "/assets/backgrounds/CM2000341/templates/13.webp",
+    "/assets/backgrounds/CM2000341/templates/14.webp",
+    "/assets/backgrounds/CM2000341/templates/15.webp"
   ],
   "Cartoon Backgrounds": [
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000342/templates/26.webp"
+    "/assets/backgrounds/CM2000342/templates/1.webp",
+    "/assets/backgrounds/CM2000342/templates/2.webp",
+    "/assets/backgrounds/CM2000342/templates/3.webp",
+    "/assets/backgrounds/CM2000342/templates/4.webp",
+    "/assets/backgrounds/CM2000342/templates/5.webp",
+    "/assets/backgrounds/CM2000342/templates/6.webp",
+    "/assets/backgrounds/CM2000342/templates/7.webp",
+    "/assets/backgrounds/CM2000342/templates/8.webp",
+    "/assets/backgrounds/CM2000342/templates/9.webp",
+    "/assets/backgrounds/CM2000342/templates/10.webp",
+    "/assets/backgrounds/CM2000342/templates/11.webp",
+    "/assets/backgrounds/CM2000342/templates/12.webp",
+    "/assets/backgrounds/CM2000342/templates/13.webp",
+    "/assets/backgrounds/CM2000342/templates/14.webp",
+    "/assets/backgrounds/CM2000342/templates/15.webp",
+    "/assets/backgrounds/CM2000342/templates/16.webp",
+    "/assets/backgrounds/CM2000342/templates/17.webp",
+    "/assets/backgrounds/CM2000342/templates/18.webp",
+    "/assets/backgrounds/CM2000342/templates/19.webp",
+    "/assets/backgrounds/CM2000342/templates/20.webp",
+    "/assets/backgrounds/CM2000342/templates/21.webp",
+    "/assets/backgrounds/CM2000342/templates/22.webp",
+    "/assets/backgrounds/CM2000342/templates/23.webp",
+    "/assets/backgrounds/CM2000342/templates/24.webp",
+    "/assets/backgrounds/CM2000342/templates/25.webp",
+    "/assets/backgrounds/CM2000342/templates/26.webp"
   ],
   "Webtoon 3D": [
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000343/templates/26.webp"
+    "/assets/backgrounds/CM2000343/templates/1.webp",
+    "/assets/backgrounds/CM2000343/templates/2.webp",
+    "/assets/backgrounds/CM2000343/templates/3.webp",
+    "/assets/backgrounds/CM2000343/templates/4.webp",
+    "/assets/backgrounds/CM2000343/templates/5.webp",
+    "/assets/backgrounds/CM2000343/templates/6.webp",
+    "/assets/backgrounds/CM2000343/templates/7.webp",
+    "/assets/backgrounds/CM2000343/templates/8.webp",
+    "/assets/backgrounds/CM2000343/templates/9.webp",
+    "/assets/backgrounds/CM2000343/templates/10.webp",
+    "/assets/backgrounds/CM2000343/templates/11.webp",
+    "/assets/backgrounds/CM2000343/templates/12.webp",
+    "/assets/backgrounds/CM2000343/templates/13.webp",
+    "/assets/backgrounds/CM2000343/templates/14.webp",
+    "/assets/backgrounds/CM2000343/templates/15.webp",
+    "/assets/backgrounds/CM2000343/templates/16.webp",
+    "/assets/backgrounds/CM2000343/templates/17.webp",
+    "/assets/backgrounds/CM2000343/templates/18.webp",
+    "/assets/backgrounds/CM2000343/templates/19.webp",
+    "/assets/backgrounds/CM2000343/templates/20.webp",
+    "/assets/backgrounds/CM2000343/templates/21.webp",
+    "/assets/backgrounds/CM2000343/templates/22.webp",
+    "/assets/backgrounds/CM2000343/templates/23.webp",
+    "/assets/backgrounds/CM2000343/templates/24.webp",
+    "/assets/backgrounds/CM2000343/templates/25.webp",
+    "/assets/backgrounds/CM2000343/templates/26.webp"
   ],
   "Painting Anime": [
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000344/templates/26.webp"
+    "/assets/backgrounds/CM2000344/templates/1.webp",
+    "/assets/backgrounds/CM2000344/templates/2.webp",
+    "/assets/backgrounds/CM2000344/templates/3.webp",
+    "/assets/backgrounds/CM2000344/templates/4.webp",
+    "/assets/backgrounds/CM2000344/templates/5.webp",
+    "/assets/backgrounds/CM2000344/templates/6.webp",
+    "/assets/backgrounds/CM2000344/templates/7.webp",
+    "/assets/backgrounds/CM2000344/templates/8.webp",
+    "/assets/backgrounds/CM2000344/templates/9.webp",
+    "/assets/backgrounds/CM2000344/templates/10.webp",
+    "/assets/backgrounds/CM2000344/templates/11.webp",
+    "/assets/backgrounds/CM2000344/templates/12.webp",
+    "/assets/backgrounds/CM2000344/templates/13.webp",
+    "/assets/backgrounds/CM2000344/templates/14.webp",
+    "/assets/backgrounds/CM2000344/templates/15.webp",
+    "/assets/backgrounds/CM2000344/templates/16.webp",
+    "/assets/backgrounds/CM2000344/templates/17.webp",
+    "/assets/backgrounds/CM2000344/templates/18.webp",
+    "/assets/backgrounds/CM2000344/templates/19.webp",
+    "/assets/backgrounds/CM2000344/templates/20.webp",
+    "/assets/backgrounds/CM2000344/templates/21.webp",
+    "/assets/backgrounds/CM2000344/templates/22.webp",
+    "/assets/backgrounds/CM2000344/templates/23.webp",
+    "/assets/backgrounds/CM2000344/templates/24.webp",
+    "/assets/backgrounds/CM2000344/templates/25.webp",
+    "/assets/backgrounds/CM2000344/templates/26.webp"
   ],
   "Western Animation": [
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/30.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/31.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/32.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/33.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/34.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/35.webp",
-    "https://assets.autodraft.in/custom-models/CM2000345/templates/36.webp"
+    "/assets/backgrounds/CM2000345/templates/1.webp",
+    "/assets/backgrounds/CM2000345/templates/2.webp",
+    "/assets/backgrounds/CM2000345/templates/3.webp",
+    "/assets/backgrounds/CM2000345/templates/4.webp",
+    "/assets/backgrounds/CM2000345/templates/5.webp",
+    "/assets/backgrounds/CM2000345/templates/6.webp",
+    "/assets/backgrounds/CM2000345/templates/7.webp",
+    "/assets/backgrounds/CM2000345/templates/8.webp",
+    "/assets/backgrounds/CM2000345/templates/9.webp",
+    "/assets/backgrounds/CM2000345/templates/10.webp",
+    "/assets/backgrounds/CM2000345/templates/11.webp",
+    "/assets/backgrounds/CM2000345/templates/12.webp",
+    "/assets/backgrounds/CM2000345/templates/13.webp",
+    "/assets/backgrounds/CM2000345/templates/14.webp",
+    "/assets/backgrounds/CM2000345/templates/15.webp",
+    "/assets/backgrounds/CM2000345/templates/16.webp",
+    "/assets/backgrounds/CM2000345/templates/17.webp",
+    "/assets/backgrounds/CM2000345/templates/18.webp",
+    "/assets/backgrounds/CM2000345/templates/19.webp",
+    "/assets/backgrounds/CM2000345/templates/20.webp",
+    "/assets/backgrounds/CM2000345/templates/21.webp",
+    "/assets/backgrounds/CM2000345/templates/22.webp",
+    "/assets/backgrounds/CM2000345/templates/23.webp",
+    "/assets/backgrounds/CM2000345/templates/24.webp",
+    "/assets/backgrounds/CM2000345/templates/25.webp",
+    "/assets/backgrounds/CM2000345/templates/26.webp",
+    "/assets/backgrounds/CM2000345/templates/27.webp",
+    "/assets/backgrounds/CM2000345/templates/28.webp",
+    "/assets/backgrounds/CM2000345/templates/29.webp",
+    "/assets/backgrounds/CM2000345/templates/30.webp",
+    "/assets/backgrounds/CM2000345/templates/31.webp",
+    "/assets/backgrounds/CM2000345/templates/32.webp",
+    "/assets/backgrounds/CM2000345/templates/33.webp",
+    "/assets/backgrounds/CM2000345/templates/34.webp",
+    "/assets/backgrounds/CM2000345/templates/35.webp",
+    "/assets/backgrounds/CM2000345/templates/36.webp"
   ],
   "Kids Animation": [
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000346/templates/25.webp"
+    "/assets/backgrounds/CM2000346/templates/1.webp",
+    "/assets/backgrounds/CM2000346/templates/2.webp",
+    "/assets/backgrounds/CM2000346/templates/3.webp",
+    "/assets/backgrounds/CM2000346/templates/4.webp",
+    "/assets/backgrounds/CM2000346/templates/5.webp",
+    "/assets/backgrounds/CM2000346/templates/6.webp",
+    "/assets/backgrounds/CM2000346/templates/7.webp",
+    "/assets/backgrounds/CM2000346/templates/8.webp",
+    "/assets/backgrounds/CM2000346/templates/9.webp",
+    "/assets/backgrounds/CM2000346/templates/10.webp",
+    "/assets/backgrounds/CM2000346/templates/11.webp",
+    "/assets/backgrounds/CM2000346/templates/12.webp",
+    "/assets/backgrounds/CM2000346/templates/13.webp",
+    "/assets/backgrounds/CM2000346/templates/14.webp",
+    "/assets/backgrounds/CM2000346/templates/15.webp",
+    "/assets/backgrounds/CM2000346/templates/16.webp",
+    "/assets/backgrounds/CM2000346/templates/17.webp",
+    "/assets/backgrounds/CM2000346/templates/18.webp",
+    "/assets/backgrounds/CM2000346/templates/19.webp",
+    "/assets/backgrounds/CM2000346/templates/20.webp",
+    "/assets/backgrounds/CM2000346/templates/21.webp",
+    "/assets/backgrounds/CM2000346/templates/22.webp",
+    "/assets/backgrounds/CM2000346/templates/23.webp",
+    "/assets/backgrounds/CM2000346/templates/24.webp",
+    "/assets/backgrounds/CM2000346/templates/25.webp"
   ],
   "Thriller & Horror": [
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/30.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/31.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/32.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/33.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/34.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/35.webp",
-    "https://assets.autodraft.in/custom-models/CM2000347/templates/36.webp"
+    "/assets/backgrounds/CM2000347/templates/1.webp",
+    "/assets/backgrounds/CM2000347/templates/2.webp",
+    "/assets/backgrounds/CM2000347/templates/3.webp",
+    "/assets/backgrounds/CM2000347/templates/4.webp",
+    "/assets/backgrounds/CM2000347/templates/5.webp",
+    "/assets/backgrounds/CM2000347/templates/6.webp",
+    "/assets/backgrounds/CM2000347/templates/7.webp",
+    "/assets/backgrounds/CM2000347/templates/8.webp",
+    "/assets/backgrounds/CM2000347/templates/9.webp",
+    "/assets/backgrounds/CM2000347/templates/10.webp",
+    "/assets/backgrounds/CM2000347/templates/11.webp",
+    "/assets/backgrounds/CM2000347/templates/12.webp",
+    "/assets/backgrounds/CM2000347/templates/13.webp",
+    "/assets/backgrounds/CM2000347/templates/14.webp",
+    "/assets/backgrounds/CM2000347/templates/15.webp",
+    "/assets/backgrounds/CM2000347/templates/16.webp",
+    "/assets/backgrounds/CM2000347/templates/17.webp",
+    "/assets/backgrounds/CM2000347/templates/18.webp",
+    "/assets/backgrounds/CM2000347/templates/19.webp",
+    "/assets/backgrounds/CM2000347/templates/20.webp",
+    "/assets/backgrounds/CM2000347/templates/21.webp",
+    "/assets/backgrounds/CM2000347/templates/22.webp",
+    "/assets/backgrounds/CM2000347/templates/23.webp",
+    "/assets/backgrounds/CM2000347/templates/24.webp",
+    "/assets/backgrounds/CM2000347/templates/25.webp",
+    "/assets/backgrounds/CM2000347/templates/26.webp",
+    "/assets/backgrounds/CM2000347/templates/27.webp",
+    "/assets/backgrounds/CM2000347/templates/28.webp",
+    "/assets/backgrounds/CM2000347/templates/29.webp",
+    "/assets/backgrounds/CM2000347/templates/30.webp",
+    "/assets/backgrounds/CM2000347/templates/31.webp",
+    "/assets/backgrounds/CM2000347/templates/32.webp",
+    "/assets/backgrounds/CM2000347/templates/33.webp",
+    "/assets/backgrounds/CM2000347/templates/34.webp",
+    "/assets/backgrounds/CM2000347/templates/35.webp",
+    "/assets/backgrounds/CM2000347/templates/36.webp"
   ],
   "Aesthetic Anime": [
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/30.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/31.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/32.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/33.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/34.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/35.webp",
-    "https://assets.autodraft.in/custom-models/CM2000348/templates/36.webp"
+    "/assets/backgrounds/CM2000348/templates/1.webp",
+    "/assets/backgrounds/CM2000348/templates/2.webp",
+    "/assets/backgrounds/CM2000348/templates/3.webp",
+    "/assets/backgrounds/CM2000348/templates/4.webp",
+    "/assets/backgrounds/CM2000348/templates/5.webp",
+    "/assets/backgrounds/CM2000348/templates/6.webp",
+    "/assets/backgrounds/CM2000348/templates/7.webp",
+    "/assets/backgrounds/CM2000348/templates/8.webp",
+    "/assets/backgrounds/CM2000348/templates/9.webp",
+    "/assets/backgrounds/CM2000348/templates/10.webp",
+    "/assets/backgrounds/CM2000348/templates/11.webp",
+    "/assets/backgrounds/CM2000348/templates/12.webp",
+    "/assets/backgrounds/CM2000348/templates/13.webp",
+    "/assets/backgrounds/CM2000348/templates/14.webp",
+    "/assets/backgrounds/CM2000348/templates/15.webp",
+    "/assets/backgrounds/CM2000348/templates/16.webp",
+    "/assets/backgrounds/CM2000348/templates/17.webp",
+    "/assets/backgrounds/CM2000348/templates/18.webp",
+    "/assets/backgrounds/CM2000348/templates/19.webp",
+    "/assets/backgrounds/CM2000348/templates/20.webp",
+    "/assets/backgrounds/CM2000348/templates/21.webp",
+    "/assets/backgrounds/CM2000348/templates/22.webp",
+    "/assets/backgrounds/CM2000348/templates/23.webp",
+    "/assets/backgrounds/CM2000348/templates/24.webp",
+    "/assets/backgrounds/CM2000348/templates/25.webp",
+    "/assets/backgrounds/CM2000348/templates/26.webp",
+    "/assets/backgrounds/CM2000348/templates/27.webp",
+    "/assets/backgrounds/CM2000348/templates/28.webp",
+    "/assets/backgrounds/CM2000348/templates/29.webp",
+    "/assets/backgrounds/CM2000348/templates/30.webp",
+    "/assets/backgrounds/CM2000348/templates/31.webp",
+    "/assets/backgrounds/CM2000348/templates/32.webp",
+    "/assets/backgrounds/CM2000348/templates/33.webp",
+    "/assets/backgrounds/CM2000348/templates/34.webp",
+    "/assets/backgrounds/CM2000348/templates/35.webp",
+    "/assets/backgrounds/CM2000348/templates/36.webp"
   ],
   "Village Backgrounds": [
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000349/templates/30.webp"
+    "/assets/backgrounds/CM2000349/templates/1.webp",
+    "/assets/backgrounds/CM2000349/templates/2.webp",
+    "/assets/backgrounds/CM2000349/templates/3.webp",
+    "/assets/backgrounds/CM2000349/templates/4.webp",
+    "/assets/backgrounds/CM2000349/templates/5.webp",
+    "/assets/backgrounds/CM2000349/templates/6.webp",
+    "/assets/backgrounds/CM2000349/templates/7.webp",
+    "/assets/backgrounds/CM2000349/templates/8.webp",
+    "/assets/backgrounds/CM2000349/templates/9.webp",
+    "/assets/backgrounds/CM2000349/templates/10.webp",
+    "/assets/backgrounds/CM2000349/templates/11.webp",
+    "/assets/backgrounds/CM2000349/templates/12.webp",
+    "/assets/backgrounds/CM2000349/templates/13.webp",
+    "/assets/backgrounds/CM2000349/templates/14.webp",
+    "/assets/backgrounds/CM2000349/templates/15.webp",
+    "/assets/backgrounds/CM2000349/templates/16.webp",
+    "/assets/backgrounds/CM2000349/templates/17.webp",
+    "/assets/backgrounds/CM2000349/templates/18.webp",
+    "/assets/backgrounds/CM2000349/templates/19.webp",
+    "/assets/backgrounds/CM2000349/templates/20.webp",
+    "/assets/backgrounds/CM2000349/templates/21.webp",
+    "/assets/backgrounds/CM2000349/templates/22.webp",
+    "/assets/backgrounds/CM2000349/templates/23.webp",
+    "/assets/backgrounds/CM2000349/templates/24.webp",
+    "/assets/backgrounds/CM2000349/templates/25.webp",
+    "/assets/backgrounds/CM2000349/templates/26.webp",
+    "/assets/backgrounds/CM2000349/templates/27.webp",
+    "/assets/backgrounds/CM2000349/templates/28.webp",
+    "/assets/backgrounds/CM2000349/templates/29.webp",
+    "/assets/backgrounds/CM2000349/templates/30.webp"
   ],
   "Webtoon Trial": [
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000375/templates/26.webp"
+    "/assets/backgrounds/CM2000375/templates/1.webp",
+    "/assets/backgrounds/CM2000375/templates/2.webp",
+    "/assets/backgrounds/CM2000375/templates/3.webp",
+    "/assets/backgrounds/CM2000375/templates/4.webp",
+    "/assets/backgrounds/CM2000375/templates/5.webp",
+    "/assets/backgrounds/CM2000375/templates/6.webp",
+    "/assets/backgrounds/CM2000375/templates/7.webp",
+    "/assets/backgrounds/CM2000375/templates/8.webp",
+    "/assets/backgrounds/CM2000375/templates/9.webp",
+    "/assets/backgrounds/CM2000375/templates/10.webp",
+    "/assets/backgrounds/CM2000375/templates/11.webp",
+    "/assets/backgrounds/CM2000375/templates/12.webp",
+    "/assets/backgrounds/CM2000375/templates/13.webp",
+    "/assets/backgrounds/CM2000375/templates/14.webp",
+    "/assets/backgrounds/CM2000375/templates/15.webp",
+    "/assets/backgrounds/CM2000375/templates/16.webp",
+    "/assets/backgrounds/CM2000375/templates/17.webp",
+    "/assets/backgrounds/CM2000375/templates/18.webp",
+    "/assets/backgrounds/CM2000375/templates/19.webp",
+    "/assets/backgrounds/CM2000375/templates/20.webp",
+    "/assets/backgrounds/CM2000375/templates/21.webp",
+    "/assets/backgrounds/CM2000375/templates/22.webp",
+    "/assets/backgrounds/CM2000375/templates/23.webp",
+    "/assets/backgrounds/CM2000375/templates/24.webp",
+    "/assets/backgrounds/CM2000375/templates/25.webp",
+    "/assets/backgrounds/CM2000375/templates/26.webp"
   ],
   "3D Kids Animation": [
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/1.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/2.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/3.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/4.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/5.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/6.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/7.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/8.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/9.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/10.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/11.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/12.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/13.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/14.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/15.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/16.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/17.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/18.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/19.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/20.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/21.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/22.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/23.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/24.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/25.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/26.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/27.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/28.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/29.webp",
-    "https://assets.autodraft.in/custom-models/CM2000402/templates/30.webp"
+    "/assets/backgrounds/CM2000402/templates/1.webp",
+    "/assets/backgrounds/CM2000402/templates/2.webp",
+    "/assets/backgrounds/CM2000402/templates/3.webp",
+    "/assets/backgrounds/CM2000402/templates/4.webp",
+    "/assets/backgrounds/CM2000402/templates/5.webp",
+    "/assets/backgrounds/CM2000402/templates/6.webp",
+    "/assets/backgrounds/CM2000402/templates/7.webp",
+    "/assets/backgrounds/CM2000402/templates/8.webp",
+    "/assets/backgrounds/CM2000402/templates/9.webp",
+    "/assets/backgrounds/CM2000402/templates/10.webp",
+    "/assets/backgrounds/CM2000402/templates/11.webp",
+    "/assets/backgrounds/CM2000402/templates/12.webp",
+    "/assets/backgrounds/CM2000402/templates/13.webp",
+    "/assets/backgrounds/CM2000402/templates/14.webp",
+    "/assets/backgrounds/CM2000402/templates/15.webp",
+    "/assets/backgrounds/CM2000402/templates/16.webp",
+    "/assets/backgrounds/CM2000402/templates/17.webp",
+    "/assets/backgrounds/CM2000402/templates/18.webp",
+    "/assets/backgrounds/CM2000402/templates/19.webp",
+    "/assets/backgrounds/CM2000402/templates/20.webp",
+    "/assets/backgrounds/CM2000402/templates/21.webp",
+    "/assets/backgrounds/CM2000402/templates/22.webp",
+    "/assets/backgrounds/CM2000402/templates/23.webp",
+    "/assets/backgrounds/CM2000402/templates/24.webp",
+    "/assets/backgrounds/CM2000402/templates/25.webp",
+    "/assets/backgrounds/CM2000402/templates/26.webp",
+    "/assets/backgrounds/CM2000402/templates/27.webp",
+    "/assets/backgrounds/CM2000402/templates/28.webp",
+    "/assets/backgrounds/CM2000402/templates/29.webp",
+    "/assets/backgrounds/CM2000402/templates/30.webp"
   ]
 };
 
@@ -453,8 +453,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 1",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -463,8 +463,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 2",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -473,8 +473,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 3",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -483,8 +483,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 4",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -493,8 +493,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 5",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -503,8 +503,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 6",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/6.webp",
     "badge": null
   },
   {
@@ -513,8 +513,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 7",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/7.webp",
     "badge": null
   },
   {
@@ -523,8 +523,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 8",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/8.webp",
     "badge": null
   },
   {
@@ -533,8 +533,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 9",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/9.webp",
     "badge": null
   },
   {
@@ -543,8 +543,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 10",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/10.webp",
     "badge": null
   },
   {
@@ -553,8 +553,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 11",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/11.webp",
     "badge": null
   },
   {
@@ -563,8 +563,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 12",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/12.webp",
     "badge": null
   },
   {
@@ -573,8 +573,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 13",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/13.webp",
     "badge": null
   },
   {
@@ -583,8 +583,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 14",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/14.webp",
     "badge": null
   },
   {
@@ -593,8 +593,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 15",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/15.webp",
     "badge": null
   },
   {
@@ -603,8 +603,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 16",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/16.webp",
     "badge": null
   },
   {
@@ -613,8 +613,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 17",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/17.webp",
     "badge": null
   },
   {
@@ -623,8 +623,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 18",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/18.webp",
     "badge": null
   },
   {
@@ -633,8 +633,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 19",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/19.webp",
     "badge": null
   },
   {
@@ -643,8 +643,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 20",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/20.webp",
     "badge": null
   },
   {
@@ -653,8 +653,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 21",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/21.webp",
     "badge": null
   },
   {
@@ -663,8 +663,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 22",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/22.webp",
     "badge": null
   },
   {
@@ -673,8 +673,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 23",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/23.webp",
     "badge": null
   },
   {
@@ -683,8 +683,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 24",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/24.webp",
     "badge": null
   },
   {
@@ -693,8 +693,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 25",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/25.webp",
     "badge": null
   },
   {
@@ -703,8 +703,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 26",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/26.webp",
     "badge": null
   },
   {
@@ -713,8 +713,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 27",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/27.webp",
     "badge": null
   },
   {
@@ -723,8 +723,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 28",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/28.webp",
     "badge": null
   },
   {
@@ -733,8 +733,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 29",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/29.webp",
     "badge": null
   },
   {
@@ -743,8 +743,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Horror Backgrounds Plate 30",
     "category": "Horror Backgrounds",
     "genre": "Horror & Mystery",
-    "url": "https://assets.autodraft.in/custom-models/CM2000321/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000321/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000321/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000321/templates/30.webp",
     "badge": null
   },
   {
@@ -753,8 +753,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 1",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -763,8 +763,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 2",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -773,8 +773,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 3",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -783,8 +783,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 4",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -793,8 +793,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 5",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -803,8 +803,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 6",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/6.webp",
     "badge": null
   },
   {
@@ -813,8 +813,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 7",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/7.webp",
     "badge": null
   },
   {
@@ -823,8 +823,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 8",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/8.webp",
     "badge": null
   },
   {
@@ -833,8 +833,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 9",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/9.webp",
     "badge": null
   },
   {
@@ -843,8 +843,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 10",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/10.webp",
     "badge": null
   },
   {
@@ -853,8 +853,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 11",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/11.webp",
     "badge": null
   },
   {
@@ -863,8 +863,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 12",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/12.webp",
     "badge": null
   },
   {
@@ -873,8 +873,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 13",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/13.webp",
     "badge": null
   },
   {
@@ -883,8 +883,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 14",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/14.webp",
     "badge": null
   },
   {
@@ -893,8 +893,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 15",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/15.webp",
     "badge": null
   },
   {
@@ -903,8 +903,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 16",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/16.webp",
     "badge": null
   },
   {
@@ -913,8 +913,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 17",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/17.webp",
     "badge": null
   },
   {
@@ -923,8 +923,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 18",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/18.webp",
     "badge": null
   },
   {
@@ -933,8 +933,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 19",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/19.webp",
     "badge": null
   },
   {
@@ -943,8 +943,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 20",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/20.webp",
     "badge": null
   },
   {
@@ -953,8 +953,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 21",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/21.webp",
     "badge": null
   },
   {
@@ -963,8 +963,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 22",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/22.webp",
     "badge": null
   },
   {
@@ -973,8 +973,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 23",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/23.webp",
     "badge": null
   },
   {
@@ -983,8 +983,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 24",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/24.webp",
     "badge": null
   },
   {
@@ -993,8 +993,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 25",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/25.webp",
     "badge": null
   },
   {
@@ -1003,8 +1003,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 26",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/26.webp",
     "badge": null
   },
   {
@@ -1013,8 +1013,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 27",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/27.webp",
     "badge": null
   },
   {
@@ -1023,8 +1023,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 28",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/28.webp",
     "badge": null
   },
   {
@@ -1033,8 +1033,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 29",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/29.webp",
     "badge": null
   },
   {
@@ -1043,8 +1043,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village 3D Plate 30",
     "category": "Village 3D",
     "genre": "Village & Rural 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000326/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000326/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000326/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000326/templates/30.webp",
     "badge": null
   },
   {
@@ -1053,8 +1053,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 1",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -1063,8 +1063,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 2",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -1073,8 +1073,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 3",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -1083,8 +1083,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 4",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -1093,8 +1093,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 5",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -1103,8 +1103,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 6",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/6.webp",
     "badge": null
   },
   {
@@ -1113,8 +1113,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 7",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/7.webp",
     "badge": null
   },
   {
@@ -1123,8 +1123,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 8",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/8.webp",
     "badge": null
   },
   {
@@ -1133,8 +1133,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 9",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/9.webp",
     "badge": null
   },
   {
@@ -1143,8 +1143,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 10",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/10.webp",
     "badge": null
   },
   {
@@ -1153,8 +1153,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 11",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/11.webp",
     "badge": null
   },
   {
@@ -1163,8 +1163,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 12",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/12.webp",
     "badge": null
   },
   {
@@ -1173,8 +1173,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 13",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/13.webp",
     "badge": null
   },
   {
@@ -1183,8 +1183,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 14",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/14.webp",
     "badge": null
   },
   {
@@ -1193,8 +1193,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 15",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/15.webp",
     "badge": null
   },
   {
@@ -1203,8 +1203,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 16",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/16.webp",
     "badge": null
   },
   {
@@ -1213,8 +1213,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 17",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/17.webp",
     "badge": null
   },
   {
@@ -1223,8 +1223,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 18",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/18.webp",
     "badge": null
   },
   {
@@ -1233,8 +1233,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 19",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/19.webp",
     "badge": null
   },
   {
@@ -1243,8 +1243,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 20",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/20.webp",
     "badge": null
   },
   {
@@ -1253,8 +1253,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 21",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/21.webp",
     "badge": null
   },
   {
@@ -1263,8 +1263,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 22",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/22.webp",
     "badge": null
   },
   {
@@ -1273,8 +1273,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 23",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/23.webp",
     "badge": null
   },
   {
@@ -1283,8 +1283,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 24",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/24.webp",
     "badge": null
   },
   {
@@ -1293,8 +1293,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Style Plate 25",
     "category": "Village Style",
     "genre": "Village Style",
-    "url": "https://assets.autodraft.in/custom-models/CM2000335/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000335/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000335/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000335/templates/25.webp",
     "badge": null
   },
   {
@@ -1303,8 +1303,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 1",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -1313,8 +1313,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 2",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -1323,8 +1323,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 3",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -1333,8 +1333,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 4",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -1343,8 +1343,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 5",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -1353,8 +1353,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 6",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/6.webp",
     "badge": null
   },
   {
@@ -1363,8 +1363,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 7",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/7.webp",
     "badge": null
   },
   {
@@ -1373,8 +1373,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 8",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/8.webp",
     "badge": null
   },
   {
@@ -1383,8 +1383,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 9",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/9.webp",
     "badge": null
   },
   {
@@ -1393,8 +1393,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 10",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/10.webp",
     "badge": null
   },
   {
@@ -1403,8 +1403,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 11",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/11.webp",
     "badge": null
   },
   {
@@ -1413,8 +1413,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 12",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/12.webp",
     "badge": null
   },
   {
@@ -1423,8 +1423,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 13",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/13.webp",
     "badge": null
   },
   {
@@ -1433,8 +1433,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 14",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/14.webp",
     "badge": null
   },
   {
@@ -1443,8 +1443,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Flat Plate 15",
     "category": "Character Vector Flat",
     "genre": "Vector & Flat Art",
-    "url": "https://assets.autodraft.in/custom-models/CM2000336/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000336/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000336/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000336/templates/15.webp",
     "badge": null
   },
   {
@@ -1453,8 +1453,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 1",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -1463,8 +1463,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 2",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -1473,8 +1473,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 3",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -1483,8 +1483,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 4",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -1493,8 +1493,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 5",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -1503,8 +1503,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 6",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/6.webp",
     "badge": null
   },
   {
@@ -1513,8 +1513,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 7",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/7.webp",
     "badge": null
   },
   {
@@ -1523,8 +1523,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 8",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/8.webp",
     "badge": null
   },
   {
@@ -1533,8 +1533,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 9",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/9.webp",
     "badge": null
   },
   {
@@ -1543,8 +1543,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 10",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/10.webp",
     "badge": null
   },
   {
@@ -1553,8 +1553,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 11",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/11.webp",
     "badge": null
   },
   {
@@ -1563,8 +1563,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 12",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/12.webp",
     "badge": null
   },
   {
@@ -1573,8 +1573,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 13",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/13.webp",
     "badge": null
   },
   {
@@ -1583,8 +1583,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 14",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/14.webp",
     "badge": null
   },
   {
@@ -1593,8 +1593,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Character Vector Plate 15",
     "category": "Character Vector",
     "genre": "Vector Illustrations",
-    "url": "https://assets.autodraft.in/custom-models/CM2000341/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000341/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000341/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000341/templates/15.webp",
     "badge": null
   },
   {
@@ -1603,8 +1603,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 1",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -1613,8 +1613,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 2",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -1623,8 +1623,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 3",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -1633,8 +1633,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 4",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -1643,8 +1643,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 5",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -1653,8 +1653,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 6",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/6.webp",
     "badge": null
   },
   {
@@ -1663,8 +1663,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 7",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/7.webp",
     "badge": null
   },
   {
@@ -1673,8 +1673,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 8",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/8.webp",
     "badge": null
   },
   {
@@ -1683,8 +1683,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 9",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/9.webp",
     "badge": null
   },
   {
@@ -1693,8 +1693,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 10",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/10.webp",
     "badge": null
   },
   {
@@ -1703,8 +1703,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 11",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/11.webp",
     "badge": null
   },
   {
@@ -1713,8 +1713,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 12",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/12.webp",
     "badge": null
   },
   {
@@ -1723,8 +1723,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 13",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/13.webp",
     "badge": null
   },
   {
@@ -1733,8 +1733,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 14",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/14.webp",
     "badge": null
   },
   {
@@ -1743,8 +1743,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 15",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/15.webp",
     "badge": null
   },
   {
@@ -1753,8 +1753,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 16",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/16.webp",
     "badge": null
   },
   {
@@ -1763,8 +1763,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 17",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/17.webp",
     "badge": null
   },
   {
@@ -1773,8 +1773,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 18",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/18.webp",
     "badge": null
   },
   {
@@ -1783,8 +1783,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 19",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/19.webp",
     "badge": null
   },
   {
@@ -1793,8 +1793,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 20",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/20.webp",
     "badge": null
   },
   {
@@ -1803,8 +1803,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 21",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/21.webp",
     "badge": null
   },
   {
@@ -1813,8 +1813,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 22",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/22.webp",
     "badge": null
   },
   {
@@ -1823,8 +1823,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 23",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/23.webp",
     "badge": null
   },
   {
@@ -1833,8 +1833,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 24",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/24.webp",
     "badge": null
   },
   {
@@ -1843,8 +1843,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 25",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/25.webp",
     "badge": null
   },
   {
@@ -1853,8 +1853,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Cartoon Backgrounds Plate 26",
     "category": "Cartoon Backgrounds",
     "genre": "Cartoon Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000342/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000342/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000342/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000342/templates/26.webp",
     "badge": null
   },
   {
@@ -1863,8 +1863,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 1",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -1873,8 +1873,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 2",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -1883,8 +1883,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 3",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -1893,8 +1893,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 4",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -1903,8 +1903,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 5",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -1913,8 +1913,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 6",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/6.webp",
     "badge": null
   },
   {
@@ -1923,8 +1923,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 7",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/7.webp",
     "badge": null
   },
   {
@@ -1933,8 +1933,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 8",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/8.webp",
     "badge": null
   },
   {
@@ -1943,8 +1943,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 9",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/9.webp",
     "badge": null
   },
   {
@@ -1953,8 +1953,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 10",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/10.webp",
     "badge": null
   },
   {
@@ -1963,8 +1963,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 11",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/11.webp",
     "badge": null
   },
   {
@@ -1973,8 +1973,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 12",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/12.webp",
     "badge": null
   },
   {
@@ -1983,8 +1983,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 13",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/13.webp",
     "badge": null
   },
   {
@@ -1993,8 +1993,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 14",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/14.webp",
     "badge": null
   },
   {
@@ -2003,8 +2003,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 15",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/15.webp",
     "badge": null
   },
   {
@@ -2013,8 +2013,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 16",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/16.webp",
     "badge": null
   },
   {
@@ -2023,8 +2023,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 17",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/17.webp",
     "badge": null
   },
   {
@@ -2033,8 +2033,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 18",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/18.webp",
     "badge": null
   },
   {
@@ -2043,8 +2043,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 19",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/19.webp",
     "badge": null
   },
   {
@@ -2053,8 +2053,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 20",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/20.webp",
     "badge": null
   },
   {
@@ -2063,8 +2063,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 21",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/21.webp",
     "badge": null
   },
   {
@@ -2073,8 +2073,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 22",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/22.webp",
     "badge": null
   },
   {
@@ -2083,8 +2083,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 23",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/23.webp",
     "badge": null
   },
   {
@@ -2093,8 +2093,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 24",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/24.webp",
     "badge": null
   },
   {
@@ -2103,8 +2103,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 25",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/25.webp",
     "badge": null
   },
   {
@@ -2113,8 +2113,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon 3D Plate 26",
     "category": "Webtoon 3D",
     "genre": "Webtoon 3D",
-    "url": "https://assets.autodraft.in/custom-models/CM2000343/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000343/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000343/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000343/templates/26.webp",
     "badge": null
   },
   {
@@ -2123,8 +2123,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 1",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -2133,8 +2133,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 2",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -2143,8 +2143,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 3",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -2153,8 +2153,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 4",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -2163,8 +2163,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 5",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -2173,8 +2173,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 6",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/6.webp",
     "badge": null
   },
   {
@@ -2183,8 +2183,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 7",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/7.webp",
     "badge": null
   },
   {
@@ -2193,8 +2193,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 8",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/8.webp",
     "badge": null
   },
   {
@@ -2203,8 +2203,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 9",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/9.webp",
     "badge": null
   },
   {
@@ -2213,8 +2213,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 10",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/10.webp",
     "badge": null
   },
   {
@@ -2223,8 +2223,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 11",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/11.webp",
     "badge": null
   },
   {
@@ -2233,8 +2233,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 12",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/12.webp",
     "badge": null
   },
   {
@@ -2243,8 +2243,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 13",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/13.webp",
     "badge": null
   },
   {
@@ -2253,8 +2253,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 14",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/14.webp",
     "badge": null
   },
   {
@@ -2263,8 +2263,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 15",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/15.webp",
     "badge": null
   },
   {
@@ -2273,8 +2273,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 16",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/16.webp",
     "badge": null
   },
   {
@@ -2283,8 +2283,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 17",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/17.webp",
     "badge": null
   },
   {
@@ -2293,8 +2293,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 18",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/18.webp",
     "badge": null
   },
   {
@@ -2303,8 +2303,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 19",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/19.webp",
     "badge": null
   },
   {
@@ -2313,8 +2313,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 20",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/20.webp",
     "badge": null
   },
   {
@@ -2323,8 +2323,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 21",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/21.webp",
     "badge": null
   },
   {
@@ -2333,8 +2333,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 22",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/22.webp",
     "badge": null
   },
   {
@@ -2343,8 +2343,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 23",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/23.webp",
     "badge": null
   },
   {
@@ -2353,8 +2353,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 24",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/24.webp",
     "badge": null
   },
   {
@@ -2363,8 +2363,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 25",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/25.webp",
     "badge": null
   },
   {
@@ -2373,8 +2373,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Painting Anime Plate 26",
     "category": "Painting Anime",
     "genre": "Painting Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000344/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000344/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000344/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000344/templates/26.webp",
     "badge": null
   },
   {
@@ -2383,8 +2383,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 1",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -2393,8 +2393,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 2",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -2403,8 +2403,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 3",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -2413,8 +2413,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 4",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -2423,8 +2423,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 5",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -2433,8 +2433,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 6",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/6.webp",
     "badge": null
   },
   {
@@ -2443,8 +2443,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 7",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/7.webp",
     "badge": null
   },
   {
@@ -2453,8 +2453,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 8",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/8.webp",
     "badge": null
   },
   {
@@ -2463,8 +2463,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 9",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/9.webp",
     "badge": null
   },
   {
@@ -2473,8 +2473,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 10",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/10.webp",
     "badge": null
   },
   {
@@ -2483,8 +2483,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 11",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/11.webp",
     "badge": null
   },
   {
@@ -2493,8 +2493,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 12",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/12.webp",
     "badge": null
   },
   {
@@ -2503,8 +2503,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 13",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/13.webp",
     "badge": null
   },
   {
@@ -2513,8 +2513,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 14",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/14.webp",
     "badge": null
   },
   {
@@ -2523,8 +2523,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 15",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/15.webp",
     "badge": null
   },
   {
@@ -2533,8 +2533,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 16",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/16.webp",
     "badge": null
   },
   {
@@ -2543,8 +2543,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 17",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/17.webp",
     "badge": null
   },
   {
@@ -2553,8 +2553,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 18",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/18.webp",
     "badge": null
   },
   {
@@ -2563,8 +2563,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 19",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/19.webp",
     "badge": null
   },
   {
@@ -2573,8 +2573,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 20",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/20.webp",
     "badge": null
   },
   {
@@ -2583,8 +2583,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 21",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/21.webp",
     "badge": null
   },
   {
@@ -2593,8 +2593,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 22",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/22.webp",
     "badge": null
   },
   {
@@ -2603,8 +2603,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 23",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/23.webp",
     "badge": null
   },
   {
@@ -2613,8 +2613,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 24",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/24.webp",
     "badge": null
   },
   {
@@ -2623,8 +2623,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 25",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/25.webp",
     "badge": null
   },
   {
@@ -2633,8 +2633,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 26",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/26.webp",
     "badge": null
   },
   {
@@ -2643,8 +2643,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 27",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/27.webp",
     "badge": null
   },
   {
@@ -2653,8 +2653,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 28",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/28.webp",
     "badge": null
   },
   {
@@ -2663,8 +2663,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 29",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/29.webp",
     "badge": null
   },
   {
@@ -2673,8 +2673,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 30",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/30.webp",
     "badge": null
   },
   {
@@ -2683,8 +2683,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 31",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/31.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/31.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/31.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/31.webp",
     "badge": null
   },
   {
@@ -2693,8 +2693,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 32",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/32.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/32.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/32.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/32.webp",
     "badge": null
   },
   {
@@ -2703,8 +2703,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 33",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/33.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/33.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/33.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/33.webp",
     "badge": null
   },
   {
@@ -2713,8 +2713,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 34",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/34.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/34.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/34.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/34.webp",
     "badge": null
   },
   {
@@ -2723,8 +2723,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 35",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/35.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/35.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/35.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/35.webp",
     "badge": null
   },
   {
@@ -2733,8 +2733,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Western Animation Plate 36",
     "category": "Western Animation",
     "genre": "Western Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000345/templates/36.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000345/templates/36.webp",
+    "url": "/assets/backgrounds/CM2000345/templates/36.webp",
+    "thumbnail": "/assets/backgrounds/CM2000345/templates/36.webp",
     "badge": null
   },
   {
@@ -2743,8 +2743,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 1",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -2753,8 +2753,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 2",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -2763,8 +2763,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 3",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -2773,8 +2773,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 4",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -2783,8 +2783,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 5",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -2793,8 +2793,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 6",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/6.webp",
     "badge": null
   },
   {
@@ -2803,8 +2803,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 7",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/7.webp",
     "badge": null
   },
   {
@@ -2813,8 +2813,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 8",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/8.webp",
     "badge": null
   },
   {
@@ -2823,8 +2823,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 9",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/9.webp",
     "badge": null
   },
   {
@@ -2833,8 +2833,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 10",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/10.webp",
     "badge": null
   },
   {
@@ -2843,8 +2843,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 11",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/11.webp",
     "badge": null
   },
   {
@@ -2853,8 +2853,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 12",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/12.webp",
     "badge": null
   },
   {
@@ -2863,8 +2863,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 13",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/13.webp",
     "badge": null
   },
   {
@@ -2873,8 +2873,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 14",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/14.webp",
     "badge": null
   },
   {
@@ -2883,8 +2883,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 15",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/15.webp",
     "badge": null
   },
   {
@@ -2893,8 +2893,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 16",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/16.webp",
     "badge": null
   },
   {
@@ -2903,8 +2903,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 17",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/17.webp",
     "badge": null
   },
   {
@@ -2913,8 +2913,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 18",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/18.webp",
     "badge": null
   },
   {
@@ -2923,8 +2923,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 19",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/19.webp",
     "badge": null
   },
   {
@@ -2933,8 +2933,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 20",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/20.webp",
     "badge": null
   },
   {
@@ -2943,8 +2943,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 21",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/21.webp",
     "badge": null
   },
   {
@@ -2953,8 +2953,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 22",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/22.webp",
     "badge": null
   },
   {
@@ -2963,8 +2963,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 23",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/23.webp",
     "badge": null
   },
   {
@@ -2973,8 +2973,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 24",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/24.webp",
     "badge": null
   },
   {
@@ -2983,8 +2983,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Kids Animation Plate 25",
     "category": "Kids Animation",
     "genre": "Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000346/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000346/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000346/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000346/templates/25.webp",
     "badge": null
   },
   {
@@ -2993,8 +2993,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 1",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -3003,8 +3003,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 2",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -3013,8 +3013,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 3",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -3023,8 +3023,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 4",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -3033,8 +3033,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 5",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -3043,8 +3043,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 6",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/6.webp",
     "badge": null
   },
   {
@@ -3053,8 +3053,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 7",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/7.webp",
     "badge": null
   },
   {
@@ -3063,8 +3063,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 8",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/8.webp",
     "badge": null
   },
   {
@@ -3073,8 +3073,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 9",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/9.webp",
     "badge": null
   },
   {
@@ -3083,8 +3083,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 10",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/10.webp",
     "badge": null
   },
   {
@@ -3093,8 +3093,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 11",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/11.webp",
     "badge": null
   },
   {
@@ -3103,8 +3103,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 12",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/12.webp",
     "badge": null
   },
   {
@@ -3113,8 +3113,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 13",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/13.webp",
     "badge": null
   },
   {
@@ -3123,8 +3123,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 14",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/14.webp",
     "badge": null
   },
   {
@@ -3133,8 +3133,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 15",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/15.webp",
     "badge": null
   },
   {
@@ -3143,8 +3143,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 16",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/16.webp",
     "badge": null
   },
   {
@@ -3153,8 +3153,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 17",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/17.webp",
     "badge": null
   },
   {
@@ -3163,8 +3163,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 18",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/18.webp",
     "badge": null
   },
   {
@@ -3173,8 +3173,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 19",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/19.webp",
     "badge": null
   },
   {
@@ -3183,8 +3183,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 20",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/20.webp",
     "badge": null
   },
   {
@@ -3193,8 +3193,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 21",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/21.webp",
     "badge": null
   },
   {
@@ -3203,8 +3203,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 22",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/22.webp",
     "badge": null
   },
   {
@@ -3213,8 +3213,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 23",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/23.webp",
     "badge": null
   },
   {
@@ -3223,8 +3223,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 24",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/24.webp",
     "badge": null
   },
   {
@@ -3233,8 +3233,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 25",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/25.webp",
     "badge": null
   },
   {
@@ -3243,8 +3243,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 26",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/26.webp",
     "badge": null
   },
   {
@@ -3253,8 +3253,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 27",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/27.webp",
     "badge": null
   },
   {
@@ -3263,8 +3263,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 28",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/28.webp",
     "badge": null
   },
   {
@@ -3273,8 +3273,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 29",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/29.webp",
     "badge": null
   },
   {
@@ -3283,8 +3283,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 30",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/30.webp",
     "badge": null
   },
   {
@@ -3293,8 +3293,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 31",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/31.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/31.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/31.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/31.webp",
     "badge": null
   },
   {
@@ -3303,8 +3303,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 32",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/32.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/32.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/32.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/32.webp",
     "badge": null
   },
   {
@@ -3313,8 +3313,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 33",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/33.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/33.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/33.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/33.webp",
     "badge": null
   },
   {
@@ -3323,8 +3323,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 34",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/34.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/34.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/34.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/34.webp",
     "badge": null
   },
   {
@@ -3333,8 +3333,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 35",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/35.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/35.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/35.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/35.webp",
     "badge": null
   },
   {
@@ -3343,8 +3343,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Thriller & Horror Plate 36",
     "category": "Thriller & Horror",
     "genre": "Thriller & Horror",
-    "url": "https://assets.autodraft.in/custom-models/CM2000347/templates/36.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000347/templates/36.webp",
+    "url": "/assets/backgrounds/CM2000347/templates/36.webp",
+    "thumbnail": "/assets/backgrounds/CM2000347/templates/36.webp",
     "badge": null
   },
   {
@@ -3353,8 +3353,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 1",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -3363,8 +3363,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 2",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -3373,8 +3373,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 3",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -3383,8 +3383,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 4",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -3393,8 +3393,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 5",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -3403,8 +3403,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 6",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/6.webp",
     "badge": null
   },
   {
@@ -3413,8 +3413,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 7",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/7.webp",
     "badge": null
   },
   {
@@ -3423,8 +3423,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 8",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/8.webp",
     "badge": null
   },
   {
@@ -3433,8 +3433,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 9",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/9.webp",
     "badge": null
   },
   {
@@ -3443,8 +3443,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 10",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/10.webp",
     "badge": null
   },
   {
@@ -3453,8 +3453,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 11",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/11.webp",
     "badge": null
   },
   {
@@ -3463,8 +3463,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 12",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/12.webp",
     "badge": null
   },
   {
@@ -3473,8 +3473,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 13",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/13.webp",
     "badge": null
   },
   {
@@ -3483,8 +3483,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 14",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/14.webp",
     "badge": null
   },
   {
@@ -3493,8 +3493,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 15",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/15.webp",
     "badge": null
   },
   {
@@ -3503,8 +3503,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 16",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/16.webp",
     "badge": null
   },
   {
@@ -3513,8 +3513,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 17",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/17.webp",
     "badge": null
   },
   {
@@ -3523,8 +3523,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 18",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/18.webp",
     "badge": null
   },
   {
@@ -3533,8 +3533,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 19",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/19.webp",
     "badge": null
   },
   {
@@ -3543,8 +3543,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 20",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/20.webp",
     "badge": null
   },
   {
@@ -3553,8 +3553,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 21",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/21.webp",
     "badge": null
   },
   {
@@ -3563,8 +3563,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 22",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/22.webp",
     "badge": null
   },
   {
@@ -3573,8 +3573,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 23",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/23.webp",
     "badge": null
   },
   {
@@ -3583,8 +3583,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 24",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/24.webp",
     "badge": null
   },
   {
@@ -3593,8 +3593,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 25",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/25.webp",
     "badge": null
   },
   {
@@ -3603,8 +3603,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 26",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/26.webp",
     "badge": null
   },
   {
@@ -3613,8 +3613,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 27",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/27.webp",
     "badge": null
   },
   {
@@ -3623,8 +3623,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 28",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/28.webp",
     "badge": null
   },
   {
@@ -3633,8 +3633,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 29",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/29.webp",
     "badge": null
   },
   {
@@ -3643,8 +3643,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 30",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/30.webp",
     "badge": null
   },
   {
@@ -3653,8 +3653,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 31",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/31.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/31.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/31.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/31.webp",
     "badge": null
   },
   {
@@ -3663,8 +3663,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 32",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/32.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/32.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/32.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/32.webp",
     "badge": null
   },
   {
@@ -3673,8 +3673,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 33",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/33.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/33.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/33.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/33.webp",
     "badge": null
   },
   {
@@ -3683,8 +3683,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 34",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/34.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/34.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/34.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/34.webp",
     "badge": null
   },
   {
@@ -3693,8 +3693,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 35",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/35.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/35.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/35.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/35.webp",
     "badge": null
   },
   {
@@ -3703,8 +3703,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Aesthetic Anime Plate 36",
     "category": "Aesthetic Anime",
     "genre": "Aesthetic Anime",
-    "url": "https://assets.autodraft.in/custom-models/CM2000348/templates/36.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000348/templates/36.webp",
+    "url": "/assets/backgrounds/CM2000348/templates/36.webp",
+    "thumbnail": "/assets/backgrounds/CM2000348/templates/36.webp",
     "badge": null
   },
   {
@@ -3713,8 +3713,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 1",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -3723,8 +3723,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 2",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -3733,8 +3733,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 3",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -3743,8 +3743,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 4",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -3753,8 +3753,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 5",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -3763,8 +3763,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 6",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/6.webp",
     "badge": null
   },
   {
@@ -3773,8 +3773,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 7",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/7.webp",
     "badge": null
   },
   {
@@ -3783,8 +3783,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 8",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/8.webp",
     "badge": null
   },
   {
@@ -3793,8 +3793,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 9",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/9.webp",
     "badge": null
   },
   {
@@ -3803,8 +3803,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 10",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/10.webp",
     "badge": null
   },
   {
@@ -3813,8 +3813,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 11",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/11.webp",
     "badge": null
   },
   {
@@ -3823,8 +3823,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 12",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/12.webp",
     "badge": null
   },
   {
@@ -3833,8 +3833,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 13",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/13.webp",
     "badge": null
   },
   {
@@ -3843,8 +3843,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 14",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/14.webp",
     "badge": null
   },
   {
@@ -3853,8 +3853,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 15",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/15.webp",
     "badge": null
   },
   {
@@ -3863,8 +3863,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 16",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/16.webp",
     "badge": null
   },
   {
@@ -3873,8 +3873,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 17",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/17.webp",
     "badge": null
   },
   {
@@ -3883,8 +3883,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 18",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/18.webp",
     "badge": null
   },
   {
@@ -3893,8 +3893,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 19",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/19.webp",
     "badge": null
   },
   {
@@ -3903,8 +3903,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 20",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/20.webp",
     "badge": null
   },
   {
@@ -3913,8 +3913,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 21",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/21.webp",
     "badge": null
   },
   {
@@ -3923,8 +3923,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 22",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/22.webp",
     "badge": null
   },
   {
@@ -3933,8 +3933,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 23",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/23.webp",
     "badge": null
   },
   {
@@ -3943,8 +3943,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 24",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/24.webp",
     "badge": null
   },
   {
@@ -3953,8 +3953,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 25",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/25.webp",
     "badge": null
   },
   {
@@ -3963,8 +3963,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 26",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/26.webp",
     "badge": null
   },
   {
@@ -3973,8 +3973,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 27",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/27.webp",
     "badge": null
   },
   {
@@ -3983,8 +3983,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 28",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/28.webp",
     "badge": null
   },
   {
@@ -3993,8 +3993,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 29",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/29.webp",
     "badge": null
   },
   {
@@ -4003,8 +4003,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Village Backgrounds Plate 30",
     "category": "Village Backgrounds",
     "genre": "Village Backgrounds",
-    "url": "https://assets.autodraft.in/custom-models/CM2000349/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000349/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000349/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000349/templates/30.webp",
     "badge": null
   },
   {
@@ -4013,8 +4013,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 1",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -4023,8 +4023,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 2",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -4033,8 +4033,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 3",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -4043,8 +4043,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 4",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -4053,8 +4053,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 5",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -4063,8 +4063,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 6",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/6.webp",
     "badge": null
   },
   {
@@ -4073,8 +4073,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 7",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/7.webp",
     "badge": null
   },
   {
@@ -4083,8 +4083,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 8",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/8.webp",
     "badge": null
   },
   {
@@ -4093,8 +4093,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 9",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/9.webp",
     "badge": null
   },
   {
@@ -4103,8 +4103,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 10",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/10.webp",
     "badge": null
   },
   {
@@ -4113,8 +4113,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 11",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/11.webp",
     "badge": null
   },
   {
@@ -4123,8 +4123,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 12",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/12.webp",
     "badge": null
   },
   {
@@ -4133,8 +4133,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 13",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/13.webp",
     "badge": null
   },
   {
@@ -4143,8 +4143,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 14",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/14.webp",
     "badge": null
   },
   {
@@ -4153,8 +4153,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 15",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/15.webp",
     "badge": null
   },
   {
@@ -4163,8 +4163,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 16",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/16.webp",
     "badge": null
   },
   {
@@ -4173,8 +4173,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 17",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/17.webp",
     "badge": null
   },
   {
@@ -4183,8 +4183,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 18",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/18.webp",
     "badge": null
   },
   {
@@ -4193,8 +4193,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 19",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/19.webp",
     "badge": null
   },
   {
@@ -4203,8 +4203,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 20",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/20.webp",
     "badge": null
   },
   {
@@ -4213,8 +4213,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 21",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/21.webp",
     "badge": null
   },
   {
@@ -4223,8 +4223,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 22",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/22.webp",
     "badge": null
   },
   {
@@ -4233,8 +4233,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 23",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/23.webp",
     "badge": null
   },
   {
@@ -4243,8 +4243,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 24",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/24.webp",
     "badge": null
   },
   {
@@ -4253,8 +4253,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 25",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/25.webp",
     "badge": null
   },
   {
@@ -4263,8 +4263,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "Webtoon Trial Plate 26",
     "category": "Webtoon Trial",
     "genre": "Webtoon Comics",
-    "url": "https://assets.autodraft.in/custom-models/CM2000375/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000375/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000375/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000375/templates/26.webp",
     "badge": null
   },
   {
@@ -4273,8 +4273,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 1",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/1.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/1.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/1.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/1.webp",
     "badge": "Official"
   },
   {
@@ -4283,8 +4283,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 2",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/2.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/2.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/2.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/2.webp",
     "badge": "Popular"
   },
   {
@@ -4293,8 +4293,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 3",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/3.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/3.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/3.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/3.webp",
     "badge": "Popular"
   },
   {
@@ -4303,8 +4303,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 4",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/4.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/4.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/4.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/4.webp",
     "badge": "Popular"
   },
   {
@@ -4313,8 +4313,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 5",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/5.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/5.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/5.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/5.webp",
     "badge": "Popular"
   },
   {
@@ -4323,8 +4323,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 6",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/6.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/6.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/6.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/6.webp",
     "badge": null
   },
   {
@@ -4333,8 +4333,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 7",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/7.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/7.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/7.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/7.webp",
     "badge": null
   },
   {
@@ -4343,8 +4343,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 8",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/8.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/8.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/8.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/8.webp",
     "badge": null
   },
   {
@@ -4353,8 +4353,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 9",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/9.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/9.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/9.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/9.webp",
     "badge": null
   },
   {
@@ -4363,8 +4363,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 10",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/10.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/10.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/10.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/10.webp",
     "badge": null
   },
   {
@@ -4373,8 +4373,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 11",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/11.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/11.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/11.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/11.webp",
     "badge": null
   },
   {
@@ -4383,8 +4383,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 12",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/12.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/12.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/12.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/12.webp",
     "badge": null
   },
   {
@@ -4393,8 +4393,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 13",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/13.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/13.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/13.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/13.webp",
     "badge": null
   },
   {
@@ -4403,8 +4403,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 14",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/14.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/14.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/14.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/14.webp",
     "badge": null
   },
   {
@@ -4413,8 +4413,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 15",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/15.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/15.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/15.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/15.webp",
     "badge": null
   },
   {
@@ -4423,8 +4423,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 16",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/16.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/16.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/16.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/16.webp",
     "badge": null
   },
   {
@@ -4433,8 +4433,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 17",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/17.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/17.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/17.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/17.webp",
     "badge": null
   },
   {
@@ -4443,8 +4443,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 18",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/18.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/18.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/18.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/18.webp",
     "badge": null
   },
   {
@@ -4453,8 +4453,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 19",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/19.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/19.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/19.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/19.webp",
     "badge": null
   },
   {
@@ -4463,8 +4463,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 20",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/20.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/20.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/20.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/20.webp",
     "badge": null
   },
   {
@@ -4473,8 +4473,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 21",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/21.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/21.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/21.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/21.webp",
     "badge": null
   },
   {
@@ -4483,8 +4483,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 22",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/22.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/22.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/22.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/22.webp",
     "badge": null
   },
   {
@@ -4493,8 +4493,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 23",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/23.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/23.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/23.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/23.webp",
     "badge": null
   },
   {
@@ -4503,8 +4503,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 24",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/24.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/24.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/24.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/24.webp",
     "badge": null
   },
   {
@@ -4513,8 +4513,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 25",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/25.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/25.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/25.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/25.webp",
     "badge": null
   },
   {
@@ -4523,8 +4523,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 26",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/26.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/26.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/26.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/26.webp",
     "badge": null
   },
   {
@@ -4533,8 +4533,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 27",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/27.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/27.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/27.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/27.webp",
     "badge": null
   },
   {
@@ -4543,8 +4543,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 28",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/28.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/28.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/28.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/28.webp",
     "badge": null
   },
   {
@@ -4553,8 +4553,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 29",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/29.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/29.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/29.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/29.webp",
     "badge": null
   },
   {
@@ -4563,8 +4563,8 @@ const BASE_ALL_BACKGROUNDS = [
     "title": "3D Kids Animation Plate 30",
     "category": "3D Kids Animation",
     "genre": "3D Kids Animation",
-    "url": "https://assets.autodraft.in/custom-models/CM2000402/templates/30.webp",
-    "thumbnail": "https://assets.autodraft.in/custom-models/CM2000402/templates/30.webp",
+    "url": "/assets/backgrounds/CM2000402/templates/30.webp",
+    "thumbnail": "/assets/backgrounds/CM2000402/templates/30.webp",
     "badge": null
   }
 ];

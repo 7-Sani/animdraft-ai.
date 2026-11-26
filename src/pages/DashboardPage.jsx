@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { speakDialogue, stopDialogue, createSynthesizedWavUrl, SFX_PRESETS } from '../utils/audioEngine';
 import {
   Sparkles,
   Layers,
@@ -17,6 +18,9 @@ import {
   User,
   ExternalLink,
   Play,
+  Pause,
+  Download,
+  Upload,
   X,
   ArrowRight,
   Clapperboard,
@@ -59,7 +63,7 @@ const INITIAL_PROJECTS = [
     updatedAt: '10 minutes ago',
     duration: '5.0s',
     resolution: '1080p',
-    thumbnail: 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp',
+    thumbnail: '/assets/backgrounds/CM2000335/templates/1.webp',
     character: 'deepak',
     animation: 'Walking'
   },
@@ -72,7 +76,7 @@ const INITIAL_PROJECTS = [
     updatedAt: '2 hours ago',
     duration: '45.0s',
     resolution: '4K Ultra',
-    thumbnail: 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp',
+    thumbnail: '/assets/backgrounds/CM2000335/templates/2.webp',
     character: 'Elara',
     animation: 'Cinematic'
   },
@@ -85,7 +89,7 @@ const INITIAL_PROJECTS = [
     updatedAt: 'Yesterday',
     duration: '12.0s',
     resolution: '720p',
-    thumbnail: 'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp',
+    thumbnail: '/assets/backgrounds/CM2000335/templates/3.webp',
     character: 'Prince',
     animation: 'Attack'
   },
@@ -98,7 +102,7 @@ const INITIAL_PROJECTS = [
     updatedAt: '3 days ago',
     duration: 'Static',
     resolution: '2048x1152',
-    thumbnail: 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp',
+    thumbnail: '/assets/backgrounds/CM2000335/templates/4.webp',
     character: 'deepak',
     animation: 'None'
   }
@@ -143,7 +147,9 @@ export default function DashboardPage() {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) return parsed;
       }
-    } catch {}
+    } catch {
+      // Fall back to INITIAL_PROJECTS if localStorage is unavailable or corrupt
+    }
     return INITIAL_PROJECTS;
   });
 
@@ -179,6 +185,10 @@ export default function DashboardPage() {
   const [ttsVoice, setTtsVoice] = useState('Rohan');
   const [isSynthesizing, setIsSynthesizing] = useState(false);
   const [audioUrl, setAudioUrl] = useState(null);
+  const [audioTrackName, setAudioTrackName] = useState('');
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const dashAudioElRef = useRef(null);
+  const dashAudioUploadRef = useRef(null);
 
   // AI Video generation state
   const [videoPrompt, setVideoPrompt] = useState('An Indian villager walks calmly towards a glowing temple across the river, golden sunset cinematic');
@@ -211,7 +221,7 @@ export default function DashboardPage() {
   const [generatedImages, setGeneratedImages] = useState([
     {
       id: 'gen-1',
-      url: ALL_BACKGROUNDS[0]?.url || 'https://assets.autodraft.in/custom-models/CM2000326/templates/1.webp',
+      url: ALL_BACKGROUNDS[0]?.url || '/assets/backgrounds/CM2000326/templates/1.webp',
       prompt: 'Indian rural village at golden dawn with mud huts, banyan trees, and winding dirt paths',
       style: 'Village Style',
       aspectRatio: '16:9',
@@ -219,7 +229,7 @@ export default function DashboardPage() {
     },
     {
       id: 'gen-2',
-      url: ALL_BACKGROUNDS[15]?.url || 'https://assets.autodraft.in/custom-models/CM2000326/templates/16.webp',
+      url: ALL_BACKGROUNDS[15]?.url || '/assets/backgrounds/CM2000326/templates/16.webp',
       prompt: 'Mystical moonlit Indian temple with sacred flame torches and stone sculptures',
       style: 'Village 3D',
       aspectRatio: '16:9',
@@ -227,7 +237,7 @@ export default function DashboardPage() {
     },
     {
       id: 'gen-3',
-      url: ALL_BACKGROUNDS[45]?.url || 'https://assets.autodraft.in/custom-models/CM2000321/templates/1.webp',
+      url: ALL_BACKGROUNDS[45]?.url || '/assets/backgrounds/CM2000321/templates/1.webp',
       prompt: 'Haunted abandoned palace courtyard with blue fog and ancient glowing pillars',
       style: 'Horror Backgrounds',
       aspectRatio: '16:9',
@@ -235,7 +245,7 @@ export default function DashboardPage() {
     },
     {
       id: 'gen-4',
-      url: ALL_BACKGROUNDS[80]?.url || 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp',
+      url: ALL_BACKGROUNDS[80]?.url || '/assets/backgrounds/CM2000335/templates/1.webp',
       prompt: 'Magical forest glade with colorful animated flora and playful wildlife',
       style: 'Kids Animation',
       aspectRatio: '16:9',
@@ -254,7 +264,7 @@ export default function DashboardPage() {
       const randomPlate = ALL_BACKGROUNDS[Math.floor(Math.random() * ALL_BACKGROUNDS.length)];
       const newImg = {
         id: `gen-${Date.now()}`,
-        url: randomPlate?.url || 'https://assets.autodraft.in/custom-models/CM2000326/templates/1.webp',
+        url: randomPlate?.url || '/assets/backgrounds/CM2000326/templates/1.webp',
         prompt: imagePrompt.trim(),
         style: imageStyle,
         aspectRatio: imageAspect,
@@ -393,7 +403,7 @@ export default function DashboardPage() {
       updatedAt: 'Just now',
       duration: newProjectType === 'STORYBOARD' ? '45.0s' : '5.0s',
       resolution: '1080p',
-      thumbnail: 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp',
+      thumbnail: '/assets/backgrounds/CM2000335/templates/1.webp',
       character: selectedPresetChar?.id || 'deepak',
       animation: 'Walking'
     };
@@ -804,27 +814,29 @@ export default function DashboardPage() {
           </button>
 
           {/* Search Bar in center-left */}
-          <div style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '420px',
-            display: 'flex',
-            alignItems: 'center',
-            flex: 1
-          }}>
-            <Search size={16} color="rgba(255, 255, 255, 0.4)" style={{ position: 'absolute', left: '14px' }} />
+            <div style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '420px',
+              display: 'flex',
+              alignItems: 'center',
+              flex: 1,
+              minWidth: 0
+            }}>
+            <Search size={16} color="rgba(255, 255, 255, 0.4)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
             <input
               type="text"
-              placeholder="Search projects, characters, video tools..."
+              placeholder="Search projects, characters..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
                 width: '100%',
+                minWidth: 0,
                 height: '38px',
                 borderRadius: '100px',
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
-                padding: '0 40px 0 38px',
+                padding: '0 14px 0 36px',
                 color: '#fff',
                 fontSize: '0.84rem',
                 outline: 'none',
@@ -839,7 +851,7 @@ export default function DashboardPage() {
                 e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
               }}
             />
-            <span style={{
+            <span className="atd-kbd-hint" style={{
               position: 'absolute',
               right: '12px',
               fontSize: '0.62rem',
@@ -854,7 +866,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Right Header Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
             {/* Quick Links */}
             <Link 
               to="/characters" 
@@ -979,11 +991,11 @@ export default function DashboardPage() {
                   <div style={{ width: '100%', height: '140px', backgroundColor: '#1A1D1F', position: 'relative', overflow: 'hidden' }}>
                     <video
                       ref={animVideoRef}
-                      src="https://az-assets.autodraft.kr/internal-assets/animation-studio.mp4"
+                      src="/assets/media/videos/animation-studio.mp4"
                       loop
                       muted
                       playsInline
-                      poster="https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp"
+                      poster="/assets/backgrounds/CM2000335/templates/1.webp"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <div style={{
@@ -1057,11 +1069,11 @@ export default function DashboardPage() {
                   <div style={{ width: '100%', height: '140px', backgroundColor: '#1A1D1F', position: 'relative', overflow: 'hidden' }}>
                     <video
                       ref={cinemaVideoRef}
-                      src="https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4"
+                      src="/assets/media/videos/cimema-studio.mp4"
                       loop
                       muted
                       playsInline
-                      poster="https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp"
+                      poster="/assets/backgrounds/CM2000335/templates/2.webp"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <div style={{
@@ -1131,11 +1143,11 @@ export default function DashboardPage() {
                   <div style={{ width: '100%', height: '140px', backgroundColor: '#1A1D1F', position: 'relative', overflow: 'hidden' }}>
                     <video
                       ref={adVideoRef}
-                      src="https://ovh-assets.autodraft.kr/ad-studio-preview-1.3x.mp4"
+                      src="/assets/media/videos/ad-studio-preview-1.3x.mp4"
                       loop
                       muted
                       playsInline
-                      poster="https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp"
+                      poster="/assets/backgrounds/CM2000335/templates/3.webp"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </div>
@@ -1191,11 +1203,11 @@ export default function DashboardPage() {
                   <div style={{ width: '100%', height: '140px', backgroundColor: '#1A1D1F', position: 'relative', overflow: 'hidden' }}>
                     <video
                       ref={wbVideoRef}
-                      src="https://az-assets.autodraft.kr/internal-assets/whitebaord-c.mp4"
+                      src="/assets/media/videos/whitebaord-c.mp4"
                       loop
                       muted
                       playsInline
-                      poster="https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp"
+                      poster="/assets/backgrounds/CM2000335/templates/4.webp"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <div style={{
@@ -1347,7 +1359,7 @@ export default function DashboardPage() {
                     id: 'images',
                     heading: 'AI Image',
                     desc: 'Generate stunning images from text prompts in seconds.',
-                    iconUrl: 'https://az-assets.autodraft.kr/icons/ai-image.png',
+                    iconUrl: '/assets/media/icons/ai-image.png',
                     badge: '',
                     onClick: () => navigate('/generation/20466082')
                   },
@@ -1355,7 +1367,7 @@ export default function DashboardPage() {
                     id: 'audio',
                     heading: 'AI Voice',
                     desc: 'Create highly realistic voiceovers with emotion.',
-                    iconUrl: 'https://az-assets.autodraft.kr/icons/ai-voice.png',
+                    iconUrl: '/assets/media/icons/ai-voice.png',
                     badge: '',
                     onClick: () => setTab('audio')
                   },
@@ -1363,7 +1375,7 @@ export default function DashboardPage() {
                     id: 'videos',
                     heading: 'AI Video',
                     desc: 'Transform text and ideas into dynamic video scenes.',
-                    iconUrl: 'https://az-assets.autodraft.kr/icons/AI-video.png',
+                    iconUrl: '/assets/media/icons/AI-video.png',
                     badge: '',
                     onClick: () => setTab('videos')
                   },
@@ -1371,7 +1383,7 @@ export default function DashboardPage() {
                     id: 'story',
                     heading: 'AI Story Writer',
                     desc: 'Draft compelling narratives and scripts instantly.',
-                    iconUrl: 'https://az-assets.autodraft.kr/icons/ai-story.png',
+                    iconUrl: '/assets/media/icons/ai-story.png',
                     badge: 'New',
                     onClick: () => setTab('story')
                   },
@@ -1849,7 +1861,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Filter Tabs */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               {['ALL', 'ANIMATION', 'STORYBOARD', 'IMAGE'].map((filterKey) => (
                 <button
                   key={filterKey}
@@ -2767,19 +2779,100 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              {/* Synthesize Button */}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              {/* Synthesize / Upload Controls */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    ref={dashAudioUploadRef}
+                    type="file"
+                    accept="audio/*"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = URL.createObjectURL(file);
+                      setAudioUrl(url);
+                      setAudioTrackName(file.name);
+                      showToast(`Loaded "${file.name}"`, 'success');
+                      e.target.value = '';
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => dashAudioUploadRef.current?.click()}
+                    style={{
+                      padding: '9px 14px',
+                      borderRadius: '10px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                      color: '#e2e8f0',
+                      border: '1px solid rgba(255, 255, 255, 0.14)',
+                      fontWeight: 700,
+                      fontSize: '0.8rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <Upload size={15} />
+                    <span>Upload Audio File</span>
+                  </button>
+
+                  {SFX_PRESETS.slice(0, 2).map((sfx) => (
+                    <button
+                      key={sfx.id}
+                      type="button"
+                      onClick={() => {
+                        const url = createSynthesizedWavUrl({ presetId: sfx.id, durationSec: sfx.durationSec });
+                        setAudioUrl(url);
+                        setAudioTrackName(`SFX: ${sfx.label}.wav`);
+                        showToast(`Synthesized "${sfx.label}" WAV`, 'success');
+                      }}
+                      style={{
+                        padding: '9px 12px',
+                        borderRadius: '10px',
+                        backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                        color: '#c4b5fd',
+                        border: '1px solid rgba(168, 85, 247, 0.25)',
+                        fontWeight: 700,
+                        fontSize: '0.78rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      + {sfx.label}
+                    </button>
+                  ))}
+                </div>
+
                 <button
                   type="button"
                   disabled={isSynthesizing}
                   onClick={() => {
+                    if (!ttsText.trim()) {
+                      showToast('Enter dialogue script text first', 'error');
+                      return;
+                    }
                     setIsSynthesizing(true);
-                    showToast('Synthesizing dialogue with neural voice model...', 'info');
-                    setTimeout(() => {
-                      setIsSynthesizing(false);
-                      setAudioUrl('ready');
-                      showToast('Dialogue synthesized successfully!', 'success');
-                    }, 1800);
+                    stopDialogue();
+                    if (dashAudioElRef.current) dashAudioElRef.current.pause();
+                    const dur = Math.max(2.2, Math.min(8.0, ttsText.trim().length * 0.06));
+                    const wavUrl = createSynthesizedWavUrl({ presetId: 'voice_cadence', durationSec: dur, seedText: `${ttsVoice}:${ttsText}` });
+                    setAudioUrl(wavUrl);
+                    setAudioTrackName(`${ttsVoice} - Dialogue Track.wav`);
+                    speakDialogue({
+                      text: ttsText,
+                      voiceId: ttsVoice,
+                      volume: 85,
+                      onStart: () => {
+                        setIsSynthesizing(false);
+                        setIsAudioPlaying(true);
+                      },
+                      onEnd: () => {
+                        setIsSynthesizing(false);
+                        setIsAudioPlaying(false);
+                      }
+                    });
+                    showToast(`Synthesized & playing dialogue with ${ttsVoice}`, 'success');
                   }}
                   style={{
                     padding: '10px 22px',
@@ -2796,7 +2889,7 @@ export default function DashboardPage() {
                   }}
                 >
                   <Volume2 size={16} />
-                  <span>{isSynthesizing ? 'Synthesizing...' : 'Generate Voice Audio'}</span>
+                  <span>{isSynthesizing ? 'Synthesizing...' : 'Generate & Play Voice Audio'}</span>
                 </button>
               </div>
 
@@ -2807,39 +2900,109 @@ export default function DashboardPage() {
                   backgroundColor: 'rgba(66, 133, 244, 0.1)',
                   border: '1px solid rgba(66, 133, 244, 0.3)',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between'
+                  flexDirection: 'column',
+                  gap: '12px'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#4285F4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Play size={14} fill="#fff" color="#fff" />
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isAudioPlaying) {
+                            stopDialogue();
+                            if (dashAudioElRef.current) dashAudioElRef.current.pause();
+                            setIsAudioPlaying(false);
+                            return;
+                          }
+                          if (audioTrackName.startsWith('SFX:') || !audioTrackName.includes('Dialogue Track.wav')) {
+                            if (!dashAudioElRef.current || dashAudioElRef.current.src !== audioUrl) {
+                              dashAudioElRef.current = new window.Audio(audioUrl);
+                            }
+                            dashAudioElRef.current.onended = () => setIsAudioPlaying(false);
+                            dashAudioElRef.current.play().then(() => setIsAudioPlaying(true)).catch(() => setIsAudioPlaying(false));
+                          } else {
+                            speakDialogue({
+                              text: ttsText,
+                              voiceId: ttsVoice,
+                              volume: 85,
+                              onStart: () => setIsAudioPlaying(true),
+                              onEnd: () => setIsAudioPlaying(false)
+                            });
+                          }
+                        }}
+                        title={isAudioPlaying ? 'Stop playback' : 'Play synthesized audio'}
+                        style={{
+                          width: '36px',
+                          height: '36px',
+                          borderRadius: '50%',
+                          backgroundColor: isAudioPlaying ? '#dc2626' : '#4285F4',
+                          border: 'none',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                          flexShrink: 0
+                        }}
+                      >
+                        {isAudioPlaying ? <Pause size={14} fill="#fff" color="#fff" /> : <Play size={14} fill="#fff" color="#fff" />}
+                      </button>
+                      <div>
+                        <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#fff', display: 'block' }}>
+                          {audioTrackName || `${ttsVoice} - Dialogue Track`}
+                        </span>
+                        <span style={{ fontSize: '0.7rem', color: 'rgba(255, 255, 255, 0.55)' }}>
+                          {isAudioPlaying ? 'Playing live audio preview...' : 'Ready for playback, download, or Studio Timeline Sync'}
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fff', display: 'block' }}>
-                        {ttsVoice} - Dialogue Track #1 (0:05)
-                      </span>
-                      <span style={{ fontSize: '0.68rem', color: 'rgba(255, 255, 255, 0.5)' }}>
-                        Ready for Studio Timeline Sync
-                      </span>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <a
+                        href={audioUrl}
+                        download={audioTrackName || 'animdraft-voiceover.wav'}
+                        style={{
+                          padding: '7px 12px',
+                          borderRadius: '8px',
+                          backgroundColor: 'rgba(16, 185, 129, 0.16)',
+                          border: '1px solid rgba(16, 185, 129, 0.4)',
+                          color: '#34d399',
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px'
+                        }}
+                      >
+                        <Download size={13} />
+                        <span>Download</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/studio?mode=timeline&tab=audio-gen&voiceText=${encodeURIComponent(ttsText)}&voiceVoice=${encodeURIComponent(ttsVoice)}`)}
+                        style={{
+                          padding: '7px 14px',
+                          borderRadius: '8px',
+                          backgroundColor: '#4285F4',
+                          color: '#fff',
+                          border: 'none',
+                          fontSize: '0.74rem',
+                          fontWeight: 800,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Import to Studio Canvas
+                      </button>
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => navigate('/studio?mode=timeline')}
-                    style={{
-                      padding: '6px 14px',
-                      borderRadius: '8px',
-                      backgroundColor: '#4285F4',
-                      color: '#fff',
-                      border: 'none',
-                      fontSize: '0.74rem',
-                      fontWeight: 800,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    Import to Studio Canvas
-                  </button>
+                  <audio
+                    ref={dashAudioElRef}
+                    controls
+                    src={audioUrl}
+                    style={{ width: '100%', height: '34px' }}
+                  />
                 </div>
               )}
             </div>
@@ -2899,7 +3062,7 @@ export default function DashboardPage() {
                     showToast('Generating AI Video sequence...', 'info');
                     setTimeout(() => {
                       setIsGeneratingVideo(false);
-                      setGeneratedVideo('https://az-assets.autodraft.kr/internal-assets/animation-studio.mp4');
+                      setGeneratedVideo('/assets/media/videos/animation-studio.mp4');
                       showToast('Video synthesized successfully!', 'success');
                     }, 2500);
                   }}

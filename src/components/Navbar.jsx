@@ -249,7 +249,9 @@ export default function Navbar({ onOpenAuth }) {
                 fontWeight: 700,
                 fontSize: '0.813rem',
                 textDecoration: 'none',
-                transition: 'all 0.2s'
+                transition: 'all 0.2s',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
               }}
               title="All features are 100% free and unlimited"
             >

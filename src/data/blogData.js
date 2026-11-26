@@ -5,7 +5,7 @@ export const blogData = [
     excerpt: "With the advancements in artificial intelligence (AI), it is now possible to effortlessly replace or remove backgrounds from images online without spending a dime.",
     date: "September 4, 2026",
     category: "AI Editing",
-    thumbnail: "https://assets.autodraft.kr/blogs/thumbnails/71e0350e-1237-4ca9-b200-a89ee47b2e32.png",
+    thumbnail: "/assets/media/blogs/71e0350e-1237-4ca9-b200-a89ee47b2e32.png",
     featured: true
   },
   {
@@ -14,7 +14,7 @@ export const blogData = [
     excerpt: "What kind of images are required for training a specific style and a character: Complete YouTube Video Guide to Custom Model Training.",
     date: "September 4, 2026",
     category: "Model Training",
-    thumbnail: "https://assets.autodraft.kr/blogs/thumbnails/eaa5d316-3cbf-48e5-aba4-a05535148872.png",
+    thumbnail: "/assets/media/blogs/eaa5d316-3cbf-48e5-aba4-a05535148872.png",
     featured: true
   },
   {
@@ -23,7 +23,7 @@ export const blogData = [
     excerpt: "Ever wondered how some animated stories have such high-definition night scenes? Learn the step-by-step workflow with prompt modifiers and ambient control.",
     date: "September 4, 2026",
     category: "Workflow",
-    thumbnail: "https://assets.autodraft.kr/blogs/thumbnails/bbc5b07e-7987-42d8-bf12-aa1c61736860.png",
+    thumbnail: "/assets/media/blogs/bbc5b07e-7987-42d8-bf12-aa1c61736860.png",
     featured: true
   },
   {
@@ -32,7 +32,7 @@ export const blogData = [
     excerpt: "From character turnaround sheets to multi-angle backgrounds and prop cutouts, discover how to build an entire asset library for 2D animation.",
     date: "August 28, 2026",
     category: "Animation Guide",
-    thumbnail: "https://assets.autodraft.kr/blogs/thumbnails/71e0350e-1237-4ca9-b200-a89ee47b2e32.png",
+    thumbnail: "/assets/media/blogs/71e0350e-1237-4ca9-b200-a89ee47b2e32.png",
     featured: false
   },
   {
@@ -41,7 +41,7 @@ export const blogData = [
     excerpt: "Discover how to produce clean front, 3/4th, and profile turnaround sheets with vector consistency for rapid character puppeting.",
     date: "August 20, 2026",
     category: "Character Rigging",
-    thumbnail: "https://assets.autodraft.kr/blogs/thumbnails/eaa5d316-3cbf-48e5-aba4-a05535148872.png",
+    thumbnail: "/assets/media/blogs/eaa5d316-3cbf-48e5-aba4-a05535148872.png",
     featured: false
   },
   {
@@ -50,7 +50,7 @@ export const blogData = [
     excerpt: "A deep dive case study into how top Indian and global animation creators reached 10M+ views per month using AnimDraft AI tools.",
     date: "August 12, 2026",
     category: "Creator Case Study",
-    thumbnail: "https://assets.autodraft.kr/blogs/thumbnails/bbc5b07e-7987-42d8-bf12-aa1c61736860.png",
+    thumbnail: "/assets/media/blogs/bbc5b07e-7987-42d8-bf12-aa1c61736860.png",
     featured: false
   }
 ];

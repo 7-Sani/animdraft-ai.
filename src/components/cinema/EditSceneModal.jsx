@@ -12,6 +12,7 @@ import {
   Layers
 } from 'lucide-react';
 import { RESOLUTION_OPTIONS, CAMERA_SHOTS, CAMERA_ANGLES, CINEMA_VOICES } from '../../data/cinemaDefaultData';
+import { speakDialogue, stopDialogue } from '../../utils/audioEngine';
 
 export default function EditSceneModal({
   isOpen,
@@ -75,7 +76,7 @@ export default function EditSceneModal({
     }
 
     if (isSpeaking) {
-      window.speechSynthesis.cancel();
+      stopDialogue();
       setIsSpeaking(false);
       return;
     }
@@ -86,16 +87,14 @@ export default function EditSceneModal({
       return;
     }
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(textToSpeak);
-    utterance.rate = 0.95;
-    utterance.pitch = 1.0;
-
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-
-    window.speechSynthesis.speak(utterance);
+    speakDialogue({
+      text: textToSpeak,
+      voiceId: selectedVoice,
+      volume: 85,
+      rate: 0.95,
+      onStart: () => setIsSpeaking(true),
+      onEnd: () => setIsSpeaking(false)
+    });
     showToast(`Playing speech synthesis with ${selectedVoice} voice model`, 'info');
   };
 
@@ -105,15 +104,15 @@ export default function EditSceneModal({
     showToast('Synthesizing new HD visual plate with consistent LoRA...', 'info');
 
     const alternativePlates = [
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/9.webp'
+      '/assets/backgrounds/CM2000335/templates/1.webp',
+      '/assets/backgrounds/CM2000335/templates/2.webp',
+      '/assets/backgrounds/CM2000335/templates/3.webp',
+      '/assets/backgrounds/CM2000335/templates/4.webp',
+      '/assets/backgrounds/CM2000335/templates/5.webp',
+      '/assets/backgrounds/CM2000335/templates/6.webp',
+      '/assets/backgrounds/CM2000335/templates/7.webp',
+      '/assets/backgrounds/CM2000335/templates/8.webp',
+      '/assets/backgrounds/CM2000335/templates/9.webp'
     ];
 
     setTimeout(() => {
@@ -131,9 +130,9 @@ export default function EditSceneModal({
     showToast(`Synthesizing ${videoResolution}p motion sequence (${cameraShot} / ${cameraAngle})...`, 'info');
 
     const videoClips = [
-      'https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4',
-      'https://az-assets.autodraft.kr/internal-assets/animation-studio.mp4',
-      'https://ovh-assets.autodraft.kr/ad-studio-preview-1.3x.mp4'
+      '/assets/media/videos/cimema-studio.mp4',
+      '/assets/media/videos/animation-studio.mp4',
+      '/assets/media/videos/ad-studio-preview-1.3x.mp4'
     ];
 
     setTimeout(() => {

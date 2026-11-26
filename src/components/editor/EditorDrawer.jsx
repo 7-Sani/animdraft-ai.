@@ -5,6 +5,7 @@ import {
   Plus,
   Film,
   Volume2,
+  VolumeX,
   Trash2,
   Check,
   Search,
@@ -19,6 +20,7 @@ import {
   Camera,
   RotateCcw
 } from 'lucide-react';
+import { speakDialogue, stopDialogue, createSynthesizedWavUrl, SFX_PRESETS } from '../../utils/audioEngine';
 import CharacterPanel from '../studio/CharacterPanel';
 import AnimationLibrary from '../studio/AnimationLibrary';
 import { CHARACTERS_DATA } from '../../data/charactersData';
@@ -60,6 +62,8 @@ export default function EditorDrawer({
   onBgBlurChange,
   bgFit = 'cover',
   onBgFitChange,
+  onResetBg,
+  assetTabRequest = null,
   // Props state
   currentProp,
   stageProps = [],
@@ -79,6 +83,17 @@ export default function EditorDrawer({
   voiceVoice,
   onVoiceVoiceChange,
   onSynthesizeAudio,
+  audioTrack = null,
+  onSelectAudioTrack,
+  onClearAudioTrack,
+  isAudioPlaying = false,
+  onToggleAudioPlay,
+  audioSyncEnabled = true,
+  onToggleAudioSync,
+  audioVolume = 80,
+  onAudioVolumeChange,
+  isAudioMuted = false,
+  onToggleAudioMute,
   // Text Overlay state
   onAddTextOverlay,
   textOverlays = [],
@@ -90,6 +105,13 @@ export default function EditorDrawer({
 
   // Asset Tab states (Backgrounds vs Props)
   const [assetSubTab, setAssetSubTab] = useState('backgrounds'); // 'backgrounds' | 'props'
+  React.useEffect(() => {
+    if (activePanel === 'backgrounds') {
+      setAssetSubTab('backgrounds');
+    } else if (assetTabRequest?.tab) {
+      setAssetSubTab(assetTabRequest.tab);
+    }
+  }, [activePanel, assetTabRequest]);
   const [propCategory, setPropCategory] = useState('All');
   const [propSearch, setPropSearch] = useState('');
 
@@ -108,6 +130,7 @@ export default function EditorDrawer({
   const [bgCategory, setBgCategory] = useState('All');
   const [bgSearch, setBgSearch] = useState('');
   const bgFileInputRef = useRef(null);
+  const audioFileInputRef = useRef(null);
 
   // Thumbnail Generator states
   const [thumbTitle, setThumbTitle] = useState('Epic Story Episode 1');
@@ -225,23 +248,27 @@ export default function EditorDrawer({
 
   const getDrawerWidth = () => {
     switch (activePanel) {
-      case 'characters': return '340px';
-      case 'assets': return '320px';
-      case 'scenes': return '300px';
-      case 'image-gen': return '320px';
-      case 'video-gen': return '320px';
-      case 'audio-gen': return '320px';
-      case 'thumbnail-gen': return '300px';
-      case 'text': return '280px';
-      case 'settings': return '280px';
-      default: return '300px';
+      case 'characters':
+      case 'assets':
+      case 'backgrounds':
+      case 'scenes':
+      case 'image-gen':
+      case 'video-gen':
+      case 'audio-gen':
+      case 'thumbnail-gen':
+      case 'text':
+      case 'settings':
+        return '320px';
+      default:
+        return '320px';
     }
   };
 
   const getDrawerTitle = () => {
     switch (activePanel) {
       case 'characters': return 'Animations & Characters';
-      case 'assets': return 'Scenic Backgrounds & Assets';
+      case 'assets':
+      case 'backgrounds': return 'Scenic Backgrounds & Assets';
       case 'scenes': return 'Scene Chapters';
       case 'image-gen': return 'AI Image Generator';
       case 'video-gen': return 'AI Video Synthesis';
@@ -336,7 +363,7 @@ export default function EditorDrawer({
         )}
 
         {/* TAB 2: ASSETS & SCENIC BACKGROUNDS / PROPS */}
-        {activePanel === 'assets' && (
+        {(activePanel === 'assets' || activePanel === 'backgrounds') && (
           <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '14px', height: '100%', overflowY: 'auto' }}>
             {/* Sub-tab pills: Backgrounds vs Props */}
             <div style={{
@@ -1166,28 +1193,70 @@ export default function EditorDrawer({
 
         {/* TAB 6: AUDIO GEN */}
         {activePanel === 'audio-gen' && (
-          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <p style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '0.75rem', margin: 0 }}>
-              Convert dialogue into realistic character speech using expressive neural voice models (100% Free).
+          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <p style={{ color: 'rgba(255, 255, 255, 0.55)', fontSize: '0.75rem', margin: 0 }}>
+              Synthesize character speech, upload .mp3/.wav tracks, or attach studio SFX onto the Dialogue Audio timeline track.
             </p>
+
+            {/* Mute / Volume Controls */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              padding: '8px 10px',
+              borderRadius: '8px',
+              backgroundColor: (isAudioMuted || audioVolume <= 0) ? 'rgba(239, 68, 68, 0.14)' : 'rgba(255, 255, 255, 0.04)',
+              border: (isAudioMuted || audioVolume <= 0) ? '1px solid rgba(239, 68, 68, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)'
+            }}>
+              <button
+                type="button"
+                onClick={() => onToggleAudioMute && onToggleAudioMute()}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: 'none',
+                  border: 'none',
+                  color: (isAudioMuted || audioVolume <= 0) ? '#f87171' : '#c084fc',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  padding: 0
+                }}
+              >
+                {(isAudioMuted || audioVolume <= 0) ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                <span>{(isAudioMuted || audioVolume <= 0) ? 'Audio Muted (Unmute)' : `Volume ${audioVolume}%`}</span>
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={isAudioMuted ? 0 : audioVolume}
+                onChange={(e) => onAudioVolumeChange && onAudioVolumeChange(Number(e.target.value))}
+                style={{ width: '110px', accentColor: '#a855f7', cursor: 'pointer' }}
+              />
+            </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <label style={{ fontSize: '0.72rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.7)' }}>
                 Voiceover Script
               </label>
               <textarea
-                rows={4}
+                rows={3}
                 value={voiceText}
                 onChange={(e) => onVoiceTextChange && onVoiceTextChange(e.target.value)}
+                placeholder="Enter character dialogue or narration..."
                 style={{
                   width: '100%',
-                  padding: '10px',
+                  padding: '9px 10px',
                   borderRadius: '8px',
                   backgroundColor: 'rgba(0,0,0,0.4)',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
                   color: '#fff',
-                  fontSize: '0.8rem',
-                  resize: 'none',
+                  fontSize: '0.78rem',
+                  resize: 'vertical',
+                  boxSizing: 'border-box',
                   fontFamily: 'inherit'
                 }}
               />
@@ -1197,7 +1266,7 @@ export default function EditorDrawer({
               <label style={{ fontSize: '0.72rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.7)' }}>
                 Actor Voice
               </label>
-              <select 
+              <select
                 value={voiceVoice}
                 onChange={(e) => onVoiceVoiceChange && onVoiceVoiceChange(e.target.value)}
                 style={{
@@ -1211,46 +1280,212 @@ export default function EditorDrawer({
               >
                 <option value="Rohan">Rohan (Hindi / English Narrative Warm)</option>
                 <option value="Aditi">Aditi (Expressive Storyteller)</option>
-                <option value="Kabir">Kabir (Deep & Resonant Elder)</option>
-                <option value="Priya">Priya (Bright & Energetic)</option>
+                <option value="Kabir">Kabir (Deep &amp; Resonant Elder)</option>
+                <option value="Priya">Priya (Bright &amp; Energetic)</option>
+                <option value="Elara">Elara (Cinematic Narrator)</option>
               </select>
             </div>
 
+            {/* Play / Stop Dialogue Audio */}
             <button
               type="button"
               onClick={() => {
-                if ('speechSynthesis' in window) {
-                  window.speechSynthesis.cancel();
-                  const utterance = new SpeechSynthesisUtterance(voiceText);
-                  utterance.rate = 1.0;
-                  utterance.pitch = voiceVoice === 'Priya' || voiceVoice === 'Aditi' ? 1.15 : 0.95;
-                  setIsPlayingAudio(true);
-                  utterance.onend = () => setIsPlayingAudio(false);
-                  utterance.onerror = () => setIsPlayingAudio(false);
-                  window.speechSynthesis.speak(utterance);
+                if (isAudioMuted && onToggleAudioMute) {
+                  onToggleAudioMute();
+                }
+                if (onToggleAudioPlay) {
+                  onToggleAudioPlay(true);
+                  return;
+                }
+                if (isAudioPlaying) {
+                  stopDialogue();
+                  setIsPlayingAudio(false);
+                } else {
+                  speakDialogue({
+                    text: voiceText,
+                    voiceId: voiceVoice,
+                    volume: isAudioMuted ? 80 : audioVolume,
+                    onStart: () => setIsPlayingAudio(true),
+                    onEnd: () => setIsPlayingAudio(false)
+                  });
                 }
                 if (onSynthesizeAudio) onSynthesizeAudio(voiceText, voiceVoice);
               }}
               style={{
-                padding: '12px',
+                padding: '11px',
                 borderRadius: '10px',
-                background: 'linear-gradient(90deg, #564DFF 0%, rgba(255, 163, 142, 0.89) 100%)',
+                background: isAudioPlaying || isPlayingAudio
+                  ? 'linear-gradient(90deg, #dc2626 0%, #ea580c 100%)'
+                  : 'linear-gradient(90deg, #564DFF 0%, rgba(255, 163, 142, 0.89) 100%)',
                 color: '#fff',
                 border: 'none',
                 fontWeight: 700,
-                fontSize: '0.85rem',
+                fontSize: '0.82rem',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                marginTop: '8px',
                 boxShadow: '0 4px 16px rgba(86, 77, 255, 0.35)'
               }}
             >
-              {isPlayingAudio ? <Pause size={16} /> : <Volume2 size={16} />}
-              <span>{isPlayingAudio ? 'Speaking Dialogue...' : 'Synthesize & Play Voiceover Track'}</span>
+              {(isAudioPlaying || isPlayingAudio) ? <Pause size={16} /> : <Volume2 size={16} />}
+              <span>{(isAudioPlaying || isPlayingAudio) ? 'Stop Audio Preview' : 'Synthesize & Play Voiceover'}</span>
             </button>
+
+            {/* Timeline Auto-Sync Toggle */}
+            <label style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '8px 10px',
+              borderRadius: '8px',
+              backgroundColor: 'rgba(255, 255, 255, 0.03)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              fontSize: '0.73rem',
+              color: '#e2e8f0',
+              cursor: 'pointer'
+            }}>
+              <span>Play Audio Automatically on Scene Play</span>
+              <input
+                type="checkbox"
+                checked={audioSyncEnabled}
+                onChange={() => onToggleAudioSync && onToggleAudioSync()}
+                style={{ accentColor: '#a855f7', cursor: 'pointer' }}
+              />
+            </label>
+
+            {/* Upload Custom Audio File (.mp3, .wav, .ogg, .m4a) */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+                Import Custom Audio / SFX
+              </span>
+              <input
+                ref={audioFileInputRef}
+                type="file"
+                accept="audio/*"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const url = URL.createObjectURL(file);
+                  const tmpAudio = new window.Audio(url);
+                  tmpAudio.onloadedmetadata = () => {
+                    onSelectAudioTrack && onSelectAudioTrack({
+                      title: file.name,
+                      url,
+                      kind: 'upload',
+                      duration: Number.isFinite(tmpAudio.duration) ? tmpAudio.duration : 5.0
+                    });
+                  };
+                  tmpAudio.onerror = () => {
+                    onSelectAudioTrack && onSelectAudioTrack({ title: file.name, url, kind: 'upload', duration: 5.0 });
+                  };
+                  e.target.value = '';
+                }}
+              />
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <button
+                  type="button"
+                  onClick={() => audioFileInputRef.current?.click()}
+                  style={{
+                    flex: 1,
+                    padding: '8px 10px',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    color: '#fff',
+                    fontSize: '0.74rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <Upload size={14} />
+                  <span>Upload MP3 / WAV</span>
+                </button>
+                {audioTrack?.url && (
+                  <a
+                    href={audioTrack.url}
+                    download={audioTrack.title || 'animdraft-audio.wav'}
+                    title="Download active audio file"
+                    style={{
+                      padding: '8px 10px',
+                      borderRadius: '8px',
+                      backgroundColor: 'rgba(16, 185, 129, 0.16)',
+                      border: '1px solid rgba(16, 185, 129, 0.4)',
+                      color: '#34d399',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <Download size={14} />
+                  </a>
+                )}
+              </div>
+
+              {/* Studio Built-in SFX Clips */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
+                {SFX_PRESETS.map((sfx) => (
+                  <button
+                    key={sfx.id}
+                    type="button"
+                    onClick={() => {
+                      const url = createSynthesizedWavUrl({ presetId: sfx.id, durationSec: sfx.durationSec });
+                      onSelectAudioTrack && onSelectAudioTrack({
+                        title: `SFX: ${sfx.label}.wav`,
+                        url,
+                        kind: 'sfx',
+                        duration: sfx.durationSec
+                      });
+                    }}
+                    style={{
+                      padding: '6px 8px',
+                      borderRadius: '7px',
+                      backgroundColor: audioTrack?.title === `SFX: ${sfx.label}.wav` ? 'rgba(168, 85, 247, 0.25)' : 'rgba(255, 255, 255, 0.04)',
+                      border: audioTrack?.title === `SFX: ${sfx.label}.wav` ? '1px solid #a855f7' : '1px solid rgba(255, 255, 255, 0.09)',
+                      color: '#e2e8f0',
+                      fontSize: '0.68rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      textAlign: 'left'
+                    }}
+                  >
+                    + {sfx.label}
+                  </button>
+                ))}
+              </div>
+
+              {audioTrack && (
+                <div style={{
+                  padding: '8px 10px',
+                  borderRadius: '8px',
+                  backgroundColor: 'rgba(168, 85, 247, 0.14)',
+                  border: '1px solid rgba(168, 85, 247, 0.35)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px'
+                }}>
+                  <span style={{ fontSize: '0.72rem', color: '#e9d5ff', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    Track: {audioTrack.title}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onClearAudioTrack && onClearAudioTrack()}
+                    title="Revert to Voiceover TTS Track"
+                    style={{ background: 'none', border: 'none', color: '#fca5a5', fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer', flexShrink: 0 }}
+                  >
+                    Clear
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -1694,19 +1929,19 @@ export default function EditorDrawer({
                 </div>
               )}
               {onBgFitChange && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
-                  {[{ id: 'cover', label: 'Fill (Cover)' }, { id: 'contain', label: 'Fit (Contain)' }].map(f => (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
+                  {[{ id: 'cover', label: 'Fill Frame' }, { id: 'contain', label: 'Fit Image' }, { id: 'fill', label: 'Stretch' }].map(f => (
                     <button
                       key={f.id}
                       type="button"
                       onClick={() => onBgFitChange(f.id)}
                       style={{
-                        padding: '6px',
+                        padding: '6px 4px',
                         borderRadius: '6px',
                         border: bgFit === f.id ? '1px solid #a78bfa' : '1px solid rgba(255,255,255,0.1)',
                         backgroundColor: bgFit === f.id ? 'rgba(167,139,250,0.2)' : 'rgba(255,255,255,0.04)',
                         color: bgFit === f.id ? '#ddd6fe' : '#fff',
-                        fontSize: '0.7rem',
+                        fontSize: '0.68rem',
                         fontWeight: 700,
                         cursor: 'pointer'
                       }}
@@ -1715,6 +1950,24 @@ export default function EditorDrawer({
                     </button>
                   ))}
                 </div>
+              )}
+              {onResetBg && (
+                <button
+                  type="button"
+                  onClick={onResetBg}
+                  style={{
+                    padding: '6px',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    backgroundColor: 'rgba(255,255,255,0.04)',
+                    color: '#cbd5e1',
+                    fontSize: '0.7rem',
+                    fontWeight: 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Reset Backdrop Settings
+                </button>
               )}
             </div>
 

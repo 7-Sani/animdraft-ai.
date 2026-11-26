@@ -13,13 +13,17 @@ import {
 } from '@esotericsoftware/spine-webgl';
 import {
   loadCharacterSpineBundle,
+  buildCustomSpineBundle,
   fetchSharedAnimationBank,
   prepareAnimationForSkeleton,
   resolveAnimationKey,
   normalizeAtlasTextForImage,
-  isAnimalCharacter
+  isAnimalCharacter,
+  getLocalCharacterPortraitUrl
 } from '../../utils/spineConverter';
 import { getAnimationTrackType } from '../../data/autodraftAnimations';
+import { hasDedicatedFrontRig, resolveSupportedPose } from '../../utils/sceneAnimationMath';
+import { computeHiDpiBackingSize, isPixelArtAsset } from '../../utils/canvasQuality';
 
 /**
  * Load a CORS-enabled HTMLImageElement for a Spine spritesheet texture.
@@ -47,6 +51,15 @@ function getTrackForAnimationName(animKey, isAnimal) {
   return 0;
 }
 
+function classifyBoneType(boneName) {
+  const n = (boneName || '').toLowerCase();
+  if (n === 'root') return 'root';
+  if (/head|neck|face|eyeball|eyebrow|eb|mouth|nose|hair|beard/.test(n)) return 'face';
+  if (/palm|arm|forearm|hand|wing/.test(n)) return 'arm';
+  if (/shoe|leg|thigh|calf|foot|f_leg|b_leg|tail/.test(n)) return 'leg';
+  return 'body';
+}
+
 /**
  * Real-time Spine 2D WebGL Skeletal Actor Renderer (@esotericsoftware/spine-webgl 4.2).
  * Renders authentic character skeletons with full 394+ shared and built-in animations,
@@ -54,6 +67,7 @@ function getTrackForAnimationName(animKey, isAnimal) {
  */
 export default function SpineCanvasActor({
   character,
+  customBundle = null,
   animation = 'Idle',
   tracks = null,
   angle = 'side',
@@ -62,10 +76,13 @@ export default function SpineCanvasActor({
   isLooping = true,
   scrubTime = null,
   height = 250,
+  renderScale = 1,
+  pixelArt = false,
   drawBones = false,
   hiddenSlots = null,
   onAnimationDuration = null,
   onBonePositions = null,
+  onSkeletonReady = null,
   onLoadStateChange = null,
   style = {},
   className = ''
@@ -73,9 +90,10 @@ export default function SpineCanvasActor({
   const canvasRef = useRef(null);
   const runtimeRef = useRef(null);
   const webglRef = useRef(null);
+  const isPixelArt = Boolean(pixelArt || isPixelArtAsset(character));
   const [boxDims, setBoxDims] = useState({
-    width: Math.round(height * 0.8),
-    height
+    width: Math.max(24, Math.round(height * (isAnimalCharacter(character) ? 1.45 : 0.8))),
+    height: Math.max(24, Math.round(height))
   });
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
 
@@ -88,7 +106,10 @@ export default function SpineCanvasActor({
     drawBones,
     hiddenSlots,
     onBonePositions,
-    height
+    onSkeletonReady,
+    height,
+    renderScale,
+    pixelArt: isPixelArt
   });
   livePropsRef.current = {
     isPlaying,
@@ -98,24 +119,33 @@ export default function SpineCanvasActor({
     drawBones,
     hiddenSlots,
     onBonePositions,
-    height
+    onSkeletonReady,
+    height,
+    renderScale,
+    pixelArt: isPixelArt
   };
 
-  const charKey = `${character?.id || 'deepak'}::${angle === 'front' ? 'front' : 'base'}`;
+  const hasCustomRig = Boolean(customBundle?.atlasText && customBundle?.jsonData && customBundle?.textureUrl);
+  const activePose = resolveSupportedPose(character, angle);
+  const useFrontRig = !hasCustomRig && !isAnimalCharacter(character) && activePose === 'front' && hasDedicatedFrontRig(character);
+  const charKey = hasCustomRig
+    ? `custom::${customBundle.id || 'upload'}`
+    : `${character?.id || 'deepak'}::${activePose}`;
 
   // Fallback portrait while Spine assets stream in or if WebGL is unavailable
   const fallbackPortrait =
-    (angle === 'front' && character?.frontAvatar)
-      ? character.frontAvatar
-      : (character?.avatar || character?.sideAvatar || `https://assets.autodraft.kr/canvas-animations/characters/${character?.baseId || character?.id || 'deepak'}/Idle.png`);
+    useFrontRig
+      ? '/assets/animations/thumbnails/front/Idle.gif'
+      : getLocalCharacterPortraitUrl(character);
 
-  // Keep pixel height synced whenever user drags resize slider
+  // Keep proportional box width/height synced cleanly whenever actor scale updates
   useEffect(() => {
     const rt = runtimeRef.current;
     const aspect = rt?.boxAspect || (isAnimalCharacter(character) ? 1.45 : 0.8);
+    const safeH = Math.max(24, Math.round(height));
     setBoxDims({
-      width: Math.max(120, Math.round(height * aspect)),
-      height: Math.max(80, Math.round(height))
+      width: Math.max(24, Math.round(safeH * aspect)),
+      height: safeH
     });
   }, [height, character]);
 
@@ -133,23 +163,30 @@ export default function SpineCanvasActor({
     // Synchronously mark previous runtime disposed so any queued rAF stops touching it
     if (runtimeRef.current) {
       runtimeRef.current.disposed = true;
-      try { runtimeRef.current.cleanupResources(); } catch {}
+      try {
+        runtimeRef.current.cleanupResources();
+      } catch {
+        // Ignore teardown error from previously disposed GL context
+      }
       runtimeRef.current = null;
     }
 
     (async () => {
       try {
+        const targetRigAngle = activePose;
         const bankType = isAnimalCharacter(character)
           ? 'animal'
-          : angle === 'front'
+          : useFrontRig
           ? 'front'
           : 'human';
 
-        const [bundle, sharedBank, fallbackHumanBank] = await Promise.all([
-          loadCharacterSpineBundle(character, angle),
-          fetchSharedAnimationBank(bankType).catch(() => ({})),
-          bankType === 'front' ? fetchSharedAnimationBank('human').catch(() => ({})) : Promise.resolve({})
-        ]);
+        const [bundle, sharedBank, fallbackHumanBank] = hasCustomRig
+          ? [buildCustomSpineBundle(customBundle), {}, {}]
+          : await Promise.all([
+              loadCharacterSpineBundle(character, targetRigAngle),
+              fetchSharedAnimationBank(bankType).catch(() => ({})),
+              bankType === 'front' ? fetchSharedAnimationBank('human').catch(() => ({})) : Promise.resolve({})
+            ]);
 
         if (cancelled) return;
 
@@ -165,7 +202,11 @@ export default function SpineCanvasActor({
         // Initialize shared WebGL context + SceneRenderer once per canvas element
         if (!webglRef.current || webglRef.current.canvas !== canvas || webglRef.current.context.gl?.isContextLost?.()) {
           if (webglRef.current) {
-            try { webglRef.current.renderer?.dispose(); } catch {}
+            try {
+              webglRef.current.renderer?.dispose();
+            } catch {
+              // Ignore prior WebGL renderer dispose failure
+            }
             webglRef.current = null;
           }
           const ctx = new ManagedWebGLRenderingContext(canvas, {
@@ -195,10 +236,24 @@ export default function SpineCanvasActor({
         const localRenderer = webglRef.current.renderer;
         const gl = localContext.gl;
 
-        // Enable premultiplied alpha upload so Spine edges render cleanly with zero dark fringes
+        // Upload premultiplied alpha texture with asset-appropriate filtering (nearest for pixel art, trilinear + anisotropic for smooth Spine art)
+        const textureIsPixelArt = Boolean(livePropsRef.current.pixelArt || isPixelArtAsset(bundle.webpUrl));
         GLTexture.DISABLE_UNPACK_PREMULTIPLIED_ALPHA_WEBGL = false;
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-        localTexture = new GLTexture(localContext, img, true);
+        localTexture = new GLTexture(localContext, img, !textureIsPixelArt);
+        if (textureIsPixelArt) {
+          localTexture.setFilters(gl.NEAREST, gl.NEAREST);
+        } else {
+          const anisoExt =
+            gl.getExtension('EXT_texture_filter_anisotropic') ||
+            gl.getExtension('MOZ_EXT_texture_filter_anisotropic') ||
+            gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+          if (anisoExt) {
+            const maxAniso = gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1;
+            localTexture.bind();
+            gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, maxAniso));
+          }
+        }
 
         const normalizedAtlasText = normalizeAtlasTextForImage(bundle.atlasText, img.width, img.height);
         localAtlas = new TextureAtlas(normalizedAtlasText);
@@ -219,19 +274,19 @@ export default function SpineCanvasActor({
         }
         skeleton.updateWorldTransform(Physics.update);
 
-        // Compute generous camera viewport bounds from the character's setup pose
+        // Compute generous camera viewport bounds from the character's setup pose (preserving natural 1:1 proportions)
         const bounds = skeleton.getBoundsRect();
         const bW = Math.max(200, bounds.width || 460);
         const bH = Math.max(200, bounds.height || 860);
         const padX = bundle.isAnimal ? bW * 0.18 : Math.max(bW * 0.55, 220);
         const padTop = bH * 0.24;
-        const padBottom = bH * 0.1;
+        const padBottom = bH * 0.025;
 
         const worldW = bW + padX * 2;
         const worldH = bH + padTop + padBottom;
         const worldCenterX = bounds.x + bW / 2;
         const worldCenterY = bounds.y - padBottom + worldH / 2;
-        const boxAspect = Math.max(0.72, Math.min(2.0, worldW / worldH));
+        const boxAspect = Math.max(0.45, Math.min(2.2, worldW / worldH));
 
         const stateData = new AnimationStateData(skeletonData);
         stateData.defaultMix = 0.18;
@@ -240,10 +295,14 @@ export default function SpineCanvasActor({
         const cleanupResources = () => {
           try {
             localAtlas?.dispose();
-          } catch {}
+          } catch {
+            // Ignore already-disposed atlas
+          }
           try {
             localTexture?.dispose();
-          } catch {}
+          } catch {
+            // Ignore already-disposed texture
+          }
         };
 
         const rt = {
@@ -270,10 +329,36 @@ export default function SpineCanvasActor({
 
         runtimeRef.current = rt;
 
+        const readyH = Math.max(24, Math.round(livePropsRef.current.height));
         setBoxDims({
-          width: Math.max(90, Math.round(livePropsRef.current.height * boxAspect)),
-          height: Math.max(72, Math.round(livePropsRef.current.height))
+          width: Math.max(24, Math.round(readyH * boxAspect)),
+          height: readyH
         });
+
+        if (livePropsRef.current.onSkeletonReady) {
+          const seenBones = new Set();
+          const realBones = [];
+          for (const b of skeletonData.bones || []) {
+            if (!b?.name || b.name.endsWith('__ik42') || seenBones.has(b.name)) continue;
+            seenBones.add(b.name);
+            realBones.push({ id: b.name, name: b.name, type: classifyBoneType(b.name) });
+          }
+          const realSlots = (skeletonData.slots || [])
+            .filter((s) => s?.name)
+            .map((s) => ({ id: s.name, name: s.name, visible: true }));
+          const animKeys = Array.from(new Set([
+            ...Object.keys(bundle.builtInAnims38 || {}),
+            ...Object.keys(sharedBank || {}),
+            ...Object.keys(fallbackHumanBank || {})
+          ]));
+          livePropsRef.current.onSkeletonReady({
+            resolvedId: bundle.resolvedId,
+            isCustom: Boolean(bundle.isCustom),
+            bones: realBones,
+            slots: realSlots,
+            animations: animKeys
+          });
+        }
 
         setStatus('ready');
         if (onLoadStateChange) onLoadStateChange('ready');
@@ -293,17 +378,29 @@ export default function SpineCanvasActor({
         runtimeRef.current.cleanupResources();
         runtimeRef.current = null;
       } else {
-        try { localAtlas?.dispose(); } catch {}
-        try { localTexture?.dispose(); } catch {}
+        try {
+          localAtlas?.dispose();
+        } catch {
+          // Ignore unmount dispose error
+        }
+        try {
+          localTexture?.dispose();
+        } catch {
+          // Ignore unmount dispose error
+        }
       }
     };
-  }, [charKey]);
+  }, [charKey, pixelArt]);
 
   // Dispose shared WebGL SceneRenderer once on full component unmount
   useEffect(() => {
     return () => {
       if (webglRef.current) {
-        try { webglRef.current.renderer?.dispose(); } catch {}
+        try {
+          webglRef.current.renderer?.dispose();
+        } catch {
+          // Ignore unmount WebGL dispose error
+        }
         webglRef.current = null;
       }
     };
@@ -389,17 +486,27 @@ export default function SpineCanvasActor({
             curr0.loop = isLooping;
           }
         } else {
-          // Ensure base Idle track exists underneath hand/leg/face layers
-          if (!state.getCurrent(0)) {
+          // Single-selection partial mode: clear sibling partial tracks so unrelated hand/leg/face layers don't conflict
+          for (const pt of [1, 2, 3]) {
+            if (pt !== targetTrack && state.getCurrent(pt)) {
+              state.clearTrack(pt);
+            }
+          }
+          // Ensure a compatible standing base track (Idle) exists underneath hand/leg/face layers
+          const curr0 = state.getCurrent(0);
+          const curr0Name = curr0?.animation?.name || '';
+          const incompatibleBase = /^(Sitting|Sleeping|Fall_Down|Fainting|Swimming|Beaten)/i.test(curr0Name);
+          if (!curr0 || incompatibleBase) {
             const idleAnim = resolveAndRead('Idle');
             if (idleAnim) {
+              skeleton.setToSetupPose();
               const baseEntry = state.setAnimation(0, idleAnim.name, true);
               baseEntry.mixDuration = 0;
             }
           }
           const currTrack = state.getCurrent(targetTrack);
           if (!currTrack || currTrack.animation.name !== animObj.name) {
-            skeleton.setSlotsToSetupPose();
+            skeleton.setToSetupPose();
             const entry = state.setAnimation(targetTrack, animObj.name, isLooping);
             entry.mixDuration = isPaused ? 0 : 0.12;
           } else {
@@ -458,18 +565,24 @@ export default function SpineCanvasActor({
         scrubTime: scrub,
         drawBones: debugBones,
         hiddenSlots: hidden,
-        onBonePositions: emitBones
+        onBonePositions: emitBones,
+        renderScale: reqRenderScale,
+        pixelArt: framePixelArt
       } = livePropsRef.current;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetW = Math.max(1, Math.round((canvas.clientWidth || boxDims.width) * dpr));
-      const targetH = Math.max(1, Math.round((canvas.clientHeight || boxDims.height) * dpr));
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
+      const { gl } = rt.context;
+      const maxVp = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+      const maxRb = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 4096;
+      const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+      const gpuCap = Math.min(maxVp?.[0] || 4096, maxVp?.[1] || 4096, maxRb, maxTex, 4096);
+      const cssW = canvas.clientWidth || boxDims.width;
+      const cssH = canvas.clientHeight || boxDims.height;
+      const backing = computeHiDpiBackingSize(cssW, cssH, window.devicePixelRatio || 1, reqRenderScale, gpuCap);
+      if (canvas.width !== backing.width || canvas.height !== backing.height) {
+        canvas.width = backing.width;
+        canvas.height = backing.height;
       }
 
-      const { gl } = rt.context;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -498,11 +611,19 @@ export default function SpineCanvasActor({
           Array.from(hidden instanceof Set ? hidden : hidden).map(s => String(s).toLowerCase())
         );
         for (const slot of rt.skeleton.slots) {
-          const clean = slot.data.name.replace(/^(Boy|Girl|Man|Woman)\//i, '').toLowerCase();
+          const rawName = slot.data.name.toLowerCase();
+          const clean = rawName.replace(/^(boy|girl|man|woman)\//i, '');
           const shouldHide =
+            hiddenLower.has(rawName) ||
             hiddenLower.has(clean) ||
-            hiddenLower.has(slot.data.name.toLowerCase()) ||
-            Array.from(hiddenLower).some(h => clean === h || clean.startsWith(`${h}/`) || clean.endsWith(`/${h}`) || (h === 'body' && (clean.includes('torso') || clean.includes('pelvis') || clean.includes('hip') || clean.includes('body'))));
+            Array.from(hiddenLower).some(h =>
+              clean === h ||
+              clean.startsWith(`${h}/`) ||
+              clean.endsWith(`/${h}`) ||
+              (h === 'body' && (clean.includes('torso') || clean.includes('pelvis') || clean.includes('hip') || clean.includes('body'))) ||
+              (h === 'l_shoes' && clean === 'shoe_l') ||
+              (h === 'r_shoes' && clean === 'shoe_r')
+            );
           if (shouldHide) {
             slot.attachment = null;
           }
@@ -511,9 +632,11 @@ export default function SpineCanvasActor({
 
       rt.skeleton.updateWorldTransform(Physics.update);
 
-      // Position camera to cleanly frame full skeleton
-      const { renderer, worldW, worldH, worldCenterX, worldCenterY } = rt;
-      renderer.camera.setViewport(worldW, worldH);
+      // Match orthographic camera aspect strictly to actual backing canvas aspect (guarantees 1:1 square pixels)
+      const { renderer, worldH, worldCenterX, worldCenterY } = rt;
+      const canvasAspect = backing.width / Math.max(1, backing.height);
+      const viewW = worldH * canvasAspect;
+      renderer.camera.setViewport(viewW, worldH);
       renderer.camera.position.set(worldCenterX, worldCenterY, 0);
       renderer.camera.update();
 
@@ -529,7 +652,7 @@ export default function SpineCanvasActor({
         rt.lastFrameBoneEmit = now;
         const map = {};
         for (const b of rt.skeleton.bones) {
-          const nx = (b.worldX - (worldCenterX - worldW / 2)) / worldW;
+          const nx = (b.worldX - (worldCenterX - viewW / 2)) / viewW;
           const ny = (b.worldY - (worldCenterY - worldH / 2)) / worldH;
           map[b.data.name] = {
             xPct: nx * 100,
@@ -539,6 +662,7 @@ export default function SpineCanvasActor({
         }
         emitBones(map);
       }
+      void framePixelArt;
     };
 
     rafId = requestAnimationFrame(renderFrame);
@@ -553,6 +677,7 @@ export default function SpineCanvasActor({
         style={{
           height: `${height}px`,
           objectFit: 'contain',
+          imageRendering: isPixelArt ? 'pixelated' : 'auto',
           pointerEvents: 'none',
           userSelect: 'none',
           display: 'block',
@@ -577,7 +702,7 @@ export default function SpineCanvasActor({
         ...style
       }}
     >
-      {status === 'loading' && (
+      {status === 'loading' && !hasCustomRig && (
         <img
           src={fallbackPortrait}
           alt={character?.name || 'Actor'}
@@ -586,6 +711,7 @@ export default function SpineCanvasActor({
             bottom: '4%',
             height: '82%',
             objectFit: 'contain',
+            imageRendering: isPixelArt ? 'pixelated' : 'auto',
             opacity: 0.72,
             pointerEvents: 'none'
           }}
@@ -593,10 +719,12 @@ export default function SpineCanvasActor({
       )}
       <canvas
         ref={canvasRef}
+        data-spine-actor="true"
         style={{
           width: '100%',
           height: '100%',
           display: 'block',
+          imageRendering: isPixelArt ? 'pixelated' : 'auto',
           opacity: status === 'ready' ? 1 : 0,
           transition: 'opacity 0.15s ease'
         }}

@@ -1,0 +1,90 @@
+
+Goat.png
+size: 2092,1524
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: true
+  xy: 2, 290
+  size: 265, 950
+  orig: 265, 950
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 972, 343
+  size: 311, 837
+  orig: 311, 837
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 816
+  size: 1137, 703
+  orig: 1137, 703
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 2, 557
+  size: 257, 968
+  orig: 257, 968
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 2, 2
+  size: 286, 897
+  orig: 286, 897
+  offset: 0, 0
+  index: -1
+Face
+  rotate: false
+  xy: 1141, 656
+  size: 947, 863
+  orig: 947, 863
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 972, 725
+  size: 81, 89
+  orig: 81, 89
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: true
+  xy: 954, 12
+  size: 329, 444
+  orig: 329, 444
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 1400, 142
+  size: 284, 199
+  orig: 284, 199
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 1400, 51
+  size: 81, 89
+  orig: 81, 89
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: true
+  xy: 1811, 352
+  size: 302, 214
+  orig: 302, 214
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 1686, 66
+  size: 275, 166
+  orig: 275, 166
+  offset: 0, 0
+  index: -1

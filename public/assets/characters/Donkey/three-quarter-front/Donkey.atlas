@@ -1,0 +1,90 @@
+
+Donkey.png
+size: 2584,1152
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: false
+  xy: 1557, 364
+  size: 290, 783
+  orig: 290, 783
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 1734, 13
+  size: 339, 581
+  orig: 339, 581
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 15
+  size: 947, 1132
+  orig: 947, 1132
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 951, 2
+  size: 256, 781
+  orig: 256, 781
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: false
+  xy: 2125, 365
+  size: 256, 782
+  orig: 256, 782
+  offset: 0, 0
+  index: -1
+Face
+  rotate: false
+  xy: 951, 260
+  size: 604, 887
+  orig: 604, 887
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 1557, 272
+  size: 66, 90
+  orig: 66, 90
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: false
+  xy: 2383, 563
+  size: 199, 204
+  orig: 199, 204
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: true
+  xy: 2317, 91
+  size: 272, 210
+  orig: 272, 210
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: true
+  xy: 2317, 23
+  size: 66, 90
+  orig: 66, 90
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 1849, 354
+  size: 274, 793
+  orig: 274, 793
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 2383, 769
+  size: 378, 174
+  orig: 378, 174
+  offset: 0, 0
+  index: -1

@@ -409,29 +409,179 @@ export const AUTODRAFT_POSES = [
   { pose: 'side', label: 'SIDE' }
 ];
 
-export function getAutodraftAnimationThumbnail(animName, pose = 'front') {
-  if (!animName) return 'https://assets.autodraft.kr/canvas-animations/thumbnails/Idle.gif';
-  const raw = typeof animName === 'string' ? animName : (animName.id || animName.name || 'Idle');
+// Exact 40 verified front-angle animations from V10/animations/front.json
+export const AUTODRAFT_FRONT_ANIMATIONS = [
+  'Idle',
+  'Walk',
+  'Talking',
+  'Lipsing_Loop',
+  'Lipsing_Loop_No_Movement',
+  'Angry_Lipsing',
+  'Angry_Lipsing_Loop',
+  'Angry_Lipsing_Loop_No_Movement',
+  'Angry_Lipsing_No_Movement',
+  'Angry_Lipsing_With_Hand',
+  'Angry_Lipsing_Expression',
+  'Sad_Lipsing_Loop',
+  'Sad_Lipsing_Loop_No_Movement',
+  'Sad_Lipsing_Loop_Expression',
+  'Idle_Angry',
+  'Idle_Angry_No_Movement',
+  'Idle_Happy',
+  'Idle_Happy_No_Movement',
+  'Idle_Sad_No_Movement',
+  'Idle_EB',
+  'Idle_EB_Part',
+  'Claping',
+  'Claping_Hand_Part',
+  'Crossed_Arms',
+  'Crossed_Arms_Hand_Part',
+  'Namaskar',
+  'Namaskar_Hand_Part',
+  'Sitting_On_Bench',
+  'Sitting_On_Bench_Leg_Part',
+  'Talking_On_Mobile',
+  'Talking_On_Mobile_Hand_Part',
+  'Talking_Hand_Part',
+  'Talking_Expression_Part',
+  'Walk_Hand_Part',
+  'Walk_Leg_Part',
+  'Car_Drive',
+  'Car_Drive_Left',
+  'Car_Drive_Right',
+  'Bike_Drive',
+  'Eyeblink'
+];
 
-  // 1. Direct hit in verified 394 thumbnail dictionary
-  if (AUTODRAFT_ANIMATION_THUMBNAILS && AUTODRAFT_ANIMATION_THUMBNAILS[raw]) {
-    if (pose === 'side' && ['Walk', 'Idle', 'Walk_Hand_Part', 'Walk_Leg_Part'].includes(raw)) {
-      return `https://assets.autodraft.kr/canvas-animations/thumbnails/side/${raw}.gif`;
+const FRONT_ANIM_SET = new Set(AUTODRAFT_FRONT_ANIMATIONS);
+
+const FRONT_THUMBNAIL_KEYS = new Set([
+  ...AUTODRAFT_FRONT_ANIMATIONS,
+  'Dance2',
+  'Fear'
+]);
+
+const BACK_THUMBNAIL_KEYS = new Set([
+  'Bye_Bye', 'Cheering', 'Claping', 'Crossed_Arms', 'Depressed', 'Doubt',
+  'Fall_Down_Front', 'Fear', 'Hammering', 'Hands_on_hips', 'Heavy_Breathing',
+  'Idea', 'Idle', 'Jump', 'Kicking_Ball', 'Laugh', 'Lipsing_With_Hand',
+  'Look_Behind', 'Look_Behind_Talk', 'Look_Down', 'Look_Up', 'Lookaround',
+  'Namaskar', 'Remembering_Flashback', 'Run', 'Salute', 'Salute2',
+  'Scratching_Head', 'Shocked', 'Sitting', 'Sitting_On_Floor', 'Sitting_On_Knees',
+  'Sleeping_On_Back', 'Sleeping_On_Stomach', 'Talk_Lean', 'Talk_With_Pointing',
+  'Walk', 'Yelling', 'Carrying_Bori_Put_Down', 'Carrying_Bori_on_Back',
+  'Carrying_Bori_on_Back_Walk', 'Coughing', 'Cooking', 'Talking', 'Namaskar_Loop'
+]);
+
+const SIDE_THUMBNAIL_KEYS = new Set([
+  'Eyeblink', 'Idle', 'Idle_Angry', 'Idle_EB', 'Idle_Happy',
+  'Lipsing_Loop_No_Movement', 'Sitting', 'Walk', 'Talking'
+]);
+
+export function mapAnimationToFrontPose(animInput) {
+  const raw = typeof animInput === 'string'
+    ? animInput
+    : (animInput?.id || animInput?.name || 'Idle');
+  if (!raw || FRONT_ANIM_SET.has(raw)) return raw || 'Idle';
+  const low = raw.toLowerCase();
+  if (low.includes('walk')) return 'Walk';
+  if (low.includes('angry') && (low.includes('talk') || low.includes('lips'))) return 'Angry_Lipsing_Loop';
+  if (low.includes('angry')) return 'Idle_Angry';
+  if (low.includes('sad') && (low.includes('talk') || low.includes('lips'))) return 'Sad_Lipsing_Loop';
+  if (low.includes('sad') || low.includes('cry') || low.includes('depress')) return 'Idle_Sad_No_Movement';
+  if (low.includes('happy') || low.includes('laugh') || low.includes('cheer')) return 'Idle_Happy';
+  if (low.includes('clap')) return 'Claping';
+  if (low.includes('namaskar')) return 'Namaskar';
+  if (low.includes('mobile') || low.includes('phone')) return 'Talking_On_Mobile';
+  if (low.includes('sit')) return 'Sitting_On_Bench';
+  if (low.includes('car')) return 'Car_Drive';
+  if (low.includes('bike')) return 'Bike_Drive';
+  if (low.includes('talk') || low.includes('lips') || low.includes('speak')) return 'Talking';
+  return 'Idle';
+}
+
+const PARTIAL_TO_FULL_BODY_ANIM = {
+  Lipsing_With_Hand_Part: 'Lipsing_With_Hand',
+  Raised_Index_Finger2_Hand_Part: 'Raised_Index_Finger',
+  Sitting_Crossed_Hand_Part: 'Sitting_Crossed_Hand',
+  Using_Sword_Both_Hand_Part: 'Using_Sword_Both_Hand',
+  Using_Sword_One_R_Hand_Part: 'Using_Sword_One_Hand',
+  Amazed_Hand_Part: 'Shocked',
+  Talking2_Hand_Part: 'Talking',
+  Wake_Up_Yawn_Face_Expression: 'Yawn',
+  Wake_Up_Yawn_Hand_Part: 'Yawn',
+  Dance_Leg_Part: 'Dance_Part',
+};
+
+const PARTIAL_SUFFIX_RE = /(_Face_Expression|_Expression_Part|_Expression|_Face_Part|_L_Hand_Part|_R_Hand_Part|_Hand_Part|_Hand_part|_Leg_Part|_Part)\d*$/;
+
+export function getFullBodyAnimationKey(animName) {
+  if (!animName) return 'Idle';
+  const raw = typeof animName === 'string' ? animName : (animName.id || animName.name || 'Idle');
+  if (PARTIAL_TO_FULL_BODY_ANIM[raw]) {
+    return PARTIAL_TO_FULL_BODY_ANIM[raw];
+  }
+  if (PARTIAL_SUFFIX_RE.test(raw)) {
+    const stripped = raw.replace(PARTIAL_SUFFIX_RE, '');
+    if (AUTODRAFT_ANIMATION_THUMBNAILS && AUTODRAFT_ANIMATION_THUMBNAILS[stripped]) {
+      return stripped;
     }
-    return AUTODRAFT_ANIMATION_THUMBNAILS[raw];
+    return stripped || 'Idle';
+  }
+  return raw;
+}
+
+export function getAutodraftAnimationThumbnail(animName, pose = 'front-side', fullBodyOnly = false) {
+  if (!animName) return '/assets/animations/thumbnails/Idle.gif';
+  const raw = typeof animName === 'string' ? animName : (animName.id || animName.name || 'Idle');
+  const key = fullBodyOnly ? getFullBodyAnimationKey(raw) : raw;
+  const isDetachedThumbUrl = (url) => typeof url === 'string' && /\/(hand_part|leg_part|expressions)\//.test(url);
+
+  // 0. Pose-specific local/CDN GIF folders when available for the requested angle
+  if (pose === 'front' && (FRONT_THUMBNAIL_KEYS.has(key) || FRONT_THUMBNAIL_KEYS.has(raw))) {
+    const frontKey = FRONT_THUMBNAIL_KEYS.has(key) ? key : getFullBodyAnimationKey(raw);
+    if (!fullBodyOnly || FRONT_THUMBNAIL_KEYS.has(frontKey)) {
+      return `/assets/animations/thumbnails/front/${fullBodyOnly ? frontKey : raw}.gif`;
+    }
+  }
+  if (pose === 'back' && BACK_THUMBNAIL_KEYS.has(key)) {
+    return `https://assets.autodraft.kr/canvas-animations/thumbnails/back/${key}.gif`;
+  }
+  if (pose === 'back-2' && key === 'Idle') {
+    return 'https://assets.autodraft.kr/canvas-animations/thumbnails/back-2/Idle.gif';
+  }
+  if (pose === 'side' && SIDE_THUMBNAIL_KEYS.has(key)) {
+    return `https://assets.autodraft.kr/canvas-animations/thumbnails/side/${key}.gif`;
+  }
+
+  // 1. Direct hit in verified 394 thumbnail dictionary (3/4 FRONT base)
+  if (AUTODRAFT_ANIMATION_THUMBNAILS && AUTODRAFT_ANIMATION_THUMBNAILS[key]) {
+    const hitUrl = AUTODRAFT_ANIMATION_THUMBNAILS[key];
+    if (!fullBodyOnly || !isDetachedThumbUrl(hitUrl)) {
+      return hitUrl;
+    }
+  }
+
+  // When fullBodyOnly is requested, never fall back to detached hand/leg/expression GIF folders
+  if (fullBodyOnly) {
+    if (PARTIAL_SUFFIX_RE.test(raw)) {
+      return (AUTODRAFT_ANIMATION_THUMBNAILS && AUTODRAFT_ANIMATION_THUMBNAILS.Idle)
+        || '/assets/animations/thumbnails/Idle.gif';
+    }
+    return `/assets/animations/thumbnails/${key}.gif`;
   }
 
   // 2. Intelligent Category Fallback Resolver
-  if (raw.endsWith('_Expression') || raw.endsWith('_Face_Part')) {
-    return `https://assets.autodraft.kr/canvas-animations/thumbnails/expressions/${raw}.gif`;
+  if (key.endsWith('_Expression') || key.endsWith('_Face_Part')) {
+    return `/assets/animations/thumbnails/expressions/${key}.gif`;
   }
-  if (raw.endsWith('_Hand_Part') || raw.endsWith('_Hand_part')) {
-    return `https://assets.autodraft.kr/canvas-animations/thumbnails/hand_part/${raw}.gif`;
+  if (key.endsWith('_Hand_Part') || key.endsWith('_Hand_part')) {
+    return `/assets/animations/thumbnails/hand_part/${key}.gif`;
   }
-  if (raw.endsWith('_Leg_Part')) {
-    return `https://assets.autodraft.kr/canvas-animations/thumbnails/leg_part/${raw}.gif`;
+  if (key.endsWith('_Leg_Part')) {
+    return `/assets/animations/thumbnails/leg_part/${key}.gif`;
   }
-  return `https://assets.autodraft.kr/canvas-animations/thumbnails/${raw}.gif`;
+  return `/assets/animations/thumbnails/${key}.gif`;
 }
 
 // Procedural Motion Type Classifier for Studio & Canvas Playback
@@ -471,7 +621,7 @@ export function getAnimationTrackType(animName) {
   if (key.endsWith('_Leg_Part')) {
     return 'leg_part';
   }
-  if (key.endsWith('_Expression') || key.endsWith('_Face_Part') || ['Noding_Yes_Face_Part', 'Eating_with_Hand_Face_Part', 'Giggle_Face_Part'].includes(key)) {
+  if (key.endsWith('_Expression') || key.endsWith('_Face_Part') || key.endsWith('_Expression_Part') || ['Noding_Yes_Face_Part', 'Eating_with_Hand_Face_Part', 'Giggle_Face_Part'].includes(key)) {
     return 'expression';
   }
   return 'full_body';

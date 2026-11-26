@@ -19,12 +19,14 @@ import CharacterPreview from '../components/studio/CharacterPreview';
 import AnimationPlayer from '../components/studio/AnimationPlayer';
 import StudioTimeline from '../components/studio/StudioTimeline';
 import { getCharacterAnimations } from '../data/animationSystem';
+import { AUTODRAFT_FRONT_ANIMATIONS, mapAnimationToFrontPose } from '../data/autodraftAnimations';
 import EditorHeader from '../components/editor/EditorHeader';
 import EditorLeftDock from '../components/editor/EditorLeftDock';
 import EditorDrawer from '../components/editor/EditorDrawer';
 import EditorInspector from '../components/editor/EditorInspector';
 import ExportModal from '../components/editor/ExportModal';
 import CinemaStudio from '../components/cinema/CinemaStudio';
+import { speakDialogue, stopDialogue } from '../utils/audioEngine';
 
 const defaultChar = CHARACTERS_DATA.find(c => c.id === 'deepak') || CHARACTERS_DATA[0];
 const defaultAnim = BUILTIN_ANIMATIONS.find(a => a.id === 'Walking') || BUILTIN_ANIMATIONS[0];
@@ -36,8 +38,12 @@ import {
   CAMERA_SHOT_PRESETS,
   CAMERA_ANGLE_PRESETS,
   createDefaultMotionPath,
-  buildMotionPathPreset
+  buildMotionPathPreset,
+  hasDedicatedFrontRig,
+  resolveSupportedPose
 } from '../utils/sceneAnimationMath';
+
+const FRONT_ANIMATION_SET = new Set(AUTODRAFT_FRONT_ANIMATIONS);
 
 // AutoDraft CinePrompt official 5-step pipeline
 const CINEPROMPT_STEPS = ["Prompt", "Script", "Characters", "Storyboard", "Video"];
@@ -62,8 +68,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Low Angle", 
         prompt: "Deepak approaches the ancient console as it begins to beep rhythmically with a golden glow along the river bank.", 
         dialogue: "Deepak: 'The river has been whispering this ancient frequency for centuries...'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp",
+        img: "/assets/backgrounds/CM2000335/templates/1.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/1.webp",
         mediaMode: "image", // 'image' or 'video'
         resolution: "480",
         videoStatus: "pending", // 'pending', 'generating', 'ready'
@@ -77,8 +83,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Eye Level", 
         prompt: "Close up of the terminal showing a pulsing harmonic waveform reflecting on the calm village stream.", 
         dialogue: "Voiceover: 'A mysterious harmonic pattern illuminated the sacred valley.'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp",
+        img: "/assets/backgrounds/CM2000335/templates/2.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/2.webp",
         mediaMode: "image",
         resolution: "480",
         videoStatus: "pending",
@@ -92,8 +98,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "High Angle", 
         prompt: "Warm sunlight washes over the village river as gentle mist rises above the hills.", 
         dialogue: "Deepak: 'I must follow where the current leads before sundown.'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp",
+        img: "/assets/backgrounds/CM2000335/templates/3.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/3.webp",
         mediaMode: "image",
         resolution: "720",
         videoStatus: "ready",
@@ -113,8 +119,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Over-the-shoulder", 
         prompt: "The young traveler straps on his satchel and gazes towards the winding sacred river.", 
         dialogue: "Deepak: 'Every stone in this path was laid by our ancestors.'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp",
+        img: "/assets/backgrounds/CM2000335/templates/4.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/4.webp",
         mediaMode: "image",
         resolution: "480",
         videoStatus: "pending",
@@ -128,8 +134,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Dutch Angle", 
         prompt: "Golden birds take flight across the emerald valley as morning bells chime in the distance.", 
         dialogue: "Voiceover: 'Nature herself seemed to awaken to the forgotten melody.'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp",
+        img: "/assets/backgrounds/CM2000335/templates/5.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/5.webp",
         mediaMode: "image",
         resolution: "480",
         videoStatus: "pending",
@@ -143,8 +149,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Low Angle", 
         prompt: "A cozy thatched hut with woodsmoke gently rising into golden clouds at dusk.", 
         dialogue: "Elder Mohan: 'You carry the light that the village has awaited for thirty years.'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp",
+        img: "/assets/backgrounds/CM2000335/templates/6.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/6.webp",
         mediaMode: "image",
         resolution: "480",
         videoStatus: "pending",
@@ -164,8 +170,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Eye Level", 
         prompt: "The mystical talisman unlocks, illuminating the village square with warm festive lanterns.", 
         dialogue: "Deepak: 'The beacon is restored!'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp",
+        img: "/assets/backgrounds/CM2000335/templates/7.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/7.webp",
         mediaMode: "image",
         resolution: "720",
         videoStatus: "ready",
@@ -179,8 +185,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "Low Angle", 
         prompt: "Villagers gather around the ancient sacred banyan tree as celebratory tunes echo.", 
         dialogue: "Villagers: 'Hail the song of the river!'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp",
+        img: "/assets/backgrounds/CM2000335/templates/8.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/8.webp",
         mediaMode: "image",
         resolution: "480",
         videoStatus: "pending",
@@ -194,8 +200,8 @@ const INITIAL_STORYBOARD_CHAPTERS = [
         angle: "High Angle", 
         prompt: "Sunset fades into starlight over the tranquil Indian countryside.", 
         dialogue: "Voiceover: 'And so, the harmony of the river valley returned to peaceful eternity.'",
-        img: "https://assets.autodraft.in/custom-models/CM2000335/templates/9.webp",
-        videoUrl: "https://assets.autodraft.in/custom-models/CM2000335/templates/9.webp",
+        img: "/assets/backgrounds/CM2000335/templates/9.webp",
+        videoUrl: "/assets/backgrounds/CM2000335/templates/9.webp",
         mediaMode: "image",
         resolution: "1080",
         videoStatus: "ready",
@@ -213,7 +219,7 @@ const STORY_CHARACTERS = [
     desc: "A courageous young villager and traveler guided by ancient riverside traditions.",
     voice: "Rohan (Warm & Narrative)",
     consistency: 0.92,
-    img: "https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp"
+    img: "/assets/backgrounds/CM2000335/templates/1.webp"
   },
   {
     id: "char-elara",
@@ -222,7 +228,7 @@ const STORY_CHARACTERS = [
     desc: "A clever scholar who deciphers the lost harmonic acoustic scripts of the valley.",
     voice: "Aditi (Expressive & Scholarly)",
     consistency: 0.88,
-    img: "https://assets.autodraft.in/custom-models/CM2000348/templates/1.webp"
+    img: "/assets/backgrounds/CM2000348/templates/1.webp"
   },
   {
     id: "char-mohan",
@@ -231,7 +237,7 @@ const STORY_CHARACTERS = [
     desc: "The wise keeper of ancient folk songs and storyteller of the river's golden origin.",
     voice: "Kabir (Deep & Resonant)",
     consistency: 0.95,
-    img: "https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp"
+    img: "/assets/backgrounds/CM2000335/templates/6.webp"
   }
 ];
 
@@ -249,7 +255,7 @@ function createStageActor(char, opts = {}) {
       motionType: 'idle',
       durationSec: 2.5
     },
-    angle: opts.angle || 'side',
+    angle: opts.angle || 'front-side',
     scale: opts.scale ?? 250,
     x: opts.x ?? 50,
     y: opts.y ?? 12,
@@ -321,7 +327,9 @@ export default function StudioPage() {
         const p = JSON.parse(saved);
         if (p?.title) return p.title;
       }
-    } catch (e) {}
+    } catch {
+      // Fall back to default title if localStorage is unavailable or corrupt
+    }
     return (searchParams.get('mode') === 'timeline' || !searchParams.get('mode')) 
       ? "My Animation Project" 
       : "The Sacred River Legend: Awakening of the Chime";
@@ -380,6 +388,9 @@ export default function StudioPage() {
     initialChar ? [createStageActor(initialChar, { animation: initialAnim || undefined })] : []
   );
   const [activeActorId, setActiveActorId] = useState(() => null);
+  // 'actor' | 'background' | 'camera' | null — controls which inspector section is highlighted
+  const [activeLayerType, setActiveLayerType] = useState('actor');
+  const [assetTabRequest, setAssetTabRequest] = useState(null);
   // Ensure activeActorId tracks first actor if null and stageActors non-empty
   const activeActor = useMemo(
     () => stageActors.find(a => a.uid === activeActorId) || stageActors[0] || null,
@@ -398,7 +409,7 @@ export default function StudioPage() {
   const actorDropShadow = activeActor?.dropShadow ?? true;
   const playbackSpeed = activeActor?.playbackSpeed ?? 1.0;
   const isLooping = activeActor?.isLooping ?? true;
-  const studioCharAngle = activeActor?.angle || 'side';
+  const studioCharAngle = resolveSupportedPose(activeActor?.character, activeActor?.angle || 'front-side');
 
   const [charAction, setCharAction] = useState(initialAnim?.name || 'Idle');
   const [isDraggingChar, setIsDraggingChar] = useState(false);
@@ -426,7 +437,7 @@ export default function StudioPage() {
   const [currentBg, setCurrentBg] = useState(
     searchParams.get('bg') ||
     (searchParams.get('generation') === '20466082'
-      ? 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp'
+      ? '/assets/backgrounds/CM2000335/templates/2.webp'
       : 'transparent')
   );
   const [bgOpacity, setBgOpacity] = useState(100);
@@ -438,10 +449,50 @@ export default function StudioPage() {
   const [snapToGrid, setSnapToGrid] = useState(false);
   const [audioVolume, setAudioVolume] = useState(80);
   const [isAudioMuted, setIsAudioMuted] = useState(false);
+  const lastAudioVolumeRef = useRef(80);
+
+  const handleAudioVolumeChange = useCallback((nextVol) => {
+    const clamped = Math.max(0, Math.min(100, Number(nextVol) || 0));
+    if (clamped > 0) {
+      lastAudioVolumeRef.current = clamped;
+      setAudioVolume(clamped);
+      setIsAudioMuted(false);
+    } else {
+      setAudioVolume(0);
+      setIsAudioMuted(true);
+    }
+  }, []);
+
+  const handleToggleAudioMute = useCallback(() => {
+    const currentlyMuted = isAudioMuted || audioVolume <= 0;
+    if (currentlyMuted) {
+      const restored = lastAudioVolumeRef.current > 0 ? lastAudioVolumeRef.current : 80;
+      setAudioVolume(restored);
+      setIsAudioMuted(false);
+    } else {
+      if (audioVolume > 0) {
+        lastAudioVolumeRef.current = audioVolume;
+      }
+      setIsAudioMuted(true);
+    }
+  }, [audioVolume, isAudioMuted]);
 
   // Scene Camera Framing & Camera Angle State (Frame A -> Frame B + Shot Angles)
   const [cameraState, setCameraState] = useState(() => ({ ...DEFAULT_CAMERA_STATE }));
   const [isPathMode, setIsPathMode] = useState(false);
+
+  const handleResetBg = useCallback(() => {
+    setBgFit('cover');
+    setBgOpacity(100);
+    setBgBlur(0);
+    setLayerVisibility(prev => ({ ...prev, bg: true }));
+    showToast('Reset background fit to Fill Frame (100% opacity, 0px blur)', 'info');
+  }, [showToast]);
+
+  const openBackdropsDrawer = useCallback(() => {
+    setAssetTabRequest({ tab: 'backgrounds', nonce: Date.now() });
+    setActiveDockPanel('assets');
+  }, []);
 
   // Multi-Prop Stage Layer
   const [stageProps, setStageProps] = useState(() =>
@@ -483,7 +534,28 @@ export default function StudioPage() {
   const setActorDropShadow = (v) => updateActiveActor({ dropShadow: v });
   const setPlaybackSpeed = (v) => updateActiveActor({ playbackSpeed: v });
   const setIsLooping = (v) => updateActiveActor(a => ({ isLooping: typeof v === 'function' ? v(a.isLooping) : v }));
-  const setStudioCharAngle = (v) => updateActiveActor({ angle: v });
+  const setStudioCharAngle = (nextAngle) => {
+    updateActiveActor((act) => {
+      const supportedPose = resolveSupportedPose(act.character, nextAngle);
+      let nextAnim = act.animation;
+      if (supportedPose === 'front' && hasDedicatedFrontRig(act.character)) {
+        const currKey = typeof act.animation === 'string'
+          ? act.animation
+          : (act.animation?.id || act.animation?.name || 'Idle');
+        if (!FRONT_ANIMATION_SET.has(currKey)) {
+          const mappedKey = mapAnimationToFrontPose(currKey);
+          nextAnim = {
+            id: mappedKey,
+            name: mappedKey.replace(/_/g, ' '),
+            category: 'Daily Life & Gestures',
+            durationSec: 2.5
+          };
+          setCharAction(mappedKey.replace(/_/g, ' '));
+        }
+      }
+      return { angle: supportedPose, animation: nextAnim };
+    });
+  };
 
   const updatePropByUid = useCallback((uid, patchOrFn) => {
     if (!uid) return;
@@ -529,7 +601,7 @@ export default function StudioPage() {
     setStageActors(actors);
     setActiveActorId(actor1.uid);
     setCharAction(demoAnim1.name);
-    setCurrentBg('https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp');
+    setCurrentBg('/assets/backgrounds/CM2000335/templates/1.webp');
     setIsTimelinePlaying(true);
     showToast('Multi-character demo scene loaded onto canvas', 'success');
   };
@@ -571,9 +643,376 @@ export default function StudioPage() {
     }
   }, [searchParams]);
 
-  // Voiceover TTS
-  const [voiceText, setVoiceText] = useState('Long ago, deep in the sacred river valley, lived a brave young villager named Deepak...');
-  const [voiceVoice, setVoiceVoice] = useState('Rohan');
+  // Voiceover TTS & Multi-Clip Dialogue Audio Track State
+  const initialVoiceText =
+    searchParams.get('voiceText') ||
+    'Long ago, deep in the sacred river valley, lived a brave young villager named Deepak...';
+  const initialVoiceVoice = searchParams.get('voiceVoice') || 'Rohan';
+  const [voiceText, setVoiceText] = useState(initialVoiceText);
+  const [voiceVoice, setVoiceVoice] = useState(initialVoiceVoice);
+  const [audioTrack, setAudioTrack] = useState(null);
+  const [audioClips, setAudioClips] = useState(() => [
+    {
+      id: 'clip-voiceover-1',
+      kind: 'tts',
+      title: `Voiceover (${initialVoiceVoice})`,
+      text: initialVoiceText,
+      voiceId: initialVoiceVoice,
+      url: null,
+      startTime: 0.4,
+      duration: 3.7,
+      trimStart: 0,
+      sourceDuration: 4.2,
+      gain: 100,
+      muted: false
+    }
+  ]);
+  const [audioSyncEnabled, setAudioSyncEnabled] = useState(true);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const [playingAudioClipId, setPlayingAudioClipId] = useState(null);
+  const audioElRef = useRef(null);
+  const prevTimelinePlayingRef = useRef(false);
+  const prevTimelineTimeRef = useRef(0);
+  const triggeredClipsRef = useRef(new Set());
+
+  // Resizable & Collapsible Bottom Timeline/Tracks Panel State
+  const [timelineHeight, setTimelineHeight] = useState(() => (typeof window !== 'undefined' && window.innerWidth <= 640 ? 172 : 215));
+  const [isTimelineCollapsed, setIsTimelineCollapsed] = useState(false);
+  const [isResizingTimeline, setIsResizingTimeline] = useState(false);
+  const timelineResizeStartRef = useRef({ mouseY: 0, initialHeight: 215 });
+
+  useEffect(() => {
+    if (!isResizingTimeline) return undefined;
+    const handlePointerMove = (e) => {
+      const dy = timelineResizeStartRef.current.mouseY - e.clientY;
+      const maxH = typeof window !== 'undefined' ? Math.max(240, Math.round(window.innerHeight * 0.62)) : 460;
+      const nextH = Math.max(92, Math.min(maxH, timelineResizeStartRef.current.initialHeight + dy));
+      setTimelineHeight(Math.round(nextH));
+      if (isTimelineCollapsed && dy > 16) {
+        setIsTimelineCollapsed(false);
+      }
+    };
+    const handlePointerUp = () => setIsResizingTimeline(false);
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
+    };
+  }, [isResizingTimeline, isTimelineCollapsed]);
+
+  const stopAllStudioAudio = useCallback(() => {
+    stopDialogue();
+    if (audioElRef.current) {
+      try {
+        audioElRef.current.pause();
+      } catch {
+        // Ignore pause error
+      }
+    }
+    setIsAudioPlaying(false);
+    setPlayingAudioClipId(null);
+  }, []);
+
+  const playSingleClip = useCallback((clip, seekOffsetSec = 0) => {
+    if (!clip) return;
+    if (isAudioMuted || audioVolume <= 0 || clip.muted || (clip.gain ?? 100) <= 0) {
+      stopAllStudioAudio();
+      return;
+    }
+
+    const effectiveVol = Math.max(0, Math.min(1, (audioVolume / 100) * ((clip.gain ?? 100) / 100)));
+    if ((clip.kind === 'upload' || clip.kind === 'sfx') && clip.url) {
+      if (!audioElRef.current || audioElRef.current.src !== clip.url) {
+        if (audioElRef.current) audioElRef.current.pause();
+        audioElRef.current = new window.Audio(clip.url);
+      }
+      const el = audioElRef.current;
+      el.volume = effectiveVol;
+      el.playbackRate = playbackSpeed || 1.0;
+      const trimOffset = Math.max(0, (clip.trimStart || 0) + Math.max(0, seekOffsetSec || 0));
+      el.currentTime = Number.isFinite(el.duration) ? Math.min(trimOffset, Math.max(0, el.duration - 0.05)) : trimOffset;
+      el.onended = () => {
+        setIsAudioPlaying(false);
+        setPlayingAudioClipId(null);
+      };
+      el.onerror = () => {
+        setIsAudioPlaying(false);
+        setPlayingAudioClipId(null);
+      };
+      el.play()
+        .then(() => {
+          setIsAudioPlaying(true);
+          setPlayingAudioClipId(clip.id);
+        })
+        .catch(() => {
+          setIsAudioPlaying(false);
+          setPlayingAudioClipId(null);
+        });
+      return;
+    }
+
+    const lineText = (clip.text ?? voiceText ?? '').trim();
+    if (lineText) {
+      speakDialogue({
+        text: lineText,
+        voiceId: clip.voiceId || voiceVoice,
+        volume: Math.round(effectiveVol * 100),
+        rate: playbackSpeed || 1.0,
+        onStart: () => {
+          setIsAudioPlaying(true);
+          setPlayingAudioClipId(clip.id);
+        },
+        onEnd: () => {
+          setIsAudioPlaying(false);
+          setPlayingAudioClipId(null);
+        }
+      });
+    }
+  }, [audioVolume, isAudioMuted, playbackSpeed, stopAllStudioAudio, voiceText, voiceVoice]);
+
+  const startStudioAudio = useCallback((fromTime = 0) => {
+    if (isAudioMuted || audioVolume <= 0) {
+      stopAllStudioAudio();
+      return;
+    }
+
+    // Prefer unmuted timeline clip overlapping `fromTime`, otherwise first unmuted clip or audioTrack/voiceText
+    const matchingClip =
+      audioClips.find((c) => !c.muted && fromTime >= c.startTime && fromTime <= c.startTime + c.duration) ||
+      audioClips.find((c) => !c.muted);
+
+    if (matchingClip) {
+      triggeredClipsRef.current.add(matchingClip.id);
+      playSingleClip(matchingClip, Math.max(0, fromTime - (matchingClip.startTime || 0)));
+      return;
+    }
+
+    if (audioTrack?.url) {
+      playSingleClip({
+        id: 'legacy-track',
+        kind: audioTrack.kind || 'upload',
+        url: audioTrack.url,
+        trimStart: 0,
+        gain: 100,
+        muted: false
+      }, fromTime);
+      return;
+    }
+
+    if (voiceText && voiceText.trim()) {
+      speakDialogue({
+        text: voiceText,
+        voiceId: voiceVoice,
+        volume: audioVolume,
+        rate: playbackSpeed || 1.0,
+        onStart: () => setIsAudioPlaying(true),
+        onEnd: () => setIsAudioPlaying(false)
+      });
+    }
+  }, [audioClips, audioTrack, audioVolume, isAudioMuted, playbackSpeed, playSingleClip, stopAllStudioAudio, voiceText, voiceVoice]);
+
+  const handleToggleAudioPlayback = useCallback((forceVoiceover = false, targetClip = null) => {
+    if (isAudioMuted || audioVolume <= 0) {
+      showToast('Audio is muted — click Unmute or adjust volume slider', 'warning');
+      return;
+    }
+    if (targetClip) {
+      if (isAudioPlaying && playingAudioClipId === targetClip.id) {
+        stopAllStudioAudio();
+        return;
+      }
+      if (targetClip.muted || (targetClip.gain ?? 100) <= 0) {
+        showToast(`Clip "${targetClip.title}" is muted`, 'warning');
+        return;
+      }
+      playSingleClip(targetClip, 0);
+      return;
+    }
+    if (isAudioPlaying) {
+      stopAllStudioAudio();
+      return;
+    }
+    if (forceVoiceover === true) {
+      speakDialogue({
+        text: voiceText,
+        voiceId: voiceVoice,
+        volume: audioVolume,
+        rate: playbackSpeed || 1.0,
+        onStart: () => setIsAudioPlaying(true),
+        onEnd: () => setIsAudioPlaying(false)
+      });
+      return;
+    }
+    startStudioAudio(timelineCurrentTime);
+  }, [audioVolume, isAudioMuted, isAudioPlaying, playbackSpeed, playSingleClip, playingAudioClipId, showToast, startStudioAudio, stopAllStudioAudio, timelineCurrentTime, voiceText, voiceVoice]);
+
+  // Multi-Clip Audio CRUD Handlers synced cleanly with timeline & EditorDrawer
+  const handleAddAudioClip = useCallback((clipInput) => {
+    const newClip = {
+      id: `clip-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      kind: clipInput.kind || 'tts',
+      title: clipInput.title || 'Audio Clip',
+      text: clipInput.text || '',
+      voiceId: clipInput.voiceId || voiceVoice,
+      url: clipInput.url || null,
+      startTime: Number(clipInput.startTime ?? 0),
+      duration: Math.max(0.3, Number(clipInput.duration ?? 2.5)),
+      trimStart: Math.max(0, Number(clipInput.trimStart ?? 0)),
+      sourceDuration: Number(clipInput.sourceDuration ?? clipInput.duration ?? 3.0),
+      gain: Number(clipInput.gain ?? 100),
+      muted: Boolean(clipInput.muted)
+    };
+    setAudioClips(prev => [...prev, newClip]);
+    if (newClip.kind !== 'tts' && newClip.url) {
+      setAudioTrack({ title: newClip.title, url: newClip.url, kind: newClip.kind, duration: newClip.duration });
+    }
+    triggeredClipsRef.current.clear();
+    showToast(`Added "${newClip.title}" to Dialogue Audio track`, 'success');
+  }, [showToast, voiceVoice]);
+
+  const handleUpdateAudioClip = useCallback((clipId, patch) => {
+    setAudioClips(prev => prev.map((c) => {
+      if (c.id !== clipId) return c;
+      const updated = { ...c, ...patch };
+      if (updated.id === 'clip-voiceover-1' && updated.kind === 'tts') {
+        if (typeof updated.text === 'string') setVoiceText(updated.text);
+        if (updated.voiceId) setVoiceVoice(updated.voiceId);
+      }
+      if (updated.id === playingAudioClipId && audioElRef.current) {
+        const effVol = (isAudioMuted || updated.muted)
+          ? 0
+          : Math.max(0, Math.min(1, (audioVolume / 100) * ((updated.gain ?? 100) / 100)));
+        audioElRef.current.volume = effVol;
+      }
+      return updated;
+    }));
+    triggeredClipsRef.current.clear();
+  }, [audioVolume, isAudioMuted, playingAudioClipId]);
+
+  const handleDuplicateAudioClip = useCallback((clipId) => {
+    setAudioClips(prev => {
+      const src = prev.find(c => c.id === clipId);
+      if (!src) return prev;
+      const nextStart = src.startTime + src.duration + 0.15 <= 4.7
+        ? Number((src.startTime + src.duration + 0.15).toFixed(2))
+        : Math.max(0, Number((src.startTime - 0.3).toFixed(2)));
+      const maxDur = Math.max(0.3, Number((5.0 - nextStart).toFixed(2)));
+      const copy = {
+        ...src,
+        id: `clip-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        title: `${src.title} (Copy)`,
+        startTime: nextStart,
+        duration: Math.min(src.duration, maxDur)
+      };
+      return [...prev, copy];
+    });
+    showToast('Duplicated Dialogue Audio clip', 'success');
+  }, [showToast]);
+
+  const handleDeleteAudioClip = useCallback((clipId) => {
+    if (playingAudioClipId === clipId) {
+      stopAllStudioAudio();
+    }
+    setAudioClips(prev => {
+      const remaining = prev.filter(c => c.id !== clipId);
+      const removed = prev.find(c => c.id === clipId);
+      if (removed?.url && audioTrack?.url === removed.url) {
+        setAudioTrack(null);
+      }
+      return remaining;
+    });
+    triggeredClipsRef.current.delete(clipId);
+    showToast('Removed audio clip from Dialogue Audio track', 'info');
+  }, [audioTrack?.url, playingAudioClipId, showToast, stopAllStudioAudio]);
+
+  // Sync audio playback when Play / Pause Scene transitions & follow clip timing windows
+  useEffect(() => {
+    const wasPlaying = prevTimelinePlayingRef.current;
+    prevTimelinePlayingRef.current = isTimelinePlaying;
+    if (isTimelinePlaying && !wasPlaying) {
+      triggeredClipsRef.current.clear();
+      if (audioSyncEnabled && !isAudioMuted && audioVolume > 0) {
+        startStudioAudio(timelineCurrentTime);
+      }
+    } else if (!isTimelinePlaying && wasPlaying) {
+      triggeredClipsRef.current.clear();
+      stopAllStudioAudio();
+    }
+  }, [isTimelinePlaying, audioSyncEnabled, isAudioMuted, audioVolume, startStudioAudio, stopAllStudioAudio, timelineCurrentTime]);
+
+  // Trigger upcoming clips & stop expired clips as the playhead advances during playback
+  useEffect(() => {
+    const prevTime = prevTimelineTimeRef.current;
+    prevTimelineTimeRef.current = timelineCurrentTime;
+
+    if (!isTimelinePlaying) return;
+    // Reset triggers cleanly when timeline loops back to 0s
+    if (timelineCurrentTime < prevTime - 0.25) {
+      triggeredClipsRef.current.clear();
+      stopAllStudioAudio();
+    }
+    if (!audioSyncEnabled || isAudioMuted || audioVolume <= 0) return;
+
+    // Stop currently playing clip once playhead passes its trimmed end
+    if (isAudioPlaying && playingAudioClipId) {
+      const activeClip = audioClips.find(c => c.id === playingAudioClipId);
+      if (activeClip && (activeClip.muted || timelineCurrentTime > activeClip.startTime + activeClip.duration + 0.08)) {
+        stopAllStudioAudio();
+      }
+    }
+
+    // Trigger clip when playhead enters its start..end range
+    const entering = audioClips.find(
+      (c) =>
+        !c.muted &&
+        (c.gain ?? 100) > 0 &&
+        !triggeredClipsRef.current.has(c.id) &&
+        timelineCurrentTime >= c.startTime &&
+        timelineCurrentTime <= c.startTime + c.duration
+    );
+    if (entering && entering.id !== playingAudioClipId) {
+      triggeredClipsRef.current.add(entering.id);
+      playSingleClip(entering, Math.max(0, timelineCurrentTime - entering.startTime));
+    }
+  }, [audioClips, audioSyncEnabled, audioVolume, isAudioMuted, isAudioPlaying, isTimelinePlaying, playSingleClip, playingAudioClipId, stopAllStudioAudio, timelineCurrentTime]);
+
+  // Live volume, mute & playback speed sync for active <audio> and TTS
+  useEffect(() => {
+    if (isAudioMuted || audioVolume <= 0) {
+      stopAllStudioAudio();
+      return;
+    }
+    if (audioElRef.current) {
+      const activeClip = playingAudioClipId ? audioClips.find(c => c.id === playingAudioClipId) : null;
+      const gainFactor = activeClip ? ((activeClip.gain ?? 100) / 100) : 1;
+      audioElRef.current.volume = Math.max(0, Math.min(1, (audioVolume / 100) * gainFactor));
+      audioElRef.current.playbackRate = playbackSpeed || 1.0;
+    }
+  }, [audioClips, audioVolume, isAudioMuted, playbackSpeed, playingAudioClipId, stopAllStudioAudio]);
+
+  // Open audio-gen drawer if navigated via ?tab=audio-gen or ?panel=audio-gen
+  useEffect(() => {
+    const tabParam = searchParams.get('tab') || searchParams.get('panel');
+    if (tabParam === 'audio-gen' || tabParam === 'audio') {
+      setActiveDockPanel('audio-gen');
+    }
+    const vText = searchParams.get('voiceText');
+    const vVoice = searchParams.get('voiceVoice');
+    if (vText) {
+      setVoiceText(vText);
+      setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, text: vText } : c)));
+    }
+    if (vVoice) {
+      setVoiceVoice(vVoice);
+      setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, voiceId: vVoice, title: `Voiceover (${vVoice})` } : c)));
+    }
+  }, [searchParams]);
+
+  // Stop active audio on unmount
+  useEffect(() => () => stopAllStudioAudio(), [stopAllStudioAudio]);
 
   // Canvas Text Overlays state
   const [textOverlays, setTextOverlays] = useState([]);
@@ -828,6 +1267,7 @@ export default function StudioPage() {
     setStageProps(nextProps);
     setActivePropId(item.uid);
     setActiveTextId(null);
+    setActiveLayerType('actor');
     pushHistorySnapshot(undefined, undefined, nextProps);
     showToast(`Added "${prop.name}" onto Canvas (${nextProps.length} props)!`, 'success');
   };
@@ -931,8 +1371,9 @@ export default function StudioPage() {
   }, []);
 
   // Multi-actor selection handler: adds new actor to stage (default when stage has actors) or replaces active
-  const handleSelectCharacter = (char, mode = 'add') => {
+  const handleSelectCharacter = (char, mode = 'add', preferredPose = 'front-side') => {
     if (!char) return;
+    const initialPose = resolveSupportedPose(char, preferredPose);
     const charAnims = getCharacterAnimations(char);
     const idleAnim = charAnims.find(a => a.id?.toLowerCase() === 'idle' || a.name?.toLowerCase() === 'idle') || {
       id: 'Idle',
@@ -945,7 +1386,7 @@ export default function StudioPage() {
     if (mode === 'replace' && resolvedActiveActorId && stageActors.length > 0) {
       const next = stageActors.map(act =>
         act.uid === resolvedActiveActorId
-          ? { ...act, character: char, animation: idleAnim, angle: 'side' }
+          ? { ...act, character: char, animation: idleAnim, angle: initialPose }
           : act
       );
       setStageActors(next);
@@ -962,6 +1403,7 @@ export default function StudioPage() {
     const maxZ = Math.max(9, ...stageActors.map(a => a.zIndex || 10));
     const newActor = createStageActor(char, {
       animation: idleAnim,
+      angle: initialPose,
       x: slotX,
       zIndex: maxZ + 1
     });
@@ -970,6 +1412,7 @@ export default function StudioPage() {
     setActiveActorId(newActor.uid);
     setActivePropId(null);
     setActiveTextId(null);
+    setActiveLayerType('actor');
     setCharAction(idleAnim?.name || 'Idle');
     setIsCharSelectorOpen(false);
     setActiveTimelineTab('animation');
@@ -1007,7 +1450,7 @@ export default function StudioPage() {
     }
     const genParam = searchParams.get('generation');
     if (genParam === '20466082') {
-      setCurrentBg('https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp');
+      setCurrentBg('/assets/backgrounds/CM2000335/templates/2.webp');
       showToast('Loaded Generation #20466082 into Studio Canvas!', 'success');
     }
     const poseParam = searchParams.get('pose');
@@ -1223,8 +1666,8 @@ export default function StudioPage() {
       onMouseMove={handleCharMouseMove}
       onMouseUp={handleCharMouseUp}
       style={{
-        height: '100vh',
-        maxHeight: '100vh',
+        height: '100dvh',
+        maxHeight: '100dvh',
         width: '100vw',
         maxWidth: '100vw',
         backgroundColor: '#0B0C0E',
@@ -1289,7 +1732,7 @@ export default function StudioPage() {
         <div style={{
           display: 'flex',
           flex: 1,
-          height: 'calc(100vh - 56px)',
+          height: 'calc(100dvh - 56px)',
           minHeight: 0,
           overflow: 'hidden',
           position: 'relative',
@@ -1327,7 +1770,7 @@ export default function StudioPage() {
                 onOpenCharacterModal={() => setIsCharSelectorOpen(true)}
                 actors={stageActors}
                 activeActorId={resolvedActiveActorId}
-                onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); }}
+                onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); setActiveLayerType('actor'); }}
                 onRemoveActor={handleRemoveActor}
                 currentBg={currentBg}
                 onSelectBg={setCurrentBg}
@@ -1347,6 +1790,8 @@ export default function StudioPage() {
                 onBgBlurChange={setBgBlur}
                 bgFit={bgFit}
                 onBgFitChange={setBgFit}
+                onResetBg={handleResetBg}
+                assetTabRequest={assetTabRequest}
                 backgroundPresets={BACKGROUND_PRESETS}
                 currentProp={currentProp}
                 stageProps={stageProps}
@@ -1362,14 +1807,75 @@ export default function StudioPage() {
                 onGenerateImage={handleGenerateImage}
                 onGenerateVideo={handleGenerateVideo}
                 voiceText={voiceText}
-                onVoiceTextChange={setVoiceText}
+                onVoiceTextChange={(nextTxt) => {
+                  setVoiceText(nextTxt);
+                  setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, text: nextTxt } : c)));
+                }}
                 voiceVoice={voiceVoice}
-                onVoiceVoiceChange={setVoiceVoice}
+                onVoiceVoiceChange={(nextVoice) => {
+                  setVoiceVoice(nextVoice);
+                  setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, voiceId: nextVoice, title: `Voiceover (${nextVoice})` } : c)));
+                }}
                 onSynthesizeAudio={(text, voice) => {
                   if (text) setVoiceText(text);
                   if (voice) setVoiceVoice(voice);
-                  showToast(`Generated voiceover dialogue track with ${voice || voiceVoice}!`, 'success');
+                  setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1'
+                    ? { ...c, text: text || c.text, voiceId: voice || c.voiceId, title: `Voiceover (${voice || c.voiceId})` }
+                    : c)));
+                  showToast(`Synced voiceover dialogue track (${voice || voiceVoice})`, 'success');
                 }}
+                audioTrack={audioTrack}
+                onSelectAudioTrack={(track) => {
+                  stopAllStudioAudio();
+                  setAudioTrack(track);
+                  const clipId = `clip-track-${Date.now()}`;
+                  const trackDur = Math.max(0.4, Math.min(5.0, Number(track?.duration || 3.0)));
+                  setAudioClips(prev => {
+                    const filtered = prev.filter(c => c.id === 'clip-voiceover-1');
+                    return [...filtered, {
+                      id: clipId,
+                      kind: track.kind || 'upload',
+                      title: track.title,
+                      url: track.url,
+                      startTime: 0.2,
+                      duration: Math.min(4.8, trackDur),
+                      trimStart: 0,
+                      sourceDuration: trackDur,
+                      gain: 100,
+                      muted: false
+                    }];
+                  });
+                  showToast(`Attached audio track "${track.title}" to timeline`, 'success');
+                  if (!isAudioMuted && audioVolume > 0 && track?.url) {
+                    const preview = new window.Audio(track.url);
+                    audioElRef.current = preview;
+                    preview.volume = Math.max(0, Math.min(1, audioVolume / 100));
+                    preview.onended = () => {
+                      setIsAudioPlaying(false);
+                      setPlayingAudioClipId(null);
+                    };
+                    preview.play()
+                      .then(() => {
+                        setIsAudioPlaying(true);
+                        setPlayingAudioClipId(clipId);
+                      })
+                      .catch(() => setIsAudioPlaying(false));
+                  }
+                }}
+                onClearAudioTrack={() => {
+                  stopAllStudioAudio();
+                  setAudioTrack(null);
+                  setAudioClips(prev => prev.filter(c => c.kind === 'tts'));
+                  showToast('Reverted audio track to Voiceover TTS', 'info');
+                }}
+                isAudioPlaying={isAudioPlaying}
+                onToggleAudioPlay={handleToggleAudioPlayback}
+                audioSyncEnabled={audioSyncEnabled}
+                onToggleAudioSync={() => setAudioSyncEnabled(s => !s)}
+                audioVolume={audioVolume}
+                onAudioVolumeChange={handleAudioVolumeChange}
+                isAudioMuted={isAudioMuted || audioVolume <= 0}
+                onToggleAudioMute={handleToggleAudioMute}
                 onAddTextOverlay={handleAddTextOverlay}
                 textOverlays={textOverlays}
                 onRemoveTextOverlay={handleRemoveTextOverlay}
@@ -1411,7 +1917,7 @@ export default function StudioPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '12px',
+              padding: 0,
               overflow: 'hidden',
               boxSizing: 'border-box'
             }}>
@@ -1421,16 +1927,16 @@ export default function StudioPage() {
                 selectedAngle={studioCharAngle}
                 actors={stageActors}
                 activeActorId={resolvedActiveActorId}
-                onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); }}
+                onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); setActiveLayerType('actor'); }}
                 onUpdateActor={updateActorByUid}
                 onDuplicateActor={handleDuplicateActor}
                 onRemoveActor={handleRemoveActor}
                 propsList={stageProps}
                 activePropId={activePropId}
-                onSelectProp={(uid) => { setActivePropId(uid); setActiveTextId(null); }}
+                onSelectProp={(uid) => { setActivePropId(uid); setActiveTextId(null); setActiveLayerType('actor'); }}
                 onUpdateProp={updatePropByUid}
                 activeTextId={activeTextId}
-                onSelectText={(id) => { setActiveTextId(id); setActivePropId(null); }}
+                onSelectText={(id) => { setActiveTextId(id); setActivePropId(null); setActiveLayerType('actor'); }}
                 onUpdateTextOverlay={handleUpdateTextOverlay}
                 currentBg={currentBg}
                 onSelectBg={setCurrentBg}
@@ -1480,8 +1986,12 @@ export default function StudioPage() {
                 onClearStage={handleClearStage}
                 onOpenCharacterSelector={() => setActiveDockPanel('characters')}
                 onOpenAddCharacter={() => setIsCharSelectorOpen(true)}
-                onOpenScenesDrawer={() => setActiveDockPanel('scenes')}
+                onOpenScenesDrawer={openBackdropsDrawer}
                 onLoadDemoScene={handleLoadDemoScene}
+                onOpenBackgroundInspector={() => {
+                  setActiveLayerType('background');
+                  setIsInspectorOpen(true);
+                }}
                 cameraState={cameraState}
                 onCameraStateChange={setCameraState}
                 onApplyCameraShot={handleApplyCameraShot}
@@ -1494,13 +2004,60 @@ export default function StudioPage() {
               />
             </div>
 
-            {/* Bottom Controls: AnimationPlayer & StudioTimeline */}
+            {/* Draggable Horizontal Splitter Bar between Canvas & Bottom Panel (Mouse + Touch) */}
+            <div
+              data-testid="timeline-resizer"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                try {
+                  e.currentTarget.setPointerCapture?.(e.pointerId);
+                } catch {
+                  // Ignore synthetic pointer capture errors
+                }
+                setIsResizingTimeline(true);
+                timelineResizeStartRef.current = {
+                  mouseY: e.clientY,
+                  initialHeight: isTimelineCollapsed ? 42 : timelineHeight
+                };
+              }}
+              title="Drag up or down to resize Timeline / Tracks panel"
+              style={{
+                height: '12px',
+                flexShrink: 0,
+                cursor: 'row-resize',
+                touchAction: 'none',
+                userSelect: 'none',
+                WebkitUserSelect: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: isResizingTimeline ? 'rgba(66, 133, 244, 0.25)' : '#101216',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                transition: 'background-color 0.15s ease',
+                zIndex: 20
+              }}
+            >
+              <div style={{
+                width: '44px',
+                height: '3px',
+                borderRadius: '999px',
+                pointerEvents: 'none',
+                touchAction: 'none',
+                backgroundColor: isResizingTimeline ? '#60a5fa' : 'rgba(255, 255, 255, 0.25)'
+              }} />
+            </div>
+
+            {/* Bottom Controls: AnimationPlayer & Resizable/Collapsible StudioTimeline */}
             <div style={{ display: 'flex', flexDirection: 'column', flexShrink: 0, minWidth: 0, width: '100%', overflow: 'hidden' }}>
               <AnimationPlayer
                 isPlaying={isTimelinePlaying}
                 onTogglePlay={() => setIsTimelinePlaying(!isTimelinePlaying)}
                 currentTime={timelineCurrentTime}
-                onCurrentTimeChange={setTimelineCurrentTime}
+                onCurrentTimeChange={(nextTime) => {
+                  triggeredClipsRef.current.clear();
+                  setTimelineCurrentTime(nextTime);
+                }}
                 totalDuration={5.0}
                 playbackSpeed={playbackSpeed}
                 onSpeedChange={setPlaybackSpeed}
@@ -1510,7 +2067,7 @@ export default function StudioPage() {
                 onScaleChange={setCharScale}
                 onExport={() => setIsExportModalOpen(true)}
                 volume={isAudioMuted ? 0 : audioVolume}
-                onVolumeChange={(v) => { setAudioVolume(v); setIsAudioMuted(v === 0); }}
+                onVolumeChange={handleAudioVolumeChange}
                 showToast={showToast}
               />
               <StudioTimeline
@@ -1518,13 +2075,26 @@ export default function StudioPage() {
                 activeAnimation={selectedAnimation}
                 actors={stageActors}
                 activeActorId={resolvedActiveActorId}
-                onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); }}
+                onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); setActiveLayerType('actor'); }}
                 onToggleActorVisible={(uid) => updateActorByUid(uid, a => ({ visible: a.visible === false }))}
                 onToggleActorLocked={(uid) => updateActorByUid(uid, a => ({ locked: !a.locked }))}
                 layerVisibility={layerVisibility}
                 onToggleLayer={(key, val) => setLayerVisibility(prev => ({ ...prev, [key]: val }))}
-                isAudioMuted={isAudioMuted}
-                onToggleAudioMute={() => setIsAudioMuted(m => !m)}
+                isAudioMuted={isAudioMuted || audioVolume <= 0}
+                onToggleAudioMute={handleToggleAudioMute}
+                audioVolume={audioVolume}
+                audioTrack={audioTrack}
+                audioClips={audioClips}
+                onAddAudioClip={handleAddAudioClip}
+                onUpdateAudioClip={handleUpdateAudioClip}
+                onDuplicateAudioClip={handleDuplicateAudioClip}
+                onDeleteAudioClip={handleDeleteAudioClip}
+                isAudioPlaying={isAudioPlaying}
+                playingAudioClipId={playingAudioClipId}
+                onToggleAudioPlay={(clip) => handleToggleAudioPlayback(false, clip)}
+                panelHeight={timelineHeight}
+                isCollapsed={isTimelineCollapsed}
+                onToggleCollapse={() => setIsTimelineCollapsed(c => !c)}
                 currentTime={timelineCurrentTime}
                 totalDuration={5.0}
                 animationBlocks={[
@@ -1536,14 +2106,30 @@ export default function StudioPage() {
                     category: selectedAnimation?.category || 'General'
                   }
                 ]}
-                onSeek={(time) => setTimelineCurrentTime(time)}
-                onOpenDrawer={(panelId) => setActiveDockPanel(panelId)}
+                onSeek={(time) => {
+                  triggeredClipsRef.current.clear();
+                  setTimelineCurrentTime(time);
+                }}
+                onOpenDrawer={(panelId) => {
+                  if (panelId === 'backgrounds' || panelId === 'assets') {
+                    openBackdropsDrawer();
+                  } else {
+                    setActiveDockPanel(panelId);
+                  }
+                }}
                 onAddCharacterRequest={() => setIsCharSelectorOpen(true)}
                 voiceText={voiceText}
                 voiceVoice={voiceVoice}
                 cameraState={cameraState}
                 onToggleCameraEnabled={() => setCameraState(prev => ({ ...prev, enabled: prev.enabled === false }))}
                 onSelectCameraTrack={() => setCameraState(prev => ({ ...prev, showFrames: !prev.showFrames, enabled: true }))}
+                onSelectBgTrack={() => {
+                  setActiveLayerType('background');
+                  setActivePropId(null);
+                  setActiveTextId(null);
+                  setIsInspectorOpen(true);
+                }}
+                activeLayerType={activeLayerType}
                 showToast={showToast}
               />
             </div>
@@ -1565,11 +2151,13 @@ export default function StudioPage() {
             activeAnimation={selectedAnimation}
             actors={stageActors}
             activeActorId={resolvedActiveActorId}
-            onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); }}
+            onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); setActiveLayerType('actor'); }}
             onAddActorRequest={() => setIsCharSelectorOpen(true)}
             onDuplicateActor={handleDuplicateActor}
             onRemoveActor={handleRemoveActor}
             onUpdateActor={updateActorByUid}
+            activeLayerType={activeLayerType}
+            onSelectLayerType={setActiveLayerType}
             selectedAngle={studioCharAngle}
             onAngleChange={setStudioCharAngle}
             charScale={charScale}
@@ -1595,16 +2183,18 @@ export default function StudioPage() {
             onSendToBack={handleSendToBack}
             propsList={stageProps}
             activePropId={activePropId}
-            onSelectProp={(uid) => { setActivePropId(uid); setActiveTextId(null); }}
+            onSelectProp={(uid) => { setActivePropId(uid); setActiveTextId(null); setActiveLayerType('actor'); }}
             onUpdateProp={updatePropByUid}
             onRemoveProp={handleRemoveStageProp}
             textOverlays={textOverlays}
             activeTextId={activeTextId}
-            onSelectText={(id) => { setActiveTextId(id); setActivePropId(null); }}
+            onSelectText={(id) => { setActiveTextId(id); setActivePropId(null); setActiveLayerType('actor'); }}
             onUpdateTextOverlay={handleUpdateTextOverlay}
             onRemoveTextOverlay={handleRemoveTextOverlay}
             currentBg={currentBg}
-            onChangeBg={() => setActiveDockPanel('assets')}
+            onSelectBg={setCurrentBg}
+            onChangeBg={openBackdropsDrawer}
+            onResetBg={handleResetBg}
             bgOpacity={bgOpacity}
             onBgOpacityChange={setBgOpacity}
             bgBlur={bgBlur}
@@ -1648,6 +2238,8 @@ export default function StudioPage() {
         animationName={selectedAnimation?.name || charAction}
         duration="5.0s"
         currentBg={currentBg}
+        bgFit={bgFit}
+        aspectRatio={aspectRatio}
         characterImage={selectedCharPreset?.image}
         selectedAnimation={selectedAnimation}
         scenes={storyboardChapters.flatMap(c => c.scenes)}

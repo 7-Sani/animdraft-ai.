@@ -28,6 +28,7 @@ import {
   Loader2,
   Settings
 } from 'lucide-react';
+import { speakDialogue, stopDialogue } from '../../utils/audioEngine';
 import {
   CINEMA_VOICES,
   RESOLUTION_OPTIONS,
@@ -206,29 +207,23 @@ export default function CinemaStudio({
     showToast(`Loaded "${preset.label}" preset!`, 'success');
   };
 
-  // Web Speech API Voice Sample Preview
+  // Web Speech + Web Audio Voice Sample Preview
   const handlePlayVoiceSample = (voice) => {
-    if (!('speechSynthesis' in window)) {
-      showToast('Speech synthesis not supported in this browser', 'info');
-      return;
-    }
-
     if (playingVoiceId === voice.id) {
-      window.speechSynthesis.cancel();
+      stopDialogue();
       setPlayingVoiceId(null);
       return;
     }
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(voice.sampleText);
-    utterance.rate = 0.95;
-    utterance.pitch = voice.gender === 'Female' ? 1.15 : 0.95;
-
-    utterance.onstart = () => setPlayingVoiceId(voice.id);
-    utterance.onend = () => setPlayingVoiceId(null);
-    utterance.onerror = () => setPlayingVoiceId(null);
-
-    window.speechSynthesis.speak(utterance);
+    speakDialogue({
+      text: voice.sampleText,
+      voiceId: voice.id,
+      volume: 85,
+      rate: 0.95,
+      pitchOverride: voice.gender === 'Female' ? 1.15 : 0.95,
+      onStart: () => setPlayingVoiceId(voice.id),
+      onEnd: () => setPlayingVoiceId(null)
+    });
     showToast(`Playing ${voice.name} voice preview (${voice.lang})`, 'info');
   };
 
@@ -323,8 +318,8 @@ export default function CinemaStudio({
       camera: 'Wide Shot',
       angle: 'Eye Level',
       duration: '5.0s',
-      img: 'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp',
-      videoUrl: 'https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4',
+      img: '/assets/backgrounds/CM2000335/templates/3.webp',
+      videoUrl: '/assets/media/videos/cimema-studio.mp4',
       mediaMode: 'image',
       videoResolution: '1080',
       imageStatus: 'Ready',
@@ -370,10 +365,10 @@ export default function CinemaStudio({
       role: newCharRole,
       consistency: 0.97,
       voice: newCharVoice,
-      img: 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp',
-      frontImg: 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp',
-      sideImg: 'https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp',
-      angle34Img: 'https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp',
+      img: '/assets/backgrounds/CM2000335/templates/4.webp',
+      frontImg: '/assets/backgrounds/CM2000335/templates/4.webp',
+      sideImg: '/assets/backgrounds/CM2000335/templates/5.webp',
+      angle34Img: '/assets/backgrounds/CM2000335/templates/6.webp',
       desc: `A brave member of the cast acting as ${newCharRole}.`
     };
 
@@ -447,14 +442,14 @@ export default function CinemaStudio({
     showToast('Regenerating image plate with neural diffusion...', 'info');
 
     const alternativePlates = [
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp',
-      'https://assets.autodraft.in/custom-models/CM2000335/templates/8.webp'
+      '/assets/backgrounds/CM2000335/templates/1.webp',
+      '/assets/backgrounds/CM2000335/templates/2.webp',
+      '/assets/backgrounds/CM2000335/templates/3.webp',
+      '/assets/backgrounds/CM2000335/templates/4.webp',
+      '/assets/backgrounds/CM2000335/templates/5.webp',
+      '/assets/backgrounds/CM2000335/templates/6.webp',
+      '/assets/backgrounds/CM2000335/templates/7.webp',
+      '/assets/backgrounds/CM2000335/templates/8.webp'
     ];
 
     setTimeout(() => {
@@ -581,7 +576,7 @@ export default function CinemaStudio({
   const handleDownloadMasterMP4 = () => {
     showToast('Downloading high-definition master film MP4...', 'info');
     const a = document.createElement('a');
-    a.href = 'https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4';
+    a.href = '/assets/media/videos/cimema-studio.mp4';
     a.download = `${project.title.replace(/[^a-z0-9]/gi, '-').toLowerCase()}-master.mp4`;
     a.target = '_blank';
     a.click();
@@ -890,7 +885,7 @@ export default function CinemaStudio({
               muted
               loop
               playsInline
-              src="https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4"
+              src="/assets/media/videos/cimema-studio.mp4"
               style={{
                 position: 'absolute',
                 inset: 0,
@@ -3508,7 +3503,7 @@ export default function CinemaStudio({
                 src={
                   timelineClips[activeMasterSceneIdx]?.videoUrl ||
                   allScenes[activeMasterSceneIdx]?.videoUrl ||
-                  'https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4'
+                  '/assets/media/videos/cimema-studio.mp4'
                 }
                 autoPlay
                 loop
@@ -3518,7 +3513,7 @@ export default function CinemaStudio({
                 poster={
                   timelineClips[activeMasterSceneIdx]?.img ||
                   allScenes[activeMasterSceneIdx]?.img ||
-                  'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp'
+                  '/assets/backgrounds/CM2000335/templates/1.webp'
                 }
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />

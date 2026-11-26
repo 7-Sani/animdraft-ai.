@@ -19,8 +19,9 @@ import {
   Route,
   Camera
 } from 'lucide-react';
-import { getAutodraftAnimationThumbnail, getAnimationMotionType, AUTODRAFT_POSES } from '../../data/autodraftAnimations';
+import { getAutodraftAnimationThumbnail, getAnimationMotionType, getAnimationTrackType } from '../../data/autodraftAnimations';
 import SpineCanvasActor from './SpineCanvasActor';
+import { getLocalCharacterPortraitUrl } from '../../utils/spineConverter';
 import {
   evaluateMotionPath,
   evaluateCameraFrame,
@@ -28,13 +29,17 @@ import {
   CAMERA_ANGLE_PRESETS,
   DEFAULT_CAMERA_STATE,
   hasDedicatedFrontRig,
-  getCharacterAngleTransform
+  getCharacterAngleTransform,
+  getCharacterAllSixViews,
+  getCharacterAvailablePoses,
+  resolveSupportedPose
 } from '../../utils/sceneAnimationMath';
+import { fitStageBaseBox, getImageRenderingCss } from '../../utils/canvasQuality';
 
 export default function CharacterPreview({
   character,
   activeAnimation,
-  selectedAngle = 'side',
+  selectedAngle = 'front-side',
   // Multi-actor & Multi-prop support
   actors = null,
   activeActorId = null,
@@ -104,6 +109,7 @@ export default function CharacterPreview({
   onOpenAddCharacter,
   onOpenScenesDrawer,
   onLoadDemoScene,
+  onOpenBackgroundInspector,
   // Scene Camera & Motion Path
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraStateChange,
@@ -259,11 +265,13 @@ export default function CharacterPreview({
       }
     };
     const handleUp = () => setDraggingPathHandle(null);
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
-      window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('mouseup', handleUp);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
   }, [draggingPathHandle, snapToGrid, onUpdateActor, onUpdateProp]);
 
@@ -284,11 +292,13 @@ export default function CharacterPreview({
       }));
     };
     const handleUp = () => setDraggingCamFrame(null);
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
-      window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('mouseup', handleUp);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
   }, [draggingCamFrame, snapToGrid, onCameraStateChange]);
 
@@ -357,11 +367,13 @@ export default function CharacterPreview({
       if (setIsDraggingChar) setIsDraggingChar(false);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('pointermove', handleMouseMove);
+    window.addEventListener('pointerup', handleMouseUp);
+    window.addEventListener('pointercancel', handleMouseUp);
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handleMouseMove);
+      window.removeEventListener('pointerup', handleMouseUp);
+      window.removeEventListener('pointercancel', handleMouseUp);
     };
   }, [isDraggingChar, snapToGrid, onUpdateActor, onCharXChange, onCharYChange, setIsDraggingChar]);
 
@@ -409,11 +421,13 @@ export default function CharacterPreview({
       setIsDraggingProp(false);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('pointermove', handleMouseMove);
+    window.addEventListener('pointerup', handleMouseUp);
+    window.addEventListener('pointercancel', handleMouseUp);
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handleMouseMove);
+      window.removeEventListener('pointerup', handleMouseUp);
+      window.removeEventListener('pointercancel', handleMouseUp);
     };
   }, [isDraggingProp, snapToGrid, onUpdateProp, onPropXChange, onPropYChange]);
 
@@ -447,15 +461,23 @@ export default function CharacterPreview({
       if (onUpdateTextOverlay) onUpdateTextOverlay(textDragStartRef.current.id, { x: newX, y: newY });
     };
     const handleUp = () => setDraggingTextId(null);
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
-      window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('mouseup', handleUp);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
   }, [draggingTextId, snapToGrid, onUpdateTextOverlay]);
 
-  // 2. Corner Handle Dragging for Character Scaling
+  const stageOuterRef = useRef(null);
+  const stageViewportRef = useRef(null);
+  const stageZoom = Math.max(0.5, Math.min(2.5, Number(zoomLevel) / 100 || 1));
+  const stageZoomRef = useRef(stageZoom);
+  stageZoomRef.current = stageZoom;
+
+  // 2. Corner Handle Dragging for Character Scaling (zoom-normalized delta)
   const handleResizeMouseDown = (e, actor) => {
     e.stopPropagation();
     e.preventDefault();
@@ -464,7 +486,8 @@ export default function CharacterPreview({
     resizeTargetUidRef.current = actor?.uid || activeActorUid;
     resizeStartRef.current = {
       mouseY: e.clientY,
-      initialScale: actor?.scale ?? charScale
+      initialScale: actor?.scale ?? charScale,
+      zoomAtStart: stageZoomRef.current || 1
     };
   };
 
@@ -472,7 +495,8 @@ export default function CharacterPreview({
     if (!isResizingChar) return;
 
     const handleResizeMove = (e) => {
-      const dy = resizeStartRef.current.mouseY - e.clientY;
+      const z = resizeStartRef.current.zoomAtStart || stageZoomRef.current || 1;
+      const dy = (resizeStartRef.current.mouseY - e.clientY) / z;
       const newScale = Math.round(Math.max(80, Math.min(500, resizeStartRef.current.initialScale + dy * 1.5)));
       const uid = resizeTargetUidRef.current;
       if (onUpdateActor && uid && uid !== 'primary-actor') {
@@ -486,11 +510,13 @@ export default function CharacterPreview({
       setIsResizingChar(false);
     };
 
-    window.addEventListener('mousemove', handleResizeMove);
-    window.addEventListener('mouseup', handleResizeUp);
+    window.addEventListener('pointermove', handleResizeMove);
+    window.addEventListener('pointerup', handleResizeUp);
+    window.addEventListener('pointercancel', handleResizeUp);
     return () => {
-      window.removeEventListener('mousemove', handleResizeMove);
-      window.removeEventListener('mouseup', handleResizeUp);
+      window.removeEventListener('pointermove', handleResizeMove);
+      window.removeEventListener('pointerup', handleResizeUp);
+      window.removeEventListener('pointercancel', handleResizeUp);
     };
   }, [isResizingChar, onUpdateActor, onScaleChange]);
 
@@ -538,35 +564,60 @@ export default function CharacterPreview({
       setIsRotating(false);
     };
 
-    window.addEventListener('mousemove', handleRotateMove);
-    window.addEventListener('mouseup', handleRotateUp);
+    window.addEventListener('pointermove', handleRotateMove);
+    window.addEventListener('pointerup', handleRotateUp);
+    window.addEventListener('pointercancel', handleRotateUp);
     return () => {
-      window.removeEventListener('mousemove', handleRotateMove);
-      window.removeEventListener('mouseup', handleRotateUp);
+      window.removeEventListener('pointermove', handleRotateMove);
+      window.removeEventListener('pointerup', handleRotateUp);
+      window.removeEventListener('pointercancel', handleRotateUp);
     };
   }, [isRotating, actorRotation, onUpdateActor]);
 
   const animTitle = typeof activeAnimation === 'string' ? activeAnimation : (activeAnimation?.id || activeAnimation?.name || 'Idle');
   const [motionPreviewMode, setMotionPreviewMode] = useState('auto'); // 'auto' (Spine 2D Rig) | 'action_gif'
-  const [stageDims, setStageDims] = useState({ width: 800, height: 450 });
+  const [viewportBox, setViewportBox] = useState({ width: 720, height: 420 });
 
-  React.useEffect(() => {
-    const el = stageRef.current;
+  // Measure the outer non-scrolling viewport so stage aspect ratio is always 1:1 true without scroll/zoom feedback
+  useEffect(() => {
+    const el = stageOuterRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const updateDims = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setStageDims({ width: rect.width, height: rect.height });
+    const updateSize = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) {
+        setViewportBox((prev) => (prev.width === w && prev.height === h ? prev : { width: w, height: h }));
       }
     };
-    updateDims();
-    const ro = new ResizeObserver(updateDims);
+    updateSize();
+    const ro = new ResizeObserver(updateSize);
     ro.observe(el);
     return () => ro.disconnect();
   }, [aspectRatio]);
 
-  const effectiveCharScale = stageDims.height > 0 && stageDims.height < 280
-    ? Math.max(92, Math.round(Math.min(charScale, stageDims.height * 0.72)))
+  const baseStageBox = fitStageBaseBox(viewportBox.width, viewportBox.height, aspectRatio);
+  const stageDims = baseStageBox;
+  const scaledWidth = Math.max(80, Math.round(baseStageBox.width * stageZoom));
+  const scaledHeight = Math.max(60, Math.round(baseStageBox.height * stageZoom));
+  const camLiveScale = (cameraState?.enabled !== false && cameraState?.previewLive !== false && !cameraState?.showFrames)
+    ? Math.max(1, Number(liveCam?.zoom) || 1)
+    : 1;
+
+  // Keep zoomed stage centered in scrollable viewport when zoom changes
+  useEffect(() => {
+    const vp = stageViewportRef.current;
+    if (!vp) return;
+    if (stageZoom <= 1.001) {
+      vp.scrollLeft = 0;
+      vp.scrollTop = 0;
+      return;
+    }
+    vp.scrollLeft = Math.max(0, Math.round((vp.scrollWidth - vp.clientWidth) / 2));
+    vp.scrollTop = Math.max(0, Math.round((vp.scrollHeight - vp.clientHeight) / 2));
+  }, [stageZoom, scaledWidth, scaledHeight]);
+
+  const effectiveCharScale = baseStageBox.height > 0 && baseStageBox.height < 280
+    ? Math.max(92, Math.round(Math.min(charScale, baseStageBox.height * 0.72)))
     : charScale;
 
   // Determine image source based on selected view angle with safe fallbacks
@@ -575,63 +626,26 @@ export default function CharacterPreview({
     const isPlayingAction = isPlaying && animTitle && animTitle.toLowerCase() !== 'idle';
     const shouldUseGif = motionPreviewMode === 'action_gif' && isPlayingAction;
 
-    if (shouldUseGif) {
-      const gifUrl = getAutodraftAnimationThumbnail(animTitle, selectedAngle);
+    if (shouldUseGif && getAnimationTrackType(animTitle) === 'full') {
+      const gifUrl = getAutodraftAnimationThumbnail(animTitle, selectedAngle, true);
       if (gifUrl) return gifUrl;
     }
 
     if (selectedAngle === 'front' && character.frontAvatar && !character.frontAvatar.includes('_Front/Idle.png')) {
       return character.frontAvatar;
     }
-    return character.avatar || character.sideAvatar || `https://assets.autodraft.kr/canvas-animations/characters/${character.baseId || character.id || 'deepak'}/Idle.png`;
+    return getLocalCharacterPortraitUrl(character) || character.avatar || character.sideAvatar || `/assets/characters/${character.baseId || character.id || 'deepak'}/three-quarter-front/Idle.png`;
   };
 
-  // Derive dynamic fallback motion styling only when not using live Spine 2D WebGL
-  const getLiveMotionStyle = () => {
-    return {};
-    if (!isPlaying || !character) return {};
-    const speedSec = (activeAnimation?.durationSec ? activeAnimation.durationSec / 2 : 1.0) / playbackSpeed;
-    const motion = activeAnimation?.motionType || getAnimationMotionType(animTitle);
+  // (Legacy CSS fallback motion removed; WebGL Spine rigs drive authentic motion)
 
-    switch (motion) {
-      case 'walk':
-        return { animation: `characterWalkMotion ${speedSec}s ease-in-out infinite alternate` };
-      case 'run':
-        return { animation: `characterRunMotion ${speedSec * 0.7}s ease-in-out infinite alternate` };
-      case 'talking':
-        return { animation: `characterTalkMotion ${speedSec * 0.8}s ease-in-out infinite alternate` };
-      case 'dance':
-        return { animation: `characterDanceMotion ${speedSec}s ease-in-out infinite alternate` };
-      case 'combat':
-        return { animation: `characterCombatMotion ${speedSec * 0.8}s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite alternate` };
-      case 'action_loop':
-        return { animation: `characterActionMotion ${speedSec}s ease-in-out infinite alternate` };
-      case 'emotion':
-        return { animation: `characterEmotionMotion ${speedSec}s ease-in-out infinite alternate` };
-      default: // idle
-        return { animation: `characterBreatheMotion ${speedSec * 1.5}s ease-in-out infinite alternate` };
-    }
-  };
-
-  // Responsive stage frame dimensions based on chosen aspect ratio
-  const getStageFrameStyles = () => {
-    let ratioVal = '16/9';
-    let maxW = '880px';
-    if (aspectRatio === '9:16') {
-      ratioVal = '9/16';
-      maxW = '380px';
-    } else if (aspectRatio === '1:1') {
-      ratioVal = '1/1';
-      maxW = '560px';
-    }
-
-    return {
-      aspectRatio: ratioVal,
-      maxWidth: maxW,
-      maxHeight: '100%',
-      width: '100%'
-    };
-  };
+  // Strict aspect-locked stage frame dimensions scaled cleanly by canvas zoom
+  const getStageFrameStyles = () => ({
+    width: `${scaledWidth}px`,
+    height: `${scaledHeight}px`,
+    flexShrink: 0,
+    margin: 'auto'
+  });
 
   const handleCenter = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -683,9 +697,11 @@ export default function CharacterPreview({
       width: '100%',
       height: '100%',
       display: 'flex',
+      flexDirection: 'column',
       alignItems: 'center',
-      justifyContent: 'center',
-      padding: '16px',
+      justifyContent: 'space-between',
+      gap: '5px',
+      padding: '6px 8px',
       position: 'relative',
       overflow: 'hidden',
       boxSizing: 'border-box'
@@ -734,32 +750,290 @@ export default function CharacterPreview({
           100% { transform: translateY(0px) scale(1); }
         }
         @media (max-width: 640px) {
-          .atd-stage-left-badge {
-            display: none !important;
-          }
-          .atd-stage-top-controls {
-            top: 8px !important;
-            left: 6px !important;
-            right: 6px !important;
-            gap: 4px !important;
-            justify-content: flex-end !important;
-            flex-wrap: wrap !important;
-          }
-          .atd-stage-top-controls button {
-            padding: 4px 6px !important;
-            font-size: 0.62rem !important;
-            white-space: nowrap !important;
-            flex-shrink: 0 !important;
-          }
-          .atd-stage-top-controls button > span {
-            display: none !important;
-          }
           .atd-actor-pill {
             display: none !important;
           }
         }
       `}</style>
 
+      {/* Band 1: Dedicated Stage Action Bar (Zero Overlap Over Artwork) */}
+      <div className="atd-canvas-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap', minWidth: 0 }}>
+          <div className="atd-hide-mobile" style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+            height: '26px',
+            padding: '0 8px',
+            borderRadius: '7px',
+            backgroundColor: 'rgba(255, 255, 255, 0.04)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            fontSize: '0.69rem',
+            fontWeight: 700,
+            color: 'rgba(255, 255, 255, 0.88)',
+            boxSizing: 'border-box'
+          }}>
+            <div style={{
+              width: '7px',
+              height: '7px',
+              borderRadius: '50%',
+              backgroundColor: isPlaying ? '#4ade80' : '#fbbf24',
+              boxShadow: isPlaying ? '0 0 8px rgba(74, 222, 128, 0.7)' : 'none',
+              flexShrink: 0
+            }} />
+            <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '122px' }}>
+              Spine · {stageActors.length > 1 ? `${stageActors.length} Actors • ${activeActorObj?.character?.name || ''}` : (activeActorObj?.character?.name || 'Stage Ready')}
+            </span>
+            <span style={{
+              fontSize: '0.6rem',
+              padding: '1px 4px',
+              borderRadius: '4px',
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              color: 'rgba(255, 255, 255, 0.68)',
+              whiteSpace: 'nowrap',
+              flexShrink: 0
+            }}>
+              {aspectRatio}
+            </span>
+          </div>
+
+          {(onOpenAddCharacter || onOpenCharacterSelector) && (
+            <button
+              type="button"
+              className="atd-btn-tool is-emerald"
+              onClick={onOpenAddCharacter || onOpenCharacterSelector}
+              title="Add Character to Stage"
+            >
+              <Plus size={12} />
+              <span>Add Actor</span>
+            </button>
+          )}
+
+          {stageActors.length > 0 && onClearStage && (
+            <button
+              type="button"
+              className="atd-btn-tool is-ghost"
+              onClick={onClearStage}
+              title="Clear Canvas Stage"
+              style={{ color: '#fca5a5' }}
+            >
+              <Trash2 size={12} />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap', marginLeft: 'auto' }}>
+          <button
+            type="button"
+            data-testid="canvas-path-btn"
+            className={`atd-btn-tool ${(isPathMode || isPathMenuOpen || pathTarget?.motionPath?.enabled) ? 'is-amber' : ''}`}
+            onClick={() => {
+              setIsCameraMenuOpen(false);
+              setIsBackdropMenuOpen(false);
+              if (onTogglePathMode) onTogglePathMode();
+              setIsPathMenuOpen(p => !p);
+              if (!pathTarget?.motionPath?.enabled && pathTarget && onToggleMotionPath) {
+                onToggleMotionPath(pathTargetType, pathTarget.uid, true);
+              }
+            }}
+            title="Animate Scene Motion Path (A → B)"
+          >
+            <Route size={12} />
+            <span>Path</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="canvas-camera-btn"
+            className={`atd-btn-tool ${(isCameraMenuOpen || cameraState?.showFrames || liveCam.active) ? 'is-orange' : ''}`}
+            onClick={() => {
+              setIsBackdropMenuOpen(false);
+              setIsPathMenuOpen(false);
+              setIsCameraMenuOpen(p => !p);
+            }}
+            title="Scene Camera Shots, Camera Angles & Character Turnaround"
+          >
+            <Camera size={12} />
+            <span>Camera &amp; Angle</span>
+          </button>
+
+          <button
+            type="button"
+            className={`atd-btn-tool ${motionPreviewMode === 'action_gif' ? 'is-selected' : ''}`}
+            onClick={() => setMotionPreviewMode(prev => prev === 'action_gif' ? 'auto' : 'action_gif')}
+            title="Switch between Live Spine 2D Character Rig and Official Motion Action GIF"
+          >
+            <Film size={12} />
+            <span>{motionPreviewMode === 'action_gif' ? 'Action GIF' : 'Spine 2D'}</span>
+          </button>
+
+          <div className="atd-seg-group">
+            <button
+              type="button"
+              className={`atd-seg-btn ${isFlippedX ? 'is-selected' : ''}`}
+              onClick={onToggleFlipX}
+              title="Flip Character Horizontally"
+            >
+              <FlipHorizontal size={13} />
+              <span>Flip X</span>
+            </button>
+            <button
+              type="button"
+              className={`atd-seg-btn ${showGrid ? 'is-selected' : ''}`}
+              onClick={handleToggleGrid}
+              title="Toggle Rule-of-Thirds Grid (G)"
+            >
+              <Grid size={13} />
+              <span>Grid</span>
+            </button>
+            {onToggleSafeZones && (
+              <button
+                type="button"
+                className={`atd-seg-btn ${showSafeZones ? 'is-selected' : ''}`}
+                onClick={onToggleSafeZones}
+                title="Toggle Broadcast Safe Zones"
+              >
+                <Maximize2 size={12} />
+                <span>Safe</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="atd-seg-btn"
+              onClick={handleCenter}
+              title="Center Actor (X: 50%, Y: 12%)"
+            >
+              <RotateCcw size={13} />
+              <span>Center</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className={`atd-btn-tool ${(isBackdropMenuOpen || currentBg === 'studio') ? 'is-selected' : ''}`}
+            onClick={() => {
+              setIsCameraMenuOpen(false);
+              setIsPathMenuOpen(false);
+              setIsBackdropMenuOpen(prev => !prev);
+            }}
+            title="Change Stage Backdrop"
+          >
+            <ImageIcon size={13} />
+            <span>Backdrop</span>
+          </button>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                  if (onSelectBg) onSelectBg(ev.target.result);
+                };
+                reader.readAsDataURL(file);
+              }
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Band 2: Unobstructed Centered Stage Viewport (Aspect-Locked & Pro Studio Drafting Bay) */}
+      <div
+        ref={stageOuterRef}
+        data-studio-pasteboard="true"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          minWidth: 0,
+          width: '100%',
+          position: 'relative',
+          overflow: 'hidden',
+          borderRadius: '10px',
+          backgroundColor: '#13161e',
+          border: '1px solid rgba(255, 255, 255, 0.09)',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 12px 32px rgba(0, 0, 0, 0.42)',
+          boxSizing: 'border-box'
+        }}
+      >
+        {/* Ambient Scene Diffusion & Architectural Studio Grid Matte (eliminates blank black sidebars cleanly) */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            zIndex: 0,
+            overflow: 'hidden'
+          }}
+        >
+          {layerVisibility?.bg !== false && currentBg && !['transparent', 'grid', 'none', 'studio'].includes(currentBg) && (
+            currentBg.startsWith('#') || currentBg.startsWith('rgb') || currentBg.startsWith('linear-gradient') || currentBg.startsWith('radial-gradient') ? (
+              <div style={{
+                position: 'absolute',
+                inset: '-10%',
+                background: currentBg,
+                filter: 'blur(40px) saturate(1.2) brightness(0.72)',
+                opacity: Math.max(0.24, (bgOpacity / 100) * 0.45),
+                transform: 'scale(1.1)'
+              }} />
+            ) : (
+              <img
+                src={currentBg}
+                alt=""
+                draggable={false}
+                style={{
+                  position: 'absolute',
+                  inset: '-8%',
+                  width: '116%',
+                  height: '116%',
+                  objectFit: 'cover',
+                  objectPosition: 'center center',
+                  filter: 'blur(38px) saturate(1.25) brightness(0.72)',
+                  opacity: Math.max(0.26, (bgOpacity / 100) * 0.48),
+                  transform: 'scale(1.08)',
+                  userSelect: 'none'
+                }}
+              />
+            )
+          )}
+          {/* Balanced frosted studio tint so flanking sidebars echo scene tone without blending into the sharp stage */}
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse at 50% 48%, rgba(19, 22, 30, 0.28) 0%, rgba(13, 16, 23, 0.56) 100%)'
+          }} />
+          {/* Precision Studio Architectural Dot-Grid rendered cleanly on top */}
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: [
+              'radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px)',
+              'linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px)'
+            ].join(', '),
+            backgroundSize: '20px 20px, 100px 100px, 100px 100px',
+            backgroundPosition: '0 0, 0 0, 0 0'
+          }} />
+        </div>
+      <div
+        ref={stageViewportRef}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 0,
+          overflow: stageZoom > 1.001 ? 'auto' : 'hidden',
+          boxSizing: 'border-box',
+          zIndex: 1
+        }}
+      >
       {/* Main 16:9 / 9:16 / 1:1 Stage Container */}
       <div
         ref={stageRef}
@@ -767,15 +1041,12 @@ export default function CharacterPreview({
         style={{
           position: 'relative',
           ...getStageFrameStyles(),
-          borderRadius: '16px',
+          borderRadius: '8px',
           overflow: 'hidden',
-          boxShadow: '0 24px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)',
+          boxShadow: '0 20px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.22)',
           backgroundColor: '#000',
           userSelect: 'none',
-          cursor: isPickingPathDest ? 'crosshair' : 'default',
-          transform: `scale(${zoomLevel / 100})`,
-          transformOrigin: 'center center',
-          transition: isDraggingChar || isResizingChar || draggingPathHandle || draggingCamFrame ? 'none' : 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.25s ease'
+          cursor: isPickingPathDest ? 'crosshair' : 'default'
         }}
       >
         {/* Scene Camera Viewport Transform Wrapper (Pan, Zoom, Pitch, Dutch Tilt A -> B) */}
@@ -792,10 +1063,12 @@ export default function CharacterPreview({
         >
         {/* Realistic Stage Background Layer (Respects visibility, opacity, blur & fit) */}
         {layerVisibility?.bg === false ? (
-          <div style={{ width: '100%', height: '100%', backgroundColor: '#0e1015' }} />
-        ) : (!currentBg || currentBg === 'transparent' || currentBg === 'studio' || currentBg === 'grid' || currentBg === 'none') ? (
+          <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', backgroundColor: '#0e1015' }} />
+        ) : (!currentBg || currentBg === 'transparent' || currentBg === 'grid' || currentBg === 'none') ? (
           /* Realistic Transparent Alpha Animation Checkerboard */
           <div style={{
+            position: 'absolute',
+            inset: 0,
             width: '100%',
             height: '100%',
             opacity: bgOpacity / 100,
@@ -807,30 +1080,48 @@ export default function CharacterPreview({
               linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%)
             `,
             backgroundSize: '24px 24px',
-            backgroundPosition: '0 0, 0 12px, 12px -12px, -12px 0px',
-            position: 'relative'
+            backgroundPosition: '0 0, 0 12px, 12px -12px, -12px 0px'
           }} />
-        ) : (typeof currentBg === 'string' && (currentBg.startsWith('#') || currentBg.startsWith('rgb') || currentBg.startsWith('linear-gradient'))) ? (
+        ) : currentBg === 'studio' ? (
+          /* Full-bleed radial Studio Cyclorama Backdrop */
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            background: 'radial-gradient(circle at 50% 35%, #262933 0%, #16181e 55%, #0b0c0e 100%)',
+            opacity: bgOpacity / 100
+          }} />
+        ) : (typeof currentBg === 'string' && (currentBg.startsWith('#') || currentBg.startsWith('rgb') || currentBg.startsWith('linear-gradient') || currentBg.startsWith('radial-gradient'))) ? (
           /* Solid Color or Gradient Backdrop (e.g. Green Screen) */
           <div style={{
+            position: 'absolute',
+            inset: 0,
             width: '100%',
             height: '100%',
             background: currentBg,
-            opacity: bgOpacity / 100,
-            position: 'relative'
+            opacity: bgOpacity / 100
           }} />
         ) : (
-          /* Realistic Scenic Image Plate with Ambient Ground Lighting */
-          <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', opacity: bgOpacity / 100 }}>
+          /* Realistic Scenic Image Plate with Full-Bleed Cover/Contain/Fill & Crisp Interpolation */
+          <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'hidden', opacity: bgOpacity / 100 }}>
             <img
               src={currentBg}
               alt="Realistic Stage Background"
+              draggable={false}
               style={{
+                position: 'absolute',
+                inset: 0,
                 width: '100%',
                 height: '100%',
-                objectFit: bgFit === 'contain' ? 'contain' : 'cover',
+                maxWidth: 'none',
+                maxHeight: 'none',
+                objectFit: bgFit === 'contain' ? 'contain' : bgFit === 'fill' ? 'fill' : 'cover',
+                objectPosition: 'center center',
+                imageRendering: getImageRenderingCss(currentBg),
                 filter: bgBlur > 0 ? `blur(${bgBlur}px)` : 'none',
-                transform: bgBlur > 0 ? 'scale(1.04)' : 'none',
+                transform: bgBlur > 0 ? `scale(${(1 + bgBlur * 0.01).toFixed(2)})` : 'none',
+                userSelect: 'none',
                 display: 'block'
               }}
             />
@@ -838,7 +1129,7 @@ export default function CharacterPreview({
             <div style={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.05) 30%, transparent 60%)',
+              background: 'linear-gradient(to top, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.04) 28%, transparent 58%)',
               pointerEvents: 'none'
             }} />
           </div>
@@ -852,9 +1143,10 @@ export default function CharacterPreview({
             const actAnimTitle = typeof actor.animation === 'string'
               ? actor.animation
               : (actor.animation?.id || actor.animation?.name || 'Idle');
-            const actScale = stageDims.height > 0 && stageDims.height < 280
-              ? Math.max(92, Math.round(Math.min(actor.scale ?? 250, stageDims.height * 0.72)))
+            const baseActorScale = baseStageBox.height > 0 && baseStageBox.height < 280
+              ? Math.max(92, Math.round(Math.min(actor.scale ?? 250, baseStageBox.height * 0.72)))
               : (actor.scale ?? 250);
+            const actScale = Math.max(36, Math.round(baseActorScale * stageZoom));
             const pathEval = evaluateMotionPath(actor.motionPath, currentTime, actor.x ?? 50, actor.y ?? 12);
             const actX = pathEval.active ? pathEval.x : (actor.x ?? 50);
             const actY = pathEval.active ? pathEval.y : (actor.y ?? 12);
@@ -864,21 +1156,24 @@ export default function CharacterPreview({
             const actShadow = actor.dropShadow !== false;
             const actSpeed = actor.playbackSpeed ?? 1.0;
             const actLoop = actor.isLooping !== false;
-            const actAngle = actor.angle || 'side';
+            const actAngle = resolveSupportedPose(actor.character, actor.angle || 'front-side');
+            const actorPoses = getCharacterAvailablePoses(actor.character);
             const angleCss3D = getCharacterAngleTransform(actAngle, hasDedicatedFrontRig(actor.character));
+
+            const isPartialLayerAnim = getAnimationTrackType(actAnimTitle) !== 'full';
 
             const getPerActorImage = () => {
               const charObj = actor.character;
               const isPlayingAction = isPlaying && actAnimTitle && actAnimTitle.toLowerCase() !== 'idle';
               const shouldUseGif = motionPreviewMode === 'action_gif' && isPlayingAction;
               if (shouldUseGif) {
-                const gifUrl = getAutodraftAnimationThumbnail(actAnimTitle, actAngle);
+                const gifUrl = getAutodraftAnimationThumbnail(actAnimTitle, actAngle, true);
                 if (gifUrl) return gifUrl;
               }
-              if (actAngle === 'front' && charObj.frontAvatar && !charObj.frontAvatar.includes('_Front/Idle.png')) {
-                return charObj.frontAvatar;
+              if (actAngle === 'front' && hasDedicatedFrontRig(charObj)) {
+                return getLocalCharacterPortraitUrl(charObj) || '/assets/animations/thumbnails/front/Idle.gif';
               }
-              return charObj.avatar || charObj.sideAvatar || `https://assets.autodraft.kr/canvas-animations/characters/${charObj.baseId || charObj.id || 'deepak'}/Idle.png`;
+              return getLocalCharacterPortraitUrl(charObj) || charObj.avatar || charObj.sideAvatar || `/assets/characters/${charObj.baseId || charObj.id || 'deepak'}/three-quarter-front/Idle.png`;
             };
 
             return (
@@ -904,7 +1199,7 @@ export default function CharacterPreview({
                 {/* Actor Container with Transform Bounding Box & 2D Drag Gizmo */}
                 <div
                   className="transformer-box"
-                  onMouseDown={(e) => handleMouseDown(e, actor)}
+                  onPointerDown={(e) => handleMouseDown(e, actor)}
                   style={{
                     position: 'absolute',
                     bottom: `${actY}%`,
@@ -912,6 +1207,7 @@ export default function CharacterPreview({
                     transform: `translateX(-50%) rotate(${actRot}deg)${angleCss3D} ${actFlip ? 'scaleX(-1)' : 'scaleX(1)'}`,
                     transformOrigin: 'bottom center',
                     cursor: actor.locked ? 'not-allowed' : isDraggingChar ? 'grabbing' : 'grab',
+                    touchAction: 'none',
                     filter: actShadow ? 'drop-shadow(0 14px 28px rgba(0,0,0,0.65))' : 'none',
                     opacity: actOpacity / 100,
                     transition: isDraggingChar || isRotating || isResizingChar || pathEval.active ? 'none' : 'bottom 0.1s ease, left 0.1s ease, transform 0.1s ease',
@@ -931,14 +1227,14 @@ export default function CharacterPreview({
                     {/* Corner Scale & Rotation Handles (Visible on active actor when paused) */}
                     {!isPlaying && isActive && !actor.locked && (
                       <>
-                        <div className="resize-handle" onMouseDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', top: '-6px', left: '-6px', width: '10px', height: '10px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '2px', cursor: 'nwse-resize', zIndex: 20 }} />
-                        <div className="resize-handle" onMouseDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', top: '-6px', right: '-6px', width: '10px', height: '10px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '2px', cursor: 'nesw-resize', zIndex: 20 }} />
-                        <div className="resize-handle" onMouseDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', bottom: '-6px', left: '-6px', width: '10px', height: '10px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '2px', cursor: 'nesw-resize', zIndex: 20 }} />
-                        <div className="resize-handle" onMouseDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', bottom: '-6px', right: '-6px', width: '10px', height: '10px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '2px', cursor: 'nwse-resize', zIndex: 20 }} />
+                        <div className="resize-handle" onPointerDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', top: '-6px', left: '-6px', width: '12px', height: '12px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '3px', cursor: 'nwse-resize', touchAction: 'none', zIndex: 20 }} />
+                        <div className="resize-handle" onPointerDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', top: '-6px', right: '-6px', width: '12px', height: '12px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '3px', cursor: 'nesw-resize', touchAction: 'none', zIndex: 20 }} />
+                        <div className="resize-handle" onPointerDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', bottom: '-6px', left: '-6px', width: '12px', height: '12px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '3px', cursor: 'nesw-resize', touchAction: 'none', zIndex: 20 }} />
+                        <div className="resize-handle" onPointerDown={(e) => handleResizeMouseDown(e, actor)} title="Drag to resize character" style={{ position: 'absolute', bottom: '-6px', right: '-6px', width: '12px', height: '12px', backgroundColor: '#fff', border: '1.5px solid #0284c7', borderRadius: '3px', cursor: 'nwse-resize', touchAction: 'none', zIndex: 20 }} />
 
                         {/* Top Rotation Stem Handle */}
                         <div
-                          onMouseDown={(e) => handleRotateMouseDown(e, actor)}
+                          onPointerDown={(e) => handleRotateMouseDown(e, actor)}
                           title="Drag to rotate character"
                           style={{
                             position: 'absolute',
@@ -949,6 +1245,7 @@ export default function CharacterPreview({
                             height: '24px',
                             backgroundColor: '#38bdf8',
                             cursor: isRotating ? 'grabbing' : 'grab',
+                            touchAction: 'none',
                             zIndex: 20
                           }}
                         >
@@ -961,14 +1258,16 @@ export default function CharacterPreview({
                             borderRadius: '50%',
                             backgroundColor: '#38bdf8',
                             border: '1.5px solid #fff',
-                            boxShadow: '0 0 6px #38bdf8'
+                            boxShadow: '0 0 6px #38bdf8',
+                            pointerEvents: 'none',
+                            touchAction: 'none'
                           }} />
                         </div>
                       </>
                     )}
 
-                    {/* Live Spine 2D Rigged Character Actor (or Action GIF when toggled) */}
-                    {motionPreviewMode === 'action_gif' ? (
+                    {/* Live Spine 2D Rigged Character Actor (keep partial hand/leg/expression layers on Spine 2D so body stays intact) */}
+                    {(motionPreviewMode === 'action_gif' && !isPartialLayerAnim) ? (
                       <div>
                         <img
                           key={`${actor.character.id || actor.character.baseId}-${actAngle}-gif`}
@@ -976,13 +1275,16 @@ export default function CharacterPreview({
                           alt={actor.character.name}
                           style={{
                             height: `${actScale}px`,
+                            width: 'auto',
+                            maxWidth: 'none',
                             objectFit: 'contain',
+                            imageRendering: getImageRenderingCss(actor.character),
                             pointerEvents: 'none',
                             userSelect: 'none',
                             display: 'block'
                           }}
                           onError={(e) => {
-                            const fallback = actor.character.avatar || actor.character.sideAvatar || `https://assets.autodraft.kr/canvas-animations/characters/${actor.character.baseId || 'deepak'}/Idle.png`;
+                            const fallback = actor.character.avatar || actor.character.sideAvatar || `/assets/characters/${actor.character.baseId || 'deepak'}/three-quarter-front/Idle.png`;
                             if (e.target.src !== fallback) {
                               e.target.src = fallback;
                             }
@@ -999,6 +1301,7 @@ export default function CharacterPreview({
                         isLooping={actLoop}
                         scrubTime={!isPlaying ? currentTime : null}
                         height={actScale}
+                        renderScale={camLiveScale}
                       />
                     )}
                   </div>
@@ -1012,17 +1315,19 @@ export default function CharacterPreview({
                       transform: `translateX(-50%) ${actFlip ? 'scaleX(-1)' : 'scaleX(1)'}`,
                       backgroundColor: 'rgba(17, 18, 21, 0.94)',
                       border: '1px solid rgba(255, 255, 255, 0.16)',
-                      padding: '4px 10px',
+                      padding: '4px 8px',
                       borderRadius: '20px',
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '7px',
+                      gap: '5px',
+                      maxWidth: `${Math.max(180, baseStageBox.width - 16)}px`,
+                      overflow: 'hidden',
                       backdropFilter: 'blur(10px)',
                       boxShadow: '0 4px 20px rgba(0,0,0,0.6)',
                       zIndex: 15,
                       whiteSpace: 'nowrap'
                     }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#60a5fa', paddingRight: '6px', borderRight: '1px solid rgba(255,255,255,0.1)' }}>
+                      <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#60a5fa', paddingRight: '5px', borderRight: '1px solid rgba(255,255,255,0.1)', maxWidth: '100px', minWidth: '28px', flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {actor.character.name}
                       </span>
                       <button
@@ -1076,11 +1381,15 @@ export default function CharacterPreview({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            const idx = AUTODRAFT_POSES.findIndex(p => p.pose === actAngle);
-                            const nextPose = AUTODRAFT_POSES[(idx + 1) % AUTODRAFT_POSES.length].pose;
+                            if (actorPoses.length < 2) {
+                              onAngleChange(actorPoses[0]?.pose || 'front-side');
+                              return;
+                            }
+                            const idx = actorPoses.findIndex(p => p.pose === actAngle);
+                            const nextPose = actorPoses[(idx + 1) % actorPoses.length].pose;
                             onAngleChange(nextPose);
                           }}
-                          title="Cycle Character Camera Angle"
+                          title={actorPoses.length > 1 ? 'Toggle Character Pose (3/4 Front ↔ Front)' : 'Single-angle character rig (3/4 Front)'}
                           style={{
                             background: 'rgba(56, 189, 248, 0.14)',
                             border: '1px solid rgba(56, 189, 248, 0.35)',
@@ -1092,7 +1401,7 @@ export default function CharacterPreview({
                             fontWeight: 800
                           }}
                         >
-                          {AUTODRAFT_POSES.find(p => p.pose === actAngle)?.label || 'SIDE'}
+                          {actorPoses.find(p => p.pose === actAngle)?.label || '3/4 FRONT'}
                         </button>
                       )}
                       {onDuplicateActor && actor.uid !== 'primary-actor' && (
@@ -1126,7 +1435,7 @@ export default function CharacterPreview({
           })
         ) : (
           /* Empty Canvas Stage: Clean, Professional Setup */
-          <div style={{
+          <div className="atd-stage-empty-wrap" style={{
             position: 'absolute',
             inset: 0,
             display: 'flex',
@@ -1138,83 +1447,84 @@ export default function CharacterPreview({
             zIndex: 12
           }}>
             {/* Resolution & Stage Status Badge */}
-            <div style={{
+            <div className="atd-stage-ready-pill" style={{
               position: 'absolute',
-              top: '20px',
-              left: '20px',
+              top: '12px',
+              left: '12px',
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '6px 14px',
+              gap: '7px',
+              padding: '4px 10px',
               backgroundColor: 'rgba(0, 0, 0, 0.65)',
               backdropFilter: 'blur(12px)',
-              borderRadius: '8px',
+              borderRadius: '7px',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               fontSize: '11px',
               fontWeight: '600',
               color: '#9ca3af',
-              letterSpacing: '0.04em'
+              letterSpacing: '0.03em'
             }}>
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }} />
               STAGE READY • {aspectRatio === '9:16' ? '1080×1920 (9:16)' : '1920×1080 (16:9)'}
             </div>
 
             {/* Center Action Card */}
-            <div style={{
-              maxWidth: '430px',
+            <div className="atd-stage-empty-card" style={{
+              maxWidth: '410px',
               width: '100%',
               backgroundColor: 'rgba(16, 17, 22, 0.88)',
               backdropFilter: 'blur(24px)',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '16px',
-              padding: '32px 24px',
+              borderRadius: '14px',
+              padding: '22px 20px',
               textAlign: 'center',
               boxShadow: '0 24px 50px rgba(0, 0, 0, 0.75)'
             }}>
-              <div style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '16px',
+              <div className="atd-stage-empty-icon" style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
                 background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(56, 189, 248, 0.25) 100%)',
                 border: '1px solid rgba(99, 102, 241, 0.45)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                margin: '0 auto 16px auto',
+                margin: '0 auto 12px auto',
                 color: '#818cf8',
                 boxShadow: '0 0 24px rgba(99, 102, 241, 0.2)'
               }}>
-                <Sparkles size={28} />
+                <Sparkles size={22} />
               </div>
 
-              <h3 style={{
-                fontSize: '19px',
+              <h3 className="atd-stage-empty-title" style={{
+                fontSize: '17px',
                 fontWeight: '700',
                 fontFamily: 'Outfit, sans-serif',
                 color: '#ffffff',
-                marginBottom: '8px'
+                margin: '0 0 6px 0'
               }}>
                 Clean Studio Stage
               </h3>
 
-              <p style={{
-                fontSize: '13px',
+              <p className="atd-stage-empty-desc" style={{
+                fontSize: '12.5px',
                 color: '#9ca3af',
-                lineHeight: '1.5',
-                marginBottom: '22px'
+                lineHeight: '1.45',
+                margin: '0 0 16px 0'
               }}>
                 Your stage is clean and ready. Add an animated character or set a background plate to begin.
               </p>
 
               <div style={{
                 display: 'flex',
-                gap: '10px',
+                gap: '8px',
                 justifyContent: 'center',
                 flexWrap: 'wrap'
               }}>
                 {onOpenCharacterSelector && (
                   <button
                     type="button"
+                    className="atd-stage-empty-btn"
                     onClick={onOpenCharacterSelector}
                     style={{
                       display: 'flex',
@@ -1224,14 +1534,14 @@ export default function CharacterPreview({
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '8px',
-                      padding: '9px 16px',
-                      fontSize: '13px',
+                      padding: '8px 14px',
+                      fontSize: '12.5px',
                       fontWeight: '600',
                       cursor: 'pointer',
                       boxShadow: '0 4px 14px rgba(66, 133, 244, 0.35)'
                     }}
                   >
-                    <User size={15} />
+                    <User size={14} />
                     Add Character
                   </button>
                 )}
@@ -1239,6 +1549,7 @@ export default function CharacterPreview({
                 {onOpenScenesDrawer && (
                   <button
                     type="button"
+                    className="atd-stage-empty-btn"
                     onClick={onOpenScenesDrawer}
                     style={{
                       display: 'flex',
@@ -1248,13 +1559,13 @@ export default function CharacterPreview({
                       color: '#e5e7eb',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
                       borderRadius: '8px',
-                      padding: '9px 16px',
-                      fontSize: '13px',
+                      padding: '8px 14px',
+                      fontSize: '12.5px',
                       fontWeight: '600',
                       cursor: 'pointer'
                     }}
                   >
-                    <ImageIcon size={15} />
+                    <ImageIcon size={14} />
                     Add Background
                   </button>
                 )}
@@ -1262,6 +1573,7 @@ export default function CharacterPreview({
                 {onLoadDemoScene && (
                   <button
                     type="button"
+                    className="atd-stage-empty-btn"
                     onClick={onLoadDemoScene}
                     style={{
                       display: 'flex',
@@ -1271,13 +1583,13 @@ export default function CharacterPreview({
                       color: '#9ca3af',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
                       borderRadius: '8px',
-                      padding: '9px 14px',
+                      padding: '8px 12px',
                       fontSize: '12px',
                       fontWeight: '500',
                       cursor: 'pointer'
                     }}
                   >
-                    <Film size={14} />
+                    <Film size={13} />
                     Load Demo
                   </button>
                 )}
@@ -1297,7 +1609,7 @@ export default function CharacterPreview({
           return (
             <div
               key={propItem.uid}
-              onMouseDown={(e) => handlePropMouseDown(e, propItem)}
+              onPointerDown={(e) => handlePropMouseDown(e, propItem)}
               style={{
                 position: 'absolute',
                 bottom: `${pY}%`,
@@ -1305,6 +1617,7 @@ export default function CharacterPreview({
                 transform: `translateX(-50%) rotate(${propItem.rotation ?? 0}deg) ${pFlip ? 'scaleX(-1)' : 'scaleX(1)'}`,
                 transformOrigin: 'bottom center',
                 cursor: propItem.locked ? 'not-allowed' : isDraggingProp ? 'grabbing' : 'grab',
+                touchAction: 'none',
                 filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.6))',
                 opacity: (propItem.opacity ?? 100) / 100,
                 zIndex: propItem.zIndex ?? 12,
@@ -1320,11 +1633,16 @@ export default function CharacterPreview({
                 <img
                   src={propItem.prop.url || propItem.prop.thumbnail || propItem.prop.image}
                   alt={propItem.prop.name}
+                  draggable={false}
                   style={{
-                    height: `${propItem.scale ?? 90}px`,
+                    height: `${Math.max(18, Math.round((propItem.scale ?? 90) * stageZoom))}px`,
+                    width: 'auto',
+                    maxWidth: 'none',
                     objectFit: 'contain',
+                    imageRendering: getImageRenderingCss(propItem.prop),
                     display: 'block',
-                    pointerEvents: 'none'
+                    pointerEvents: 'none',
+                    userSelect: 'none'
                   }}
                 />
                 {isPropActive && (
@@ -1393,23 +1711,25 @@ export default function CharacterPreview({
         {layerVisibility?.text !== false && textOverlays && textOverlays.map((item) => {
           if (item.visible === false) return null;
           const isTxtActive = item.id === activeTextId;
+          const textScale = Math.max(10, Math.round((item.fontSize || 24) * (scaledWidth / 880) * 10) / 10);
           return (
             <div
               key={item.id}
-              onMouseDown={(e) => handleTextMouseDown(e, item)}
+              onPointerDown={(e) => handleTextMouseDown(e, item)}
               style={{
                 position: 'absolute',
                 top: `${item.y}%`,
                 left: `${item.x}%`,
                 transform: 'translate(-50%, -50%)',
                 color: item.color || '#fff',
-                fontSize: `clamp(11px, ${((item.fontSize || 24) / 8.8).toFixed(2)}vw, ${item.fontSize || 24}px)`,
+                fontSize: `${textScale}px`,
                 fontWeight: item.type === 'title' ? 900 : item.type === 'subtitle' ? 700 : 500,
                 textShadow: '0 2px 10px rgba(0,0,0,0.85), 0 0 20px rgba(0,0,0,0.6)',
                 zIndex: item.zIndex ?? 14,
                 pointerEvents: 'auto',
                 cursor: draggingTextId === item.id ? 'grabbing' : 'grab',
-                padding: 'clamp(3px, 0.6vw, 6px) clamp(7px, 1.2vw, 14px)',
+                touchAction: 'none',
+                padding: `${Math.max(3, Math.round(5 * (scaledWidth / 880)))}px ${Math.max(7, Math.round(12 * (scaledWidth / 880)))}px`,
                 borderRadius: '8px',
                 backgroundColor: 'rgba(0,0,0,0.4)',
                 backdropFilter: 'blur(6px)',
@@ -1515,7 +1835,7 @@ export default function CharacterPreview({
                   <div
                     key={pt.key}
                     data-path-handle={pt.key}
-                    onMouseDown={(e) => {
+                    onPointerDown={(e) => {
                       e.stopPropagation();
                       e.preventDefault();
                       setDraggingPathHandle({ targetType: pathTargetType, targetUid: pathTarget.uid, handle: pt.key });
@@ -1538,6 +1858,7 @@ export default function CharacterPreview({
                       alignItems: 'center',
                       justifyContent: 'center',
                       cursor: 'grab',
+                      touchAction: 'none',
                       pointerEvents: 'auto',
                       boxShadow: '0 2px 10px rgba(0,0,0,0.7)',
                       zIndex: 22
@@ -1552,54 +1873,48 @@ export default function CharacterPreview({
         )}
         </div>{/* End Scene Camera Viewport Wrapper */}
 
-        {/* Canvas Pixel Rulers (Top & Left) */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '14px',
-          backgroundColor: 'rgba(0, 0, 0, 0.45)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0 8px',
-          pointerEvents: 'none',
-          zIndex: 14
-        }}>
-          {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(pct => (
-            <span key={pct} style={{ fontSize: '0.5rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.3)', fontFamily: 'monospace' }}>
-              {pct}%
-            </span>
-          ))}
-        </div>
-        <div style={{
-          position: 'absolute',
-          top: '14px',
-          left: 0,
-          bottom: 0,
-          width: '14px',
-          backgroundColor: 'rgba(0, 0, 0, 0.45)',
-          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '8px 0',
-          pointerEvents: 'none',
-          zIndex: 14
-        }}>
-          {[0, 25, 50, 75, 100].map(pct => (
-            <span key={pct} style={{ fontSize: '0.45rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.3)', fontFamily: 'monospace' }}>
-              {pct}
-            </span>
-          ))}
-        </div>
-
-        {/* Rule-of-Thirds & Snap Grid Overlay */}
+        {/* Rule-of-Thirds, Rulers & Snap Grid Overlay (Only visible when Grid is toggled ON so background fills 100% edge-to-edge) */}
         {showGrid && (
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 14 }}>
+            <div style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '14px',
+              backgroundColor: 'rgba(0, 0, 0, 0.45)',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '0 8px'
+            }}>
+              {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(pct => (
+                <span key={pct} style={{ fontSize: '0.5rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.3)', fontFamily: 'monospace' }}>
+                  {pct}%
+                </span>
+              ))}
+            </div>
+            <div style={{
+              position: 'absolute',
+              top: '14px',
+              left: 0,
+              bottom: 0,
+              width: '14px',
+              backgroundColor: 'rgba(0, 0, 0, 0.45)',
+              borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '8px 0'
+            }}>
+              {[0, 25, 50, 75, 100].map(pct => (
+                <span key={pct} style={{ fontSize: '0.45rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.3)', fontFamily: 'monospace' }}>
+                  {pct}
+                </span>
+              ))}
+            </div>
             <div style={{ position: 'absolute', left: '33.33%', top: 0, bottom: 0, width: '1px', backgroundColor: 'rgba(255, 255, 255, 0.2)' }} />
             <div style={{ position: 'absolute', left: '66.66%', top: 0, bottom: 0, width: '1px', backgroundColor: 'rgba(255, 255, 255, 0.2)' }} />
             <div style={{ position: 'absolute', top: '33.33%', left: 0, right: 0, height: '1px', backgroundColor: 'rgba(255, 255, 255, 0.2)' }} />
@@ -1650,7 +1965,7 @@ export default function CharacterPreview({
                 <div
                   key={fr.key}
                   data-camera-frame={fr.key}
-                  onMouseDown={(e) => {
+                  onPointerDown={(e) => {
                     e.stopPropagation();
                     e.preventDefault();
                     setDraggingCamFrame(fr.key);
@@ -1672,6 +1987,7 @@ export default function CharacterPreview({
                     backgroundColor: 'rgba(15, 23, 42, 0.1)',
                     borderRadius: '6px',
                     cursor: 'grab',
+                    touchAction: 'none',
                     pointerEvents: 'auto',
                     boxSizing: 'border-box'
                   }}
@@ -1715,591 +2031,282 @@ export default function CharacterPreview({
             Click anywhere on canvas to set Path Destination (B)
           </div>
         )}
+      </div>
+      </div>
 
-        {/* Top Left Stage Info */}
-        {/* Unified Top Bar: Stage Status Badge + Quick Controls (wraps cleanly, zero overlap) */}
-        <div style={{
-          position: 'absolute',
-          top: '10px',
-          left: '10px',
-          right: '10px',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '6px',
-          zIndex: 15,
-          pointerEvents: 'none'
-        }}>
-        <div className="atd-stage-left-badge" style={{
-          position: 'relative',
-          backgroundColor: 'rgba(0,0,0,0.75)',
-          backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(255,255,255,0.12)',
-          padding: '5px 10px',
-          borderRadius: '10px',
-          fontSize: '0.72rem',
-          fontWeight: 700,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          pointerEvents: 'auto',
-          maxWidth: '100%'
-        }}>
-          <div style={{
-            width: '8px',
-            height: '8px',
-            borderRadius: '50%',
-            backgroundColor: isPlaying ? '#4ade80' : '#fbbf24',
-            boxShadow: isPlaying ? '0 0 8px #4ade80' : 'none',
-            flexShrink: 0
-          }} />
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '190px' }}>
-            2D Spine ({stageActors.length > 1 ? `${stageActors.length} Actors • ${activeActorObj?.character?.name || ''}` : (activeActorObj?.character?.name || 'Stage Ready')})
-          </span>
-          <span style={{
-            fontSize: '0.65rem',
-            padding: '2px 6px',
-            borderRadius: '4px',
-            backgroundColor: 'rgba(255,255,255,0.1)',
-            color: 'rgba(255,255,255,0.7)',
-            flexShrink: 0
-          }}>
-            {aspectRatio}
-          </span>
-        </div>
-
-        {/* Top Right Quick Controls (wrappable inside canvas viewport so nothing clips) */}
-        <div className="atd-stage-top-controls" style={{
-          position: 'relative',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          gap: '5px',
-          pointerEvents: 'auto',
-          marginLeft: 'auto',
-          maxWidth: '100%'
-        }}>
-          {(onOpenAddCharacter || onOpenCharacterSelector) && (
-            <button
-              type="button"
-              onClick={onOpenAddCharacter || onOpenCharacterSelector}
-              title="Add Character to Stage"
-              style={{
-                padding: '6px 11px',
-                borderRadius: '8px',
-                backgroundColor: 'rgba(16, 185, 129, 0.22)',
-                border: '1px solid rgba(16, 185, 129, 0.45)',
-                color: '#6ee7b7',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                backdropFilter: 'blur(6px)'
-              }}
-            >
-              <Plus size={13} />
-              <span>Add Actor</span>
-            </button>
-          )}
-          {stageActors.length > 0 && onClearStage && (
-            <button
-              type="button"
-              onClick={onClearStage}
-              title="Clear Canvas Stage"
-              style={{
-                padding: '6px 11px',
-                borderRadius: '8px',
-                backgroundColor: 'rgba(239, 68, 68, 0.2)',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
-                color: '#fca5a5',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                backdropFilter: 'blur(6px)',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <Trash2 size={13} />
-              <span>Clear Stage</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setMotionPreviewMode(prev => prev === 'action_gif' ? 'auto' : 'action_gif')}
-            title="Switch between Live Spine 2D Character Rig and Official Motion Action GIF"
+        {/* Stage Popovers for Backdrop, Camera/Angle, and Motion Path (pinned cleanly outside zoomed scroll frame) */}
+        {isBackdropMenuOpen && (
+          <div
+            data-stage-popover="backdrop"
+            onClick={(e) => e.stopPropagation()}
             style={{
-              padding: '6px 12px',
-              borderRadius: '8px',
-              backgroundColor: motionPreviewMode === 'action_gif' ? '#8b5cf6' : 'rgba(59, 130, 246, 0.28)',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
-              color: '#fff',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              cursor: 'pointer',
+              position: 'absolute',
+              top: '10px',
+              right: '12px',
+              backgroundColor: '#111215',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              borderRadius: '10px',
+              padding: '6px',
               display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              backdropFilter: 'blur(6px)'
+              flexDirection: 'column',
+              gap: '3px',
+              width: '220px',
+              maxHeight: 'calc(100% - 24px)',
+              overflowY: 'auto',
+              boxShadow: '0 14px 34px rgba(0,0,0,0.88)',
+              zIndex: 45
             }}
           >
-            <Film size={14} />
-            <span>{motionPreviewMode === 'action_gif' ? 'Action GIF' : 'Spine 2D Rig'}</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="canvas-path-btn"
-            onClick={() => {
-              setIsCameraMenuOpen(false);
-              setIsBackdropMenuOpen(false);
-              if (onTogglePathMode) onTogglePathMode();
-              setIsPathMenuOpen(p => !p);
-              if (!pathTarget?.motionPath?.enabled && pathTarget && onToggleMotionPath) {
-                onToggleMotionPath(pathTargetType, pathTarget.uid, true);
-              }
-            }}
-            title="Animate Scene Motion Path (A → B)"
-            style={{
-              padding: '6px 11px',
-              borderRadius: '8px',
-              backgroundColor: (isPathMode || isPathMenuOpen || pathTarget?.motionPath?.enabled) ? 'rgba(245, 158, 11, 0.28)' : 'rgba(0, 0, 0, 0.72)',
-              border: (isPathMode || pathTarget?.motionPath?.enabled) ? '1px solid #f59e0b' : '1px solid rgba(255, 255, 255, 0.16)',
-              color: (isPathMode || pathTarget?.motionPath?.enabled) ? '#fde68a' : '#fff',
-              fontSize: '0.74rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              backdropFilter: 'blur(6px)'
-            }}
-          >
-            <Route size={13} />
-            <span>Path</span>
-          </button>
-
-          {/* On-Canvas Camera & Angle Switcher (Shot Presets, Camera Angle, Turnaround Angle, Frame A/B) */}
-          <div style={{ position: 'relative' }}>
             <button
               type="button"
-              data-testid="canvas-camera-btn"
               onClick={() => {
+                onSelectBg('/assets/backgrounds/CM2000335/templates/1.webp');
                 setIsBackdropMenuOpen(false);
-                setIsPathMenuOpen(false);
-                setIsCameraMenuOpen(p => !p);
               }}
-              title="Scene Camera Shots, Camera Angles & Character Turnaround"
               style={{
-                padding: '6px 11px',
-                borderRadius: '8px',
-                backgroundColor: (isCameraMenuOpen || cameraState?.showFrames || liveCam.active) ? 'rgba(249, 115, 22, 0.28)' : 'rgba(0, 0, 0, 0.72)',
-                border: (isCameraMenuOpen || cameraState?.showFrames || liveCam.active) ? '1px solid #fb923c' : '1px solid rgba(255, 255, 255, 0.16)',
-                color: (isCameraMenuOpen || cameraState?.showFrames || liveCam.active) ? '#fed7aa' : '#fff',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '5px',
-                backdropFilter: 'blur(6px)'
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: (currentBg === '/assets/backgrounds/CM2000335/templates/1.webp' || currentBg === 'studio') ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
+                border: 'none',
+                color: (currentBg === '/assets/backgrounds/CM2000335/templates/1.webp' || currentBg === 'studio') ? '#60a5fa' : '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
               }}
             >
-              <Camera size={13} />
-              <span>Camera &amp; Angle</span>
+              <span>🌅</span>
+              <span>Village Riverbank (HD Scene)</span>
             </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={onToggleFlipX}
-            title="Flip Character Horizontally"
-            style={{
-              padding: '6px 12px',
-              borderRadius: '8px',
-              backgroundColor: isFlippedX ? '#4285F4' : 'rgba(0, 0, 0, 0.7)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#fff',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              backdropFilter: 'blur(6px)'
-            }}
-          >
-            <FlipHorizontal size={14} />
-            <span>Flip X</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleToggleGrid}
-            title="Toggle Rule-of-Thirds Grid (G)"
-            style={{
-              padding: '6px 10px',
-              borderRadius: '8px',
-              backgroundColor: showGrid ? '#4285F4' : 'rgba(0, 0, 0, 0.7)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#fff',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              backdropFilter: 'blur(6px)'
-            }}
-          >
-            <Grid size={13} />
-            <span>Grid</span>
-          </button>
-
-          {onToggleSafeZones && (
             <button
               type="button"
-              onClick={onToggleSafeZones}
-              title="Toggle Broadcast Safe Zones"
+              onClick={() => {
+                onSelectBg('/assets/backgrounds/CM2000335/templates/2.webp');
+                setIsBackdropMenuOpen(false);
+              }}
               style={{
-                padding: '6px 10px',
-                borderRadius: '8px',
-                backgroundColor: showSafeZones ? '#f59e0b' : 'rgba(0, 0, 0, 0.7)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: showSafeZones ? '#111' : '#fff',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
-                backdropFilter: 'blur(6px)'
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: currentBg === '/assets/backgrounds/CM2000335/templates/2.webp' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
+                border: 'none',
+                color: currentBg === '/assets/backgrounds/CM2000335/templates/2.webp' ? '#60a5fa' : '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
               }}
             >
-              <Maximize2 size={12} />
-              <span>Safe</span>
+              <span>🛕</span>
+              <span>Temple Grove (HD Scene)</span>
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={handleCenter}
-            title="Center Actor (X: 50%, Y: 12%)"
-            style={{
-              padding: '6px 10px',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(0, 0, 0, 0.7)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#fff',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              backdropFilter: 'blur(6px)'
-            }}
-          >
-            <RotateCcw size={13} />
-            <span>Center</span>
-          </button>
-
-          {/* Quick Backdrop Switcher Menu */}
-          <div style={{ position: 'relative' }}>
             <button
               type="button"
-              onClick={() => setIsBackdropMenuOpen(!isBackdropMenuOpen)}
-              title="Change Stage Backdrop"
+              onClick={() => {
+                onSelectBg('/assets/backgrounds/CM2000335/templates/3.webp');
+                setIsBackdropMenuOpen(false);
+              }}
               style={{
-                padding: '6px 12px',
-                borderRadius: '8px',
-                backgroundColor: currentBg === 'studio' ? 'rgba(66, 133, 244, 0.22)' : 'rgba(0, 0, 0, 0.7)',
-                border: currentBg === 'studio' ? '1px solid #4285F4' : '1px solid rgba(255, 255, 255, 0.15)',
-                color: currentBg === 'studio' ? '#60a5fa' : '#fff',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '5px',
-                backdropFilter: 'blur(6px)'
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: currentBg === '/assets/backgrounds/CM2000335/templates/3.webp' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
+                border: 'none',
+                color: currentBg === '/assets/backgrounds/CM2000335/templates/3.webp' ? '#60a5fa' : '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
               }}
             >
-              <ImageIcon size={13} />
-              <span>Backdrop</span>
+              <span>🏰</span>
+              <span>Fortress Courtyard (HD Scene)</span>
             </button>
-
-            {isBackdropMenuOpen && (
-              <div
+            <button
+              type="button"
+              onClick={() => {
+                onSelectBg('/assets/backgrounds/CM2000335/templates/4.webp');
+                setIsBackdropMenuOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: currentBg === '/assets/backgrounds/CM2000335/templates/4.webp' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
+                border: 'none',
+                color: currentBg === '/assets/backgrounds/CM2000335/templates/4.webp' ? '#60a5fa' : '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <span>🏞️</span>
+              <span>Golden Valley (HD Scene)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { onSelectBg('transparent'); setIsBackdropMenuOpen(false); }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: currentBg === 'transparent' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
+                border: 'none',
+                color: currentBg === 'transparent' ? '#60a5fa' : '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <span>🏁</span>
+              <span>Transparent (Alpha Grid)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { onSelectBg('#00b140'); setIsBackdropMenuOpen(false); }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: currentBg === '#00b140' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
+                border: 'none',
+                color: currentBg === '#00b140' ? '#4ade80' : '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <span>🟩</span>
+              <span>Chroma Green Screen</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onSelectBg('/assets/backgrounds/CM2000348/templates/1.webp');
+                setIsBackdropMenuOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: 'transparent',
+                border: 'none',
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <span>🏙️</span>
+              <span>Aesthetic City Night</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onSelectBg('/assets/backgrounds/CM2000335/templates/3.webp');
+                setIsBackdropMenuOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: 'transparent',
+                border: 'none',
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <span>🌳</span>
+              <span>Scenic Mountain River</span>
+            </button>
+            <div style={{ height: '1px', backgroundColor: 'rgba(255,255,255,0.08)', margin: '2px 0' }} />
+            <button
+              type="button"
+              onClick={() => {
+                if (fileInputRef.current) fileInputRef.current.click();
+                setIsBackdropMenuOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                background: 'rgba(66, 133, 244, 0.1)',
+                border: 'none',
+                color: '#60a5fa',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <Upload size={13} />
+              <span>Upload Custom Image...</span>
+            </button>
+            {onOpenBackgroundInspector && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenBackgroundInspector();
+                  setIsBackdropMenuOpen(false);
+                }}
                 style={{
-                  position: 'absolute',
-                  top: '100%',
-                  right: 0,
-                  marginTop: '6px',
-                  backgroundColor: '#111215',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '10px',
-                  padding: '6px',
                   display: 'flex',
-                  flexDirection: 'column',
-                  gap: '3px',
-                  width: '215px',
-                  boxShadow: '0 12px 32px rgba(0,0,0,0.85)',
-                  zIndex: 40
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '7px 10px',
+                  borderRadius: '6px',
+                  background: 'rgba(16, 185, 129, 0.12)',
+                  border: 'none',
+                  color: '#6ee7b7',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  textAlign: 'left'
                 }}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBg('https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp');
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: (currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp' || currentBg === 'studio') ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                    border: 'none',
-                    color: (currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp' || currentBg === 'studio') ? '#60a5fa' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🌅</span>
-                  <span>Village Riverbank (HD Scene)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBg('https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp');
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                    border: 'none',
-                    color: currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp' ? '#60a5fa' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🛕</span>
-                  <span>Temple Grove (HD Scene)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBg('https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp');
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                    border: 'none',
-                    color: currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp' ? '#60a5fa' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🏰</span>
-                  <span>Fortress Courtyard (HD Scene)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBg('https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp');
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                    border: 'none',
-                    color: currentBg === 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp' ? '#60a5fa' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🏞️</span>
-                  <span>Golden Valley (HD Scene)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { onSelectBg('transparent'); setIsBackdropMenuOpen(false); }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: currentBg === 'transparent' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                    border: 'none',
-                    color: currentBg === 'transparent' ? '#60a5fa' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🏁</span>
-                  <span>Transparent (Alpha Grid)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { onSelectBg('#00b140'); setIsBackdropMenuOpen(false); }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: currentBg === '#00b140' ? 'rgba(66, 133, 244, 0.2)' : 'transparent',
-                    border: 'none',
-                    color: currentBg === '#00b140' ? '#4ade80' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🟩</span>
-                  <span>Chroma Green Screen</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBg('https://assets.autodraft.in/custom-models/CM2000348/templates/1.webp');
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: 'transparent',
-                    border: 'none',
-                    color: '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🏙️</span>
-                  <span>Aesthetic City Night</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectBg('https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp');
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: 'transparent',
-                    border: 'none',
-                    color: '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <span>🌳</span>
-                  <span>Scenic Mountain River</span>
-                </button>
-                <div style={{ height: '1px', backgroundColor: 'rgba(255,255,255,0.08)', margin: '2px 0' }} />
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (fileInputRef.current) fileInputRef.current.click();
-                    setIsBackdropMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '7px 10px',
-                    borderRadius: '6px',
-                    background: 'rgba(66, 133, 244, 0.1)',
-                    border: 'none',
-                    color: '#60a5fa',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  <Upload size={13} />
-                  <span>Upload Custom Image...</span>
-                </button>
-              </div>
+                <ImageIcon size={13} />
+                <span>Edit Background Fit &amp; FX...</span>
+              </button>
             )}
           </div>
+        )}
 
-          {/* Hidden File Input for Custom Background Upload */}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            style={{ display: 'none' }}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                  if (onSelectBg) onSelectBg(ev.target.result);
-                };
-                reader.readAsDataURL(file);
-              }
-            }}
-          />
-        </div>
-        </div>
-
-        {/* Stage Popovers for Camera/Angle and Motion Path (rendered outside toolbar so mobile never clips) */}
         {isCameraMenuOpen && (
           <div
             data-stage-popover="camera"
             onClick={(e) => e.stopPropagation()}
             style={{
               position: 'absolute',
-              top: '78px',
+              top: '10px',
               right: '12px',
               width: 'min(280px, calc(100% - 24px))',
-              maxHeight: 'calc(100% - 92px)',
+              maxHeight: 'calc(100% - 24px)',
               overflowY: 'auto',
               backgroundColor: '#111215',
               border: '1px solid rgba(249, 115, 22, 0.35)',
@@ -2393,28 +2400,34 @@ export default function CharacterPreview({
               </div>
             )}
 
-            {onAngleChange && activeActorObj && (
+            {onAngleChange && activeActorObj && (() => {
+              const allSix = getCharacterAllSixViews(activeActorObj.character);
+              const verifiedCount = allSix.filter((v) => v.available).length;
+              return (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', paddingTop: '6px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                 <span style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(255,255,255,0.55)' }}>
-                  Actor View Angle ({activeActorObj.character?.name?.split(' ')[0]})
+                  Actor View Angle ({activeActorObj.character?.name?.split(' ')[0]} · {verifiedCount}/6)
                 </span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                  {AUTODRAFT_POSES.map(({ pose, label }) => {
-                    const sel = (activeActorObj.angle || selectedAngle) === pose;
+                  {allSix.map(({ pose, label, available }) => {
+                    const sel = resolveSupportedPose(activeActorObj.character, activeActorObj.angle || selectedAngle) === pose;
                     return (
                       <button
                         key={pose}
                         type="button"
-                        onClick={() => onAngleChange(pose)}
+                        disabled={!available}
+                        title={available ? `Switch to verified ${label} rig` : `${label} rig unavailable from upstream auth/CDN`}
+                        onClick={() => available && onAngleChange(pose)}
                         style={{
                           padding: '3px 6px',
                           borderRadius: '5px',
                           border: sel ? '1px solid #4285F4' : '1px solid rgba(255,255,255,0.1)',
                           backgroundColor: sel ? 'rgba(66,133,244,0.25)' : 'rgba(255,255,255,0.05)',
-                          color: sel ? '#93c5fd' : '#cbd5e1',
+                          color: sel ? '#93c5fd' : available ? '#cbd5e1' : 'rgba(148,163,184,0.45)',
+                          opacity: available ? 1 : 0.48,
                           fontSize: '0.6rem',
                           fontWeight: 700,
-                          cursor: 'pointer'
+                          cursor: available ? 'pointer' : 'not-allowed'
                         }}
                       >
                         {label}
@@ -2423,7 +2436,8 @@ export default function CharacterPreview({
                   })}
                 </div>
               </div>
-            )}
+              );
+            })()}
 
             {onCameraStateChange && (
               <div style={{ display: 'flex', gap: '6px', paddingTop: '6px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
@@ -2472,10 +2486,10 @@ export default function CharacterPreview({
             onClick={(e) => e.stopPropagation()}
             style={{
               position: 'absolute',
-              top: '78px',
+              top: '10px',
               right: '12px',
               width: 'min(256px, calc(100% - 24px))',
-              maxHeight: 'calc(100% - 92px)',
+              maxHeight: 'calc(100% - 24px)',
               overflowY: 'auto',
               backgroundColor: '#111215',
               border: '1px solid rgba(245, 158, 11, 0.35)',
@@ -2580,51 +2594,12 @@ export default function CharacterPreview({
             )}
           </div>
         )}
+      </div>
 
-        {/* Bottom-Left Live Canvas Coordinates Status Pill */}
-        <div className="atd-hide-mobile" style={{
-          position: 'absolute',
-          bottom: '16px',
-          left: '16px',
-          backgroundColor: 'rgba(0, 0, 0, 0.75)',
-          backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '20px',
-          padding: '4px 12px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          fontSize: '0.65rem',
-          fontWeight: 700,
-          color: 'rgba(255, 255, 255, 0.65)',
-          zIndex: 15,
-          pointerEvents: 'none',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
-        }}>
-          <span>Actors: <strong style={{ color: '#60a5fa' }}>{stageActors.length}</strong></span>
-          <span>X: <strong style={{ color: '#60a5fa' }}>{Math.round((activeActorObj?.x ?? canvasCharX) * 10) / 10}%</strong></span>
-          <span>Y: <strong style={{ color: '#60a5fa' }}>{Math.round((activeActorObj?.y ?? canvasCharY) * 10) / 10}%</strong></span>
-          <span>Scale: <strong style={{ color: '#4ade80' }}>{activeActorObj?.scale ?? charScale}px</strong></span>
-          <span>Rot: <strong style={{ color: '#c084fc' }}>{activeActorObj?.rotation ?? actorRotation}°</strong></span>
-          <span>Cam: <strong style={{ color: '#fb923c' }}>{liveCam.zoom}x</strong></span>
-          {pathTarget?.motionPath?.enabled && (
-            <span style={{ color: '#fbbf24' }}>Path ON</span>
-          )}
-          <span>{(activeActorObj?.isFlippedX ?? isFlippedX) ? 'Flipped X' : 'Normal'}</span>
-        </div>
-
-        {/* Center-Bottom Floating Play/Pause Pill (AutoDraft Spec) */}
-        {onTogglePlay && (
-          <div style={{
-            position: 'absolute',
-            bottom: '20px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 25,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px'
-          }}>
+      {/* Band 3: Stage Transport & Telemetry Footer */}
+      <div className="atd-canvas-footer">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+          {onTogglePlay && (
             <button
               type="button"
               onClick={(e) => {
@@ -2632,25 +2607,38 @@ export default function CharacterPreview({
                 onTogglePlay();
               }}
               title={isPlaying ? 'Pause (Space)' : 'Play Animation'}
-              style={{
-                width: '50px',
-                height: '50px',
-                borderRadius: '0.5rem',
-                backgroundColor: isPlaying ? '#4285F4' : '#131516',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#fff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.7)',
-                transition: 'all 0.15s ease'
-              }}
+              className="atd-btn-tool is-primary"
+              style={{ height: '28px', padding: '0 12px', flexShrink: 0 }}
             >
-              {isPlaying ? <Pause size={24} /> : <Play size={24} style={{ marginLeft: '2px' }} />}
+              {isPlaying ? <Pause size={13} /> : <Play size={13} />}
+              <span>{isPlaying ? 'Pause' : 'Play Scene'}</span>
             </button>
-          </div>
-        )}
+          )}
+          <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.58)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+            Actors: <strong style={{ color: '#93c5fd' }}>{stageActors.length}</strong>
+          </span>
+        </div>
+
+        <div className="atd-hide-mobile" style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          flexWrap: 'wrap',
+          justifyContent: 'flex-end',
+          fontSize: '0.7rem',
+          fontWeight: 600,
+          color: 'rgba(255, 255, 255, 0.58)'
+        }}>
+          <span>X: <strong style={{ color: '#93c5fd' }}>{Math.round((activeActorObj?.x ?? canvasCharX) * 10) / 10}%</strong></span>
+          <span>Y: <strong style={{ color: '#93c5fd' }}>{Math.round((activeActorObj?.y ?? canvasCharY) * 10) / 10}%</strong></span>
+          <span>Scale: <strong style={{ color: '#6ee7b7' }}>{activeActorObj?.scale ?? charScale}px</strong></span>
+          <span>Rot: <strong style={{ color: '#d8b4fe' }}>{activeActorObj?.rotation ?? actorRotation}°</strong></span>
+          <span>Cam: <strong style={{ color: '#fdba74' }}>{liveCam.zoom}x</strong></span>
+          {pathTarget?.motionPath?.enabled && (
+            <span style={{ color: '#fcd34d', fontWeight: 700 }}>Path ON</span>
+          )}
+          <span style={{ color: 'rgba(255, 255, 255, 0.45)' }}>{(activeActorObj?.isFlippedX ?? isFlippedX) ? 'Flipped X' : 'Normal'}</span>
+        </div>
       </div>
     </div>
   );

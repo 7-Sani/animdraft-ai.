@@ -1,6 +1,7 @@
 import React from 'react';
 import { Search, X, ChevronLeft, Plus } from 'lucide-react';
-import { AUTODRAFT_POSES } from '../../data/autodraftAnimations';
+import { getCharacterAllSixViews, hasDedicatedFrontRig, resolveSupportedPose } from '../../utils/sceneAnimationMath';
+import { getLocalCharacterPortraitUrl } from '../../utils/spineConverter';
 
 // AutoDraft Official Animation Header & Filters
 export default function AnimationFilters({
@@ -8,7 +9,7 @@ export default function AnimationFilters({
   onBackToCharacters,
   searchQuery,
   onSearchChange,
-  selectedAngle = 'front',
+  selectedAngle = 'front-side',
   onAngleChange,
   actors = [],
   activeActorId = null,
@@ -16,9 +17,14 @@ export default function AnimationFilters({
   onAddActor,
   onRemoveActor
 }) {
-  const charThumb = (selectedAngle === 'front' && character?.frontAvatar)
-    ? character.frontAvatar
-    : (character?.avatar || character?.sideAvatar || `https://assets.autodraft.kr/canvas-animations/characters/${character?.baseId || character?.id || 'deepak'}/Idle.png`);
+  const hasFront = hasDedicatedFrontRig(character);
+  const allSixViews = getCharacterAllSixViews(character);
+  const verifiedCount = allSixViews.filter((v) => v.available).length;
+  const activePose = resolveSupportedPose(character, selectedAngle);
+
+  const charThumb = (activePose === 'front' && hasFront)
+    ? '/assets/animations/thumbnails/front/Idle.gif'
+    : getLocalCharacterPortraitUrl(character);
 
   const charDisplayName = (character?.name || 'Deepak').replace(/\(.*\)/, '').trim();
 
@@ -176,7 +182,7 @@ export default function AnimationFilters({
                 objectPosition: 'top'
               }}
               onError={(e) => {
-                e.target.src = 'https://assets.autodraft.kr/thumbnails/thumbnail.png';
+                e.target.src = '/assets/media/thumbnails/thumbnail.png';
               }}
             />
           </div>
@@ -266,43 +272,73 @@ export default function AnimationFilters({
         )}
       </div>
 
-      {/* 3. AutoDraft Pose Angle Filter Pills (F7r component) */}
+      {/* 3. All 6 Turnaround Views (Verified genuine rigs active; unavailable upstream views disabled cleanly without fake CSS rotation) */}
       <div style={{
         display: 'flex',
-        gap: '6px',
-        flexWrap: 'wrap',
+        flexDirection: 'column',
+        gap: '5px',
         userSelect: 'none'
       }}>
-        {AUTODRAFT_POSES.map(({ pose, label }) => {
-          const isSelected = selectedAngle === pose;
-          return (
-            <button
-              key={pose}
-              type="button"
-              onClick={() => onAngleChange(pose)}
-              style={{
-                borderRadius: '999px',
-                backgroundColor: isSelected ? 'white' : 'rgba(255, 255, 255, 0.12)',
-                color: isSelected ? '#111215' : 'rgba(255, 255, 255, 0.96)',
-                fontSize: '10px',
-                fontWeight: 600,
-                lineHeight: 1.1,
-                letterSpacing: '-0.01em',
-                cursor: 'pointer',
-                userSelect: 'none',
-                padding: '6px 12px',
-                textAlign: 'center',
-                border: 'none',
-                boxShadow: isSelected 
-                  ? '0 0 0 1px rgba(255, 255, 255, 0.08) inset' 
-                  : 'inset 0 1px 0 rgba(255, 255, 255, 0.04)',
-                transition: 'background-color 0.18s ease, color 0.18s ease'
-              }}
-            >
-              {label}
-            </button>
-          );
-        })}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '5px',
+          flexWrap: 'wrap'
+        }}>
+          {allSixViews.map(({ pose, folder, label, available }) => {
+            const isSelected = available && activePose === pose;
+            return (
+              <button
+                key={pose}
+                type="button"
+                data-pose-pill={pose}
+                data-pose-available={available ? 'true' : 'false'}
+                disabled={!available}
+                title={
+                  available
+                    ? `Switch to genuine ${label} Spine rig`
+                    : `${label} Spine rig unavailable locally (requires genuine .json/.atlas/.webp in public/assets/characters/${character?.baseId || character?.id}/${folder}/)`
+                }
+                onClick={() => available && onAngleChange && onAngleChange(pose)}
+                style={{
+                  borderRadius: '999px',
+                  backgroundColor: isSelected
+                    ? 'white'
+                    : available
+                    ? 'rgba(255, 255, 255, 0.14)'
+                    : 'rgba(255, 255, 255, 0.04)',
+                  color: isSelected
+                    ? '#111215'
+                    : available
+                    ? 'rgba(255, 255, 255, 0.96)'
+                    : 'rgba(255, 255, 255, 0.34)',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                  letterSpacing: '-0.01em',
+                  cursor: available ? 'pointer' : 'not-allowed',
+                  userSelect: 'none',
+                  padding: '5px 10px',
+                  textAlign: 'center',
+                  border: available ? 'none' : '1px dashed rgba(255, 255, 255, 0.14)',
+                  boxShadow: isSelected
+                    ? '0 0 0 1px rgba(255, 255, 255, 0.08) inset'
+                    : 'inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+                  transition: 'background-color 0.18s ease, color 0.18s ease'
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+        <span style={{
+          fontSize: '0.6rem',
+          color: 'rgba(255, 255, 255, 0.45)',
+          fontWeight: 600
+        }}>
+          {verifiedCount}/6 genuine rig views installed{verifiedCount < 6 ? ' · Side/Back rigs unavailable on public CDN' : ''}
+        </span>
       </div>
     </div>
   );

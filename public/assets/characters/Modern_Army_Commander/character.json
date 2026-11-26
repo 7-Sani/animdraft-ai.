@@ -1,0 +1,73 @@
+{
+  "id": "Modern_Army_Commander",
+  "baseId": "Modern_Army_Commander",
+  "name": "Army Commander",
+  "category": "Law & Military",
+  "tags": [
+    "Male",
+    "Military",
+    "Leader",
+    "Commander",
+    "Army",
+    "Indian",
+    "Javan",
+    "Javaan"
+  ],
+  "isAnimal": false,
+  "completeSixViews": false,
+  "verifiedViewsCount": 2,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": true,
+      "folder": "front",
+      "rigId": "Modern_Army_Commander_Front",
+      "status": "verified",
+      "json": "/assets/characters/Modern_Army_Commander/front/Modern_Army_Commander_Front.json",
+      "atlas": "/assets/characters/Modern_Army_Commander/front/Modern_Army_Commander_Front.atlas",
+      "webp": "/assets/characters/Modern_Army_Commander/front/Modern_Army_Commander_Front.webp",
+      "sharedBank": "/assets/characters/animations/front.json",
+      "animationsCount": 40
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Modern_Army_Commander",
+      "status": "verified",
+      "json": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.json",
+      "atlas": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.atlas",
+      "webp": "/assets/characters/Modern_Army_Commander/three-quarter-front/Modern_Army_Commander.webp",
+      "thumbnail": "/assets/characters/Modern_Army_Commander/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/default.json",
+      "animationsCount": 394
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

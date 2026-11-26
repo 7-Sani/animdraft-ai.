@@ -1315,7 +1315,7 @@ export default function CharactersPage() {
           {selectedAnim && (() => {
             const stageCatInfo = getAnimationCategoryInfo(selectedAnim);
             const StageCatIcon = stageCatInfo.Icon;
-            const animGifUrl = getAutodraftAnimationThumbnail(selectedAnim, animPoseAngle);
+            const animGifUrl = getAutodraftAnimationThumbnail(selectedAnim, animPoseAngle, true);
             const shouldUseGif = animStageMode === 'gif' && Boolean(animGifUrl);
             const actorAvatar = animPoseAngle === 'front' 
               ? (testCharForAnim?.frontAvatar || testCharForAnim?.avatar) 
@@ -1455,7 +1455,7 @@ export default function CharactersPage() {
                         transition: 'filter 0.2s'
                       }}
                       onError={(e) => {
-                        e.target.src = testCharForAnim?.sideAvatar || testCharForAnim?.avatar || 'https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png';
+                        e.target.src = testCharForAnim?.sideAvatar || testCharForAnim?.avatar || '/assets/characters/deepak/three-quarter-front/Idle.png';
                       }}
                     />
                   ) : (

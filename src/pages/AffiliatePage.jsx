@@ -136,19 +136,19 @@ export default function AffiliatePage() {
             {
               title: "Apply to the program",
               text: "Apply through the link given and our team will get in touch with you if you meet the creator criteria.",
-              img: "https://assets.autodraft.kr/userAssets/a8edadd9-c603-46f8-a1c5-db8c222410d8.png",
+              img: "/assets/media/userAssets/a8edadd9-c603-46f8-a1c5-db8c222410d8.png",
               reverse: false
             },
             {
               title: "Our team will get in touch",
               text: "Our dedicated partnership managers will connect with you and guide you on the entire workflow and promotion assets.",
-              img: "https://assets.autodraft.kr/userAssets/5c19174d-0dff-4b35-95e1-a32e10885c4f.png",
+              img: "/assets/media/userAssets/5c19174d-0dff-4b35-95e1-a32e10885c4f.png",
               reverse: true
             },
             {
               title: "Make a Video with AnimDraft AI",
               text: "Our experts will help you plan, optimize, and produce high-performing animated content on AnimDraft AI tools.",
-              img: "https://assets.autodraft.kr/userAssets/971bce75-64aa-4f1f-9f33-52696fdd5e96.png",
+              img: "/assets/media/userAssets/971bce75-64aa-4f1f-9f33-52696fdd5e96.png",
               reverse: false
             }
           ].map((step, idx) => (

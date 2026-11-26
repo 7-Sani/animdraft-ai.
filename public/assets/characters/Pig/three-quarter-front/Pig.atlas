@@ -1,0 +1,97 @@
+
+Pig.png
+size: 2744,888
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: false
+  xy: 2300, 100
+  size: 268, 518
+  orig: 268, 518
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: false
+  xy: 1962, 307
+  size: 331, 579
+  orig: 331, 579
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 744, 208
+  size: 1216, 678
+  orig: 1216, 678
+  offset: 0, 0
+  index: -1
+EB
+  rotate: false
+  xy: 936, 11
+  size: 329, 195
+  orig: 329, 195
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: false
+  xy: 2570, 135
+  size: 172, 483
+  orig: 172, 483
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 1595, 30
+  size: 176, 453
+  orig: 176, 453
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 2, 14
+  size: 872, 740
+  orig: 872, 740
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 1962, 228
+  size: 59, 77
+  orig: 59, 77
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: true
+  xy: 2050, 2
+  size: 224, 248
+  orig: 224, 248
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 2300, 620
+  size: 369, 266
+  orig: 369, 266
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 2023, 228
+  size: 56, 77
+  orig: 56, 77
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 744, 3
+  size: 190, 203
+  orig: 190, 203
+  offset: 0, 0
+  index: -1
+White
+  rotate: false
+  xy: 1267, 17
+  size: 326, 189
+  orig: 326, 189
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,18 @@
+{
+  "characterId": "Cow_3",
+  "sharedBanks": {
+    "front-side": "/assets/characters/animations/animal.json"
+  },
+  "availableClips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Jumping",
+    "Roar",
+    "Talking",
+    "Ex/Talking",
+    "Eating",
+    "Drinking_Water",
+    "Attack"
+  ]
+}

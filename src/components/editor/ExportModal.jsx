@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Download, Sparkles, CheckCircle2, Loader2, FileJson, Image as ImageIcon, Video, Check } from 'lucide-react';
+import { computeProportionalDestRect, isPixelArtAsset } from '../../utils/canvasQuality';
 
 export default function ExportModal({
   isOpen,
@@ -9,6 +10,8 @@ export default function ExportModal({
   animationName = 'Walking Loop',
   duration = '5.0s',
   currentBg,
+  bgFit = 'cover',
+  aspectRatio = '16:9',
   characterImage,
   selectedAnimation,
   scenes = [],
@@ -80,11 +83,26 @@ export default function ExportModal({
         URL.revokeObjectURL(url);
         setDownloadSuccessMessage(`Saved project configuration as ${baseFilename}.json!`);
       } else if (format === 'png') {
-        // 2. Export Master High-Res PNG Frame
+        // 2. Export Master High-Res PNG Frame respecting active aspectRatio & bgFit
         const canvas = document.createElement('canvas');
-        canvas.width = resolution === '2160' ? 3840 : resolution === '1080' ? 1920 : 1280;
-        canvas.height = resolution === '2160' ? 2160 : resolution === '1080' ? 1080 : 720;
+        const longEdge = resolution === '2160' ? 3840 : resolution === '1080' ? 1920 : 1280;
+        const shortEdge = resolution === '2160' ? 2160 : resolution === '1080' ? 1080 : 720;
+        if (aspectRatio === '9:16') {
+          canvas.width = shortEdge;
+          canvas.height = longEdge;
+        } else if (aspectRatio === '1:1') {
+          canvas.width = shortEdge;
+          canvas.height = shortEdge;
+        } else {
+          canvas.width = longEdge;
+          canvas.height = shortEdge;
+        }
         const ctx = canvas.getContext('2d');
+        const bgIsPixel = isPixelArtAsset(currentBg);
+        ctx.imageSmoothingEnabled = !bgIsPixel;
+        if (!bgIsPixel && 'imageSmoothingQuality' in ctx) {
+          ctx.imageSmoothingQuality = 'high';
+        }
 
         // Draw background
         if (!currentBg || currentBg === 'transparent') {
@@ -106,7 +124,14 @@ export default function ExportModal({
 
           await new Promise((resolve) => {
             bgImg.onload = () => {
-              ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+              const rect = computeProportionalDestRect(
+                bgImg.naturalWidth || bgImg.width,
+                bgImg.naturalHeight || bgImg.height,
+                canvas.width,
+                canvas.height,
+                bgFit || 'cover'
+              );
+              ctx.drawImage(bgImg, rect.dx, rect.dy, rect.dw, rect.dh);
               resolve();
             };
             bgImg.onerror = () => {
@@ -140,7 +165,7 @@ export default function ExportModal({
         }, 'image/png');
       } else if (format === 'gif') {
         // 3. Export Animated GIF
-        const gifUrl = selectedAnimation?.thumbnail || 'https://assets.autodraft.kr/canvas-animations/thumbnails/walking.gif';
+        const gifUrl = selectedAnimation?.thumbnail || '/assets/animations/thumbnails/Walk.gif';
         try {
           const res = await fetch(gifUrl, { mode: 'cors' });
           const blob = await res.blob();
@@ -166,7 +191,7 @@ export default function ExportModal({
         }
       } else {
         // 4. Export MP4 or WebM Video
-        const videoSource = 'https://assets.autodraft.kr/images/landing/gifs/new/action-controls.webm';
+        const videoSource = '/assets/landing/gifs/new/action-controls.webm';
         try {
           const res = await fetch(videoSource, { mode: 'cors' });
           const blob = await res.blob();

@@ -1,0 +1,76 @@
+
+Cow_3.png
+size: 2956,1328
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: true
+  xy: 1708, 873
+  size: 451, 1023
+  orig: 451, 1023
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 1812, 2
+  size: 364, 775
+  orig: 364, 775
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 340
+  size: 1704, 984
+  orig: 1704, 984
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 2, 21
+  size: 317, 1011
+  orig: 317, 1011
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 1015, 15
+  size: 323, 795
+  orig: 323, 795
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 1708, 368
+  size: 503, 821
+  orig: 503, 821
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: false
+  xy: 2531, 587
+  size: 152, 111
+  orig: 152, 111
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 2531, 700
+  size: 200, 171
+  orig: 200, 171
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 2733, 334
+  size: 219, 990
+  orig: 219, 990
+  offset: 0, 0
+  index: -1
+White
+  rotate: false
+  xy: 2531, 538
+  size: 48, 47
+  orig: 48, 47
+  offset: 0, 0
+  index: -1

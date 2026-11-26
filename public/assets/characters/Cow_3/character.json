@@ -1,0 +1,59 @@
+{
+  "id": "Cow_3",
+  "baseId": "Cow_3",
+  "name": "Dairy Cow",
+  "category": "Animals",
+  "tags": [],
+  "isAnimal": true,
+  "completeSixViews": false,
+  "verifiedViewsCount": 1,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": false,
+      "folder": "front",
+      "status": "unavailable_upstream_auth",
+      "reason": "No dedicated *_Front Spine rig published on public V10/V11 CDN for this character."
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Cow_3",
+      "status": "verified",
+      "json": "/assets/characters/Cow_3/three-quarter-front/Cow_3.json",
+      "atlas": "/assets/characters/Cow_3/three-quarter-front/Cow_3.atlas",
+      "webp": "/assets/characters/Cow_3/three-quarter-front/Cow_3.webp",
+      "thumbnail": "/assets/characters/Cow_3/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/animal.json",
+      "animationsCount": 10
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

@@ -2,14 +2,16 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import AnimationFilters from './AnimationFilters';
 import AnimationCard from './AnimationCard';
 import { 
-  AUTODRAFT_ANIMATIONS, 
+  AUTODRAFT_ANIMATIONS,
+  AUTODRAFT_FRONT_ANIMATIONS,
   getAnimationCategory, 
   searchAnimationMatches,
   getAnimationMotionType
 } from '../../data/autodraftAnimations';
 import { ANIMAL_ANIMATIONS } from '../../data/animationSystem';
 import { CHARACTERS_DATA } from '../../data/charactersData';
-import { isAnimalCharacter } from '../../utils/spineConverter';
+import { getLocalCharacterPortraitUrl, isAnimalCharacter } from '../../utils/spineConverter';
+import { hasDedicatedFrontRig, resolveSupportedPose } from '../../utils/sceneAnimationMath';
 import { Search, X, Check, Footprints, MessageSquare, Swords, Music, Smile, Activity } from 'lucide-react';
 
 const ANIM_FILTER_TABS = [
@@ -27,7 +29,7 @@ export default function AnimationLibrary({
   activeAnimation,
   onSelectAnimation,
   onSelectCharacter,
-  selectedAngle = 'front',
+  selectedAngle = 'front-side',
   onAngleChange,
   actors = [],
   activeActorId = null,
@@ -43,6 +45,8 @@ export default function AnimationLibrary({
   const prevActorKeyRef = useRef(activeActorId || character?.id || null);
 
   const isAnimal = isAnimalCharacter(character);
+  const activePose = resolveSupportedPose(character, selectedAngle);
+  const isFrontView = !isAnimal && activePose === 'front' && hasDedicatedFrontRig(character);
 
   // Switch automatically between character picker and animation list when active stage actor changes
   useEffect(() => {
@@ -56,9 +60,15 @@ export default function AnimationLibrary({
     prevActorKeyRef.current = nextKey;
   }, [activeActorId, character?.id]);
 
-  // 1. Filtered Animations: Animal Spine bank (10 anims) for animals, Official 394 bank for humans
+  // 1. Filtered Animations: Animal Spine bank (10), Dedicated Front bank (40 when FRONT active), or full 3/4 bank (394)
+  const poseBaseAnimations = useMemo(() => {
+    if (isAnimal) return ANIMAL_ANIMATIONS;
+    if (isFrontView) return AUTODRAFT_FRONT_ANIMATIONS;
+    return AUTODRAFT_ANIMATIONS;
+  }, [isAnimal, isFrontView]);
+
   const filteredAnimations = useMemo(() => {
-    let list = isAnimal ? ANIMAL_ANIMATIONS : AUTODRAFT_ANIMATIONS;
+    let list = poseBaseAnimations;
 
     if (animCategory !== 'All') {
       list = list.filter(item => {
@@ -78,13 +88,15 @@ export default function AnimationLibrary({
     }
 
     return list;
-  }, [isAnimal, animCategory, animSearch]);
+  }, [poseBaseAnimations, animCategory, animSearch]);
 
   // 2. Filtered AutoDraft Characters
   const filteredCharacters = useMemo(() => {
     let list = CHARACTERS_DATA.filter(c => !c.isFront);
 
-    if (charCategory !== 'All') {
+    if (charCategory === 'Multi-Angle (Front + 3/4)') {
+      list = list.filter(c => hasDedicatedFrontRig(c));
+    } else if (charCategory !== 'All') {
       list = list.filter(c => c.category === charCategory);
     }
 
@@ -102,7 +114,7 @@ export default function AnimationLibrary({
 
   const characterCategories = useMemo(() => {
     const cats = new Set(CHARACTERS_DATA.map(c => c.category).filter(Boolean));
-    return ['All', ...Array.from(cats)];
+    return ['All', 'Multi-Angle (Front + 3/4)', ...Array.from(cats)];
   }, []);
 
   return (
@@ -156,7 +168,7 @@ export default function AnimationLibrary({
               const isSelected = animCategory === tab.id;
               const Icon = tab.icon;
               const tabLabel = tab.id === 'All'
-                ? (isAnimal ? `All (${ANIMAL_ANIMATIONS.length})` : tab.label)
+                ? `All (${poseBaseAnimations.length})`
                 : tab.label;
               return (
                 <button
@@ -205,10 +217,10 @@ export default function AnimationLibrary({
 
               return (
                 <AnimationCard
-                  key={rawTitle}
+                  key={`${activePose}-${rawTitle}`}
                   animation={animItem}
                   character={character}
-                  selectedAngle={selectedAngle}
+                  selectedAngle={activePose}
                   isSelected={isSelected}
                   onSelect={(anim) => {
                     const raw = typeof anim === 'string' ? anim : (anim.id || anim.name || '');
@@ -391,13 +403,14 @@ export default function AnimationLibrary({
           }}>
             {filteredCharacters.map((char) => {
               const isSelected = character?.id === char.id;
-              const charThumb = char.frontAvatar || char.avatar || char.sideAvatar;
+              const charThumb = getLocalCharacterPortraitUrl(char) || char.frontAvatar || char.avatar || char.sideAvatar;
+              const hasFront = hasDedicatedFrontRig(char);
 
               return (
                 <div
                   key={char.id}
                   onClick={() => {
-                    onSelectCharacter(char, actors.length > 0 ? charPickMode : 'add');
+                    onSelectCharacter(char, actors.length > 0 ? charPickMode : 'add', 'front-side');
                     setViewMode('animations');
                   }}
                   style={{
@@ -420,7 +433,7 @@ export default function AnimationLibrary({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onSelectCharacter(char, 'add');
+                        onSelectCharacter(char, 'add', 'front-side');
                         setViewMode('animations');
                       }}
                       title={`Add ${char.name} alongside stage characters`}
@@ -501,6 +514,58 @@ export default function AnimationLibrary({
                   }}>
                     {char.category}
                   </span>
+                  <span style={{
+                    fontSize: '0.56rem',
+                    fontWeight: 700,
+                    color: hasFront ? '#34d399' : '#94a3b8',
+                    marginTop: '2px'
+                  }}>
+                    {hasFront ? '2/6 Views (Front + 3/4)' : '1/6 View (3/4 Front)'}
+                  </span>
+                  {hasFront && (
+                    <div style={{ display: 'flex', gap: '4px', marginTop: '5px' }}>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectCharacter(char, actors.length > 0 ? charPickMode : 'add', 'front-side');
+                          setViewMode('animations');
+                        }}
+                        style={{
+                          padding: '2px 6px',
+                          borderRadius: '999px',
+                          border: '1px solid rgba(255, 255, 255, 0.16)',
+                          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                          color: 'rgba(255, 255, 255, 0.9)',
+                          fontSize: '0.56rem',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        3/4
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectCharacter(char, actors.length > 0 ? charPickMode : 'add', 'front');
+                          setViewMode('animations');
+                        }}
+                        style={{
+                          padding: '2px 6px',
+                          borderRadius: '999px',
+                          border: '1px solid rgba(56, 189, 248, 0.4)',
+                          backgroundColor: 'rgba(56, 189, 248, 0.15)',
+                          color: '#7dd3fc',
+                          fontSize: '0.56rem',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        FRONT
+                      </button>
+                    </div>
+                  )}
                 </div>
               );
             })}

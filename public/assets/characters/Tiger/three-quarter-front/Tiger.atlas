@@ -1,0 +1,97 @@
+
+Tiger.png
+size: 2876,984
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: true
+  xy: 1430, 49
+  size: 352, 789
+  orig: 352, 789
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 2, 2
+  size: 327, 734
+  orig: 327, 734
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 331
+  size: 1300, 649
+  orig: 1300, 649
+  offset: 0, 0
+  index: -1
+EB
+  rotate: false
+  xy: 738, 29
+  size: 321, 70
+  orig: 321, 70
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 738, 101
+  size: 228, 690
+  orig: 228, 690
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 2221, 219
+  size: 234, 636
+  orig: 234, 636
+  offset: 0, 0
+  index: -1
+Face
+  rotate: false
+  xy: 2079, 455
+  size: 633, 525
+  orig: 633, 525
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 1379, 54
+  size: 43, 45
+  orig: 43, 45
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: false
+  xy: 2601, 9
+  size: 270, 208
+  orig: 270, 208
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 2221, 30
+  size: 378, 187
+  orig: 378, 187
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 1379, 7
+  size: 43, 45
+  orig: 43, 45
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: true
+  xy: 1304, 403
+  size: 577, 773
+  orig: 577, 773
+  offset: 0, 0
+  index: -1
+White
+  rotate: false
+  xy: 1061, 33
+  size: 316, 66
+  orig: 316, 66
+  offset: 0, 0
+  index: -1

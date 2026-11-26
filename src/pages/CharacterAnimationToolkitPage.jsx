@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -11,12 +11,33 @@ import {
   Zap
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { CHARACTERS_DATA } from '../data/charactersData';
+import { getCharacterAllSixViews, resolveSupportedPose } from '../utils/sceneAnimationMath';
+import SpineCanvasActor from '../components/studio/SpineCanvasActor';
+
+const SHOWCASE_CHAR_IDS = ['Fire_Man', 'Boy_4', 'Girl_1', 'deepak', 'Boy_5'];
 
 export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
   const { loggedInState, openAuthModal } = useAuth();
   const [activeFaq, setActiveFaq] = useState(null);
-  const [previewAngle, setPreviewAngle] = useState('side');
+  const showcaseCharacters = useMemo(() => {
+    const base = CHARACTERS_DATA.filter(c => !c.isFront);
+    const picked = SHOWCASE_CHAR_IDS.map(id => base.find(c => c.id === id)).filter(Boolean);
+    return picked.length > 0 ? picked : base.slice(0, 4);
+  }, []);
+  const [previewCharId, setPreviewCharId] = useState(() => showcaseCharacters[0]?.id || 'deepak');
+  const [previewAngle, setPreviewAngle] = useState('front-side');
   const [previewAnimation, setPreviewAnimation] = useState('Walk');
+
+  const previewCharacter = useMemo(
+    () => showcaseCharacters.find(c => c.id === previewCharId) || showcaseCharacters[0],
+    [showcaseCharacters, previewCharId]
+  );
+  const previewViews = useMemo(() => getCharacterAllSixViews(previewCharacter), [previewCharacter]);
+  const resolvedPreviewPose = useMemo(
+    () => resolveSupportedPose(previewCharacter, previewAngle),
+    [previewCharacter, previewAngle]
+  );
 
   const handleCta = () => {
     if (loggedInState === 'LOGGED_IN') {
@@ -40,7 +61,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Character Builder',
       title: 'AI Character Generator (Character Builder)',
       description: 'Create custom animated characters from scratch using simple text prompts or by tweaking templates. You can generate characters in various styles (anime, cartoon, realistic, etc.) and even get full character turnarounds (multiple angles) for more dynamic animations. The built-in character builder offers limitless combinations for hair, clothing, and features – far beyond static libraries. All characters come pre-rigged with a full range of motion, so you can animate them instantly.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/ai-character.webp',
+      image: '/assets/media/animation-toolkit/ai-character.webp',
       alt: 'Preview of character generated using AI builder',
       reversed: false
     },
@@ -49,7 +70,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Scene Generator',
       title: 'AI Background & Scene Generation:',
       description: 'Instantly generate backgrounds and scenes with text to image magic. Describe a setting (e.g. "a sunny park with trees" or "spooky haunted house interior"), and the AI creates a matching background. You can also upload a storyboard or sketch, and AnimDraft will produce refined scene artwork that follows your layout. With over 100+ style templates (from kids\' cartoon to anime, horror, or comic book) available, every background and prop can have a consistent look. This means your entire video maintains the same art style without hiring illustrators.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/ai-background.webp',
+      image: '/assets/media/animation-toolkit/ai-background.webp',
       alt: 'Preview of AI-generated background or scene',
       reversed: true
     },
@@ -58,7 +79,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Text-to-Video Assembly',
       title: 'AI Video Maker (Text-to-Video Assembly)',
       description: 'Turn your script or concept into an animated sequence automatically. The toolkit\'s AI video generation feature assembles your generated characters and backgrounds into animated videos. You can input a script or scene descriptions, and AnimDraft will create a storyboard of scenes, place characters, and even animate simple movements. It\'s a true text to video capability that produces a first draft animation in minutes. From there, you can use the Animation Studio interface to fine-tune timing, camera angles, and add any finishing touches.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/video-maker.webp',
+      image: '/assets/media/animation-toolkit/video-maker.webp',
       alt: 'Preview of AI Video Maker interface',
       reversed: false
     },
@@ -67,7 +88,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Voice & Lip Sync',
       title: 'AI Voiceover and Text-to-Speech',
       description: 'Give your characters a voice with a few clicks. The Character Animation Toolkit includes a robust AI voiceover generator with 100+ human-like voices across various genders, ages, and accents. Simply type your dialogue or narration, choose a voice (or even clone your own voice), and let the text to speech engine produce crystal-clear audio. Voices can be in multiple languages, making it easy to create localized content for India, the USA, or anywhere else. The tool automatically lip-syncs your character\'s mouth movements to the voiceover track – no manual tweaking needed – so your cartoon characters speak naturally.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/ai-voiceoverr.webp',
+      image: '/assets/media/animation-toolkit/ai-voiceoverr.webp',
       alt: 'Character Generator Preview',
       reversed: true
     },
@@ -76,7 +97,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Motion Library',
       title: 'Library of Actions & Expressions',
       description: 'Animating characters is as simple as selecting an action. AnimDraft provides over 1000+ pre-animated actions and 100+ facial expressions for your characters. Want your character to wave, dance, run, or look surprised? Just pick from the library and the toolkit applies the animation to your character model automatically. These actions cover primary motions and even subtle secondary animations, which you can chain together. This saves you from doing frame-by-frame animation – the heavy lifting is handled by AI and pre-built rigs, similar to how Vyond and Animaker work, but with AI-generated custom assets.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/library.webp',
+      image: '/assets/media/animation-toolkit/library.webp',
       alt: 'Character Generator Preview',
       reversed: false
     },
@@ -85,7 +106,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Studio Suite',
       title: 'Advanced Editing Tools',
       description: 'For creators who love to fine-tune, the toolkit includes a full suite of editing controls. You can adjust layers in each scene (background, characters, foreground props), apply effects or green screen (chroma key) effects, and use timeline editing to synchronize audio, captions, and transitions. The interface supports multi-track editing like a pro video editor but with an easy learning curve. There\'s also an AI Inpainting tool to remove or change parts of an image (useful if you want to tweak a generated background). The toolkit essentially combines an animation program and a video editor in one.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/editing-tools.webp',
+      image: '/assets/media/animation-toolkit/editing-tools.webp',
       alt: 'Character Generator Preview',
       reversed: true
     },
@@ -94,7 +115,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Quick Creation',
       title: 'Templates & Meme Maker',
       description: 'Need inspiration or a quick turnaround? The toolkit offers ready-made templates for various content types – from business explainers to educational videos to meme formats. For instance, you can pick a cartoon video maker template for a common meme layout, edit the text, and have a shareable animated meme in minutes. The combination of text to image backgrounds and text to speech voices can produce hilarious video memes with minimal effort. It\'s a boon for social media managers and meme creators who want fresh content fast.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/template.webp',
+      image: '/assets/media/animation-toolkit/template.webp',
       alt: 'Character Generator Preview',
       reversed: false
     },
@@ -103,7 +124,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       badge: 'Enterprise AI',
       title: 'Custom AI Model Training',
       description: 'For advanced users (Enterprise plan), AnimDraft allows you to train custom AI models. This is a unique feature not found in typical competitors. You can feed the system with your own artwork or character designs, and the AI will learn your style. Then all assets it generates – new characters, backgrounds, etc. – will mimic that style consistently. This is perfect for branding (e.g., maintaining a company\'s specific cartoon mascot style) or for artists who want AI to accelerate their workflow without losing their signature look. Character consistency is a core focus: you can keep a character\'s face, outfit, and proportions uniform across hundreds of animated scenes.',
-      image: 'https://assets.autodraft.kr/images/animation-toolkit/custom-ai.webp',
+      image: '/assets/media/animation-toolkit/custom-ai.webp',
       alt: 'Character Generator Preview',
       reversed: true
     }
@@ -188,7 +209,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       <section style={{
         width: '100%',
         position: 'relative',
-        background: 'url(https://assets.autodraft.kr/images/animation-toolkit/bg.webp) no-repeat center top',
+        background: 'url(/assets/media/animation-toolkit/bg.webp) no-repeat center top',
         backgroundSize: 'cover',
         paddingTop: '3rem',
         paddingBottom: '5rem',
@@ -336,7 +357,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
               boxShadow: '0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(66, 133, 244, 0.15)'
             }}>
               <img
-                src="https://assets.autodraft.kr/images/animation-toolkit/hero.webp"
+                src="/assets/media/animation-toolkit/hero.webp"
                 alt="AnimDraft Character Animation Toolkit Hero Preview"
                 style={{
                   width: '100%',
@@ -422,138 +443,157 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
             </p>
           </div>
 
-          {/* Interactive Character Display Stage */}
+          {/* Interactive Character Display Stage (Responsive 3-band layout for Mobile & PC) */}
           <div style={{
             position: 'relative',
             zIndex: 2,
             width: '100%',
             maxWidth: '820px',
-            height: '380px',
+            minHeight: '390px',
             backgroundColor: '#07080a',
             borderRadius: '16px',
             border: '1.5px solid rgba(56, 189, 248, 0.4)',
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: '14px 16px',
+            gap: '10px',
+            boxSizing: 'border-box',
             overflow: 'hidden',
             boxShadow: 'inset 0 0 40px rgba(0,0,0,0.8)'
           }}>
-            {/* Stage Ground Line */}
+            {/* Character Model Picker Top Bar */}
             <div style={{
-              position: 'absolute',
-              bottom: '40px',
-              left: '10%',
-              right: '10%',
-              height: '2px',
-              background: 'linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent)'
-            }} />
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              flexWrap: 'wrap',
+              zIndex: 2
+            }}>
+              {showcaseCharacters.map(c => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setPreviewCharId(c.id);
+                    setPreviewAngle(prev => resolveSupportedPose(c, prev));
+                  }}
+                  style={{
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    backgroundColor: previewCharacter?.id === c.id ? '#4285F4' : 'rgba(255,255,255,0.08)',
+                    border: '1px solid rgba(255,255,255,0.12)',
+                    color: '#fff',
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {c.name.split(' ')[0]}
+                </button>
+              ))}
+            </div>
 
-            {/* Character Graphic with subtle animation */}
+            {/* Real-Time WebGL Spine 2D Character Rig Preview */}
             <div style={{
+              position: 'relative',
+              flex: 1,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              animation: previewAnimation === 'Walk' ? 'characterWalk 1.2s ease-in-out infinite alternate' : 'characterBreathe 2.4s ease-in-out infinite alternate'
+              justifyContent: 'flex-end',
+              paddingBottom: '8px',
+              minHeight: '260px'
             }}>
-              <style>{`
-                @keyframes characterWalk {
-                  0% { transform: translateY(0px) rotate(-1.5deg); }
-                  50% { transform: translateY(-10px) rotate(0deg); }
-                  100% { transform: translateY(0px) rotate(1.5deg); }
-                }
-                @keyframes characterBreathe {
-                  0% { transform: translateY(0px) scale(1); }
-                  100% { transform: translateY(-6px) scale(1.02); }
-                }
-              `}</style>
-              <img
-                src={previewAngle === 'front' 
-                  ? 'https://assets.autodraft.kr/canvas-animations/characters/deepak_Front/Idle.png'
-                  : 'https://assets.autodraft.kr/canvas-animations/characters/deepak/Idle.png'}
-                alt="2D Deepak Character Preview"
-                style={{
-                  height: '230px',
-                  objectFit: 'contain',
-                  filter: 'drop-shadow(0 14px 24px rgba(0,0,0,0.8))'
-                }}
+              <div style={{
+                position: 'absolute',
+                bottom: '22px',
+                left: '8%',
+                right: '8%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent)'
+              }} />
+              <SpineCanvasActor
+                character={previewCharacter}
+                animation={previewAnimation}
+                angle={resolvedPreviewPose}
+                isPlaying
+                playbackSpeed={1.0}
+                height={240}
               />
-              <span style={{ marginTop: '12px', fontSize: '0.8rem', fontWeight: 700, color: '#38bdf8' }}>
-                Deepak (Pre-Rigged 2D Model)
+              <span style={{ marginTop: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#38bdf8', textAlign: 'center' }}>
+                {previewCharacter?.name || 'Actor'} ({resolvedPreviewPose === 'front' ? 'Front Rig' : '3/4 Front Rig'})
               </span>
             </div>
 
-            {/* Stage Controls Overlay */}
+            {/* Bottom Stage Turnaround & Animation Controls Bar */}
             <div style={{
-              position: 'absolute',
-              bottom: '16px',
-              left: '20px',
               display: 'flex',
-              gap: '8px'
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              flexWrap: 'wrap',
+              zIndex: 2
             }}>
-              <button
-                type="button"
-                onClick={() => setPreviewAngle('side')}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  backgroundColor: previewAngle === 'side' ? '#4285F4' : 'rgba(255,255,255,0.1)',
-                  color: '#fff',
-                  border: 'none',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Side Turn
-              </button>
-              <button
-                type="button"
-                onClick={() => setPreviewAngle('front')}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  backgroundColor: previewAngle === 'front' ? '#4285F4' : 'rgba(255,255,255,0.1)',
-                  color: '#fff',
-                  border: 'none',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Front View
-              </button>
-            </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                {previewViews.filter(v => v.pose === 'front-side' || v.pose === 'front' || v.available).map(v => {
+                  const isActive = resolvedPreviewPose === v.pose;
+                  return (
+                    <button
+                      key={v.pose}
+                      type="button"
+                      disabled={!v.available}
+                      onClick={() => v.available && setPreviewAngle(v.pose)}
+                      title={v.available
+                        ? `Switch to genuine ${v.shortLabel} Spine rig`
+                        : `${previewCharacter?.name} does not have a dedicated ${v.shortLabel} rig`}
+                      style={{
+                        padding: '6px 11px',
+                        borderRadius: '6px',
+                        backgroundColor: isActive ? '#4285F4' : 'rgba(255,255,255,0.1)',
+                        color: isActive ? '#fff' : (v.available ? '#e5e7eb' : 'rgba(255,255,255,0.35)'),
+                        border: 'none',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        cursor: v.available ? 'pointer' : 'not-allowed',
+                        opacity: v.available ? 1 : 0.6
+                      }}
+                    >
+                      {v.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
 
-            <div style={{
-              position: 'absolute',
-              bottom: '16px',
-              right: '20px',
-              display: 'flex',
-              gap: '8px'
-            }}>
-              <button
-                type="button"
-                onClick={() => setPreviewAnimation(previewAnimation === 'Walk' ? 'Idle' : 'Walk')}
-                style={{
-                  padding: '6px 14px',
-                  borderRadius: '6px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                  color: '#fff',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Animation: {previewAnimation}
-              </button>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                {['Walk', 'Idle', 'Talk', 'Dance2'].map(animKey => (
+                  <button
+                    key={animKey}
+                    type="button"
+                    onClick={() => setPreviewAnimation(animKey)}
+                    style={{
+                      padding: '6px 11px',
+                      borderRadius: '6px',
+                      backgroundColor: previewAnimation === animKey ? '#4285F4' : 'rgba(255, 255, 255, 0.1)',
+                      color: '#fff',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {animKey === 'Dance2' ? 'Dance' : animKey}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Launch Full Playground Callout */}
           <div style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link
-              to="/character-playground"
+              to={`/character-playground?character=${previewCharacter?.id || 'deepak'}&anim=${previewAnimation}`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -644,7 +684,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
 
       {/* 4. THE 8 FEATURE CARDS (Alternating Left/Right Rows) */}
       <section style={{ maxWidth: '1280px', margin: '0 auto', padding: '20px 24px 80px 24px', display: 'flex', flexDirection: 'column', gap: '50px' }}>
-        {features.map((feat, idx) => (
+        {features.map((feat) => (
           <div
             key={feat.id}
             style={{
@@ -1040,7 +1080,7 @@ export default function CharacterAnimationToolkitPage({ onOpenAuth }) {
       {/* 9. BOTTOM ATMOSPHERIC FOOTER GLOW (AutoDraft Official Asset) */}
       <div style={{ position: 'relative', height: '150px', width: '100%', overflow: 'hidden', pointerEvents: 'none' }}>
         <img
-          src="https://assets.autodraft.kr/images/landing/footer-glow.webp"
+          src="/assets/landing/footer-glow.webp"
           alt="Footer glow effect background"
           loading="lazy"
           style={{

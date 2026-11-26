@@ -1,0 +1,59 @@
+{
+  "id": "Fox",
+  "baseId": "Fox",
+  "name": "Cunning Fox Lomdi",
+  "category": "Animals",
+  "tags": [],
+  "isAnimal": true,
+  "completeSixViews": false,
+  "verifiedViewsCount": 1,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": false,
+      "folder": "front",
+      "status": "unavailable_upstream_auth",
+      "reason": "No dedicated *_Front Spine rig published on public V10/V11 CDN for this character."
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Fox",
+      "status": "verified",
+      "json": "/assets/characters/Fox/three-quarter-front/Fox.json",
+      "atlas": "/assets/characters/Fox/three-quarter-front/Fox.atlas",
+      "webp": "/assets/characters/Fox/three-quarter-front/Fox.webp",
+      "thumbnail": "/assets/characters/Fox/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/animal.json",
+      "animationsCount": 10
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

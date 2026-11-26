@@ -1,0 +1,69 @@
+
+Camel.png
+size: 2780,1044
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: true
+  xy: 1553, 801
+  size: 239, 1002
+  orig: 239, 1002
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 1553, 513
+  size: 286, 919
+  orig: 286, 919
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 48
+  size: 1549, 992
+  orig: 1549, 992
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 1553, 251
+  size: 260, 861
+  orig: 260, 861
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 1553, 16
+  size: 233, 750
+  orig: 233, 750
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 2416, 22
+  size: 489, 360
+  orig: 489, 360
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 2, 2
+  size: 61, 44
+  orig: 61, 44
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: true
+  xy: 2305, 122
+  size: 127, 96
+  orig: 127, 96
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 2557, 921
+  size: 134, 119
+  orig: 134, 119
+  offset: 0, 0
+  index: -1

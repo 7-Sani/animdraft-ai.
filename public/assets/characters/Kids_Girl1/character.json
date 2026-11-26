@@ -1,0 +1,71 @@
+{
+  "id": "Kids_Girl1",
+  "baseId": "Kids_Girl1",
+  "name": "Chinki Sweet Girl",
+  "category": "Kids & Children",
+  "tags": [
+    "Female",
+    "Kid",
+    "Play",
+    "Game",
+    "Friends",
+    "Child"
+  ],
+  "isAnimal": false,
+  "completeSixViews": false,
+  "verifiedViewsCount": 2,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": true,
+      "folder": "front",
+      "rigId": "Kids_Girl1_Front",
+      "status": "verified",
+      "json": "/assets/characters/Kids_Girl1/front/Kids_Girl1_Front.json",
+      "atlas": "/assets/characters/Kids_Girl1/front/Kids_Girl1_Front.atlas",
+      "webp": "/assets/characters/Kids_Girl1/front/Kids_Girl1_Front.webp",
+      "sharedBank": "/assets/characters/animations/front.json",
+      "animationsCount": 40
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Kids_Girl1",
+      "status": "verified",
+      "json": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.json",
+      "atlas": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.atlas",
+      "webp": "/assets/characters/Kids_Girl1/three-quarter-front/Kids_Girl1.webp",
+      "thumbnail": "/assets/characters/Kids_Girl1/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/default.json",
+      "animationsCount": 394
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

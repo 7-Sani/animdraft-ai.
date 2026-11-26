@@ -1,0 +1,59 @@
+{
+  "id": "Kids_Boy_5",
+  "baseId": "Kids_Boy_5",
+  "name": "Vihaan Toddler",
+  "category": "Kids & Children",
+  "tags": [],
+  "isAnimal": false,
+  "completeSixViews": false,
+  "verifiedViewsCount": 1,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": false,
+      "folder": "front",
+      "status": "unavailable_upstream_auth",
+      "reason": "No dedicated *_Front Spine rig published on public V10/V11 CDN for this character."
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Kids_Boy_5",
+      "status": "verified",
+      "json": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.json",
+      "atlas": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.atlas",
+      "webp": "/assets/characters/Kids_Boy_5/three-quarter-front/Kids_Boy_5.webp",
+      "thumbnail": "/assets/characters/Kids_Boy_5/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/default.json",
+      "animationsCount": 394
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

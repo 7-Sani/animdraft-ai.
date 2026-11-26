@@ -12,6 +12,7 @@ import {
   Edit3
 } from 'lucide-react';
 import { CINEMA_VOICES } from '../../data/cinemaDefaultData';
+import { speakDialogue, stopDialogue } from '../../utils/audioEngine';
 
 export const WHITEBOARD_PRESETS = [
   {
@@ -24,7 +25,7 @@ export const WHITEBOARD_PRESETS = [
     surface: 'whiteboard',
     hand: 'hand-marker',
     inkColor: '#1e293b',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp',
+    poster: '/assets/backgrounds/CM2000335/templates/4.webp',
     scenes: [
       {
         id: 1,
@@ -59,7 +60,7 @@ export const WHITEBOARD_PRESETS = [
     surface: 'whiteboard',
     hand: 'stylus',
     inkColor: '#0f172a',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp',
+    poster: '/assets/backgrounds/CM2000335/templates/5.webp',
     scenes: [
       {
         id: 1,
@@ -94,7 +95,7 @@ export const WHITEBOARD_PRESETS = [
     surface: 'chalkboard',
     hand: 'hand-marker',
     inkColor: '#f8fafc',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/6.webp',
+    poster: '/assets/backgrounds/CM2000335/templates/6.webp',
     scenes: [
       {
         id: 1,
@@ -129,7 +130,7 @@ export const WHITEBOARD_PRESETS = [
     surface: 'blueprint',
     hand: 'stylus',
     inkColor: '#38bdf8',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/7.webp',
+    poster: '/assets/backgrounds/CM2000335/templates/7.webp',
     scenes: [
       {
         id: 1,
@@ -209,30 +210,23 @@ export default function WhiteboardStudio({ showToast = () => {}, onOpenStudio = 
 
   // TTS Voice Audition
   const handleToggleVoice = (customText) => {
-    if (!('speechSynthesis' in window)) {
-      showToast('Speech Synthesis not supported in this browser.', 'warning');
-      return;
-    }
-
     if (isPlayingVoice) {
-      window.speechSynthesis.cancel();
+      stopDialogue();
       setIsPlayingVoice(false);
       return;
     }
 
-    window.speechSynthesis.cancel();
     const textToRead = customText || scenes[activeSceneIndex]?.text || topicTitle;
-    const utterance = new SpeechSynthesisUtterance(textToRead);
-
     const voiceObj = CINEMA_VOICES.find(v => v.id === selectedVoiceId) || CINEMA_VOICES[0];
-    utterance.pitch = voiceObj.pitch || 1.0;
-    utterance.rate = voiceObj.speed || 1.0;
-
-    utterance.onstart = () => setIsPlayingVoice(true);
-    utterance.onend = () => setIsPlayingVoice(false);
-    utterance.onerror = () => setIsPlayingVoice(false);
-
-    window.speechSynthesis.speak(utterance);
+    speakDialogue({
+      text: textToRead,
+      voiceId: voiceObj.id,
+      volume: 85,
+      rate: voiceObj.speed || 1.0,
+      pitchOverride: voiceObj.pitch || 1.0,
+      onStart: () => setIsPlayingVoice(true),
+      onEnd: () => setIsPlayingVoice(false)
+    });
   };
 
   // Interactive Stroke Simulation on Canvas

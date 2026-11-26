@@ -1,0 +1,72 @@
+{
+  "id": "Old_Man3",
+  "baseId": "Old_Man3",
+  "name": "Village Elder Chacha",
+  "category": "Elders & Sages",
+  "tags": [
+    "Male",
+    "Dada",
+    "Papa",
+    "Uncle",
+    "Dad",
+    "Age",
+    "Old age"
+  ],
+  "isAnimal": false,
+  "completeSixViews": false,
+  "verifiedViewsCount": 2,
+  "totalRequiredViews": 6,
+  "views": {
+    "front": {
+      "available": true,
+      "folder": "front",
+      "rigId": "Old_Man3_Front",
+      "status": "verified",
+      "json": "/assets/characters/Old_Man3/front/Old_Man3_Front.json",
+      "atlas": "/assets/characters/Old_Man3/front/Old_Man3_Front.atlas",
+      "webp": "/assets/characters/Old_Man3/front/Old_Man3_Front.webp",
+      "sharedBank": "/assets/characters/animations/front.json",
+      "animationsCount": 40
+    },
+    "front-side": {
+      "available": true,
+      "folder": "three-quarter-front",
+      "rigId": "Old_Man3",
+      "status": "verified",
+      "json": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.json",
+      "atlas": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.atlas",
+      "webp": "/assets/characters/Old_Man3/three-quarter-front/Old_Man3.webp",
+      "thumbnail": "/assets/characters/Old_Man3/three-quarter-front/Idle.png",
+      "sharedBank": "/assets/characters/animations/default.json",
+      "animationsCount": 394
+    },
+    "left-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Left Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "right-side": {
+      "available": false,
+      "folder": "side",
+      "label": "Right Side",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back": {
+      "available": false,
+      "folder": "three-quarter-back",
+      "label": "3/4 Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    },
+    "back-2": {
+      "available": false,
+      "folder": "back",
+      "label": "Back",
+      "status": "unavailable_upstream_auth",
+      "reason": "Genuine Spine skeleton/atlas/texture for this angle is gated behind authenticated autodraft.in structure endpoints (HTTP 401) and returns 403 on public V10/V11 buckets."
+    }
+  }
+}

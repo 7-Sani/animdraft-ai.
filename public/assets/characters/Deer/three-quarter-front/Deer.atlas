@@ -1,0 +1,90 @@
+
+Deer.png
+size: 1764,1408
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: true
+  xy: 2, 403
+  size: 264, 870
+  orig: 264, 870
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: true
+  xy: 874, 236
+  size: 412, 863
+  orig: 412, 863
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 669
+  size: 1063, 736
+  orig: 1063, 736
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 2, 59
+  size: 342, 803
+  orig: 342, 803
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 807, 9
+  size: 225, 644
+  orig: 225, 644
+  offset: 0, 0
+  index: -1
+Face
+  rotate: false
+  xy: 1067, 650
+  size: 647, 755
+  orig: 647, 755
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 1716, 1194
+  size: 24, 27
+  orig: 24, 27
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: false
+  xy: 1571, 34
+  size: 135, 78
+  orig: 135, 78
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 1571, 114
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 1716, 1165
+  size: 24, 27
+  orig: 24, 27
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: false
+  xy: 1453, 2
+  size: 116, 232
+  orig: 116, 232
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 1716, 1223
+  size: 182, 46
+  orig: 182, 46
+  offset: 0, 0
+  index: -1

@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { Search, X, Check, Users } from 'lucide-react';
 import { CHARACTERS_DATA, CHARACTER_CATEGORIES } from '../../data/charactersData';
+import { getLocalCharacterPortraitUrl } from '../../utils/spineConverter';
+import { hasDedicatedFrontRig } from '../../utils/sceneAnimationMath';
 
 export default function CharacterSelector({
   isOpen,
@@ -16,7 +18,9 @@ export default function CharacterSelector({
   const charactersList = useMemo(() => {
     let list = CHARACTERS_DATA.filter(c => !c.isFront);
 
-    if (selectedCategory !== 'All') {
+    if (selectedCategory === 'Multi-Angle (Front + 3/4)') {
+      list = list.filter(c => hasDedicatedFrontRig(c));
+    } else if (selectedCategory !== 'All') {
       list = list.filter(c => c.category === selectedCategory);
     }
 
@@ -47,18 +51,19 @@ export default function CharacterSelector({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px'
+        padding: '14px'
       }}
     >
       <div
+        data-testid="character-selector-modal"
         onClick={(e) => e.stopPropagation()}
         style={{
           backgroundColor: '#111215',
           border: '1px solid rgba(255, 255, 255, 0.12)',
-          borderRadius: '20px',
+          borderRadius: '16px',
           maxWidth: '720px',
           width: '100%',
-          maxHeight: '85vh',
+          maxHeight: '88vh',
           display: 'flex',
           flexDirection: 'column',
           boxShadow: '0 32px 80px rgba(0, 0, 0, 0.8)',
@@ -70,10 +75,13 @@ export default function CharacterSelector({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '16px 20px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+          flexWrap: 'wrap',
+          gap: '10px',
+          padding: '14px 18px',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          flexShrink: 0
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: '1 1 220px' }}>
             <div style={{
               width: '28px',
               height: '28px',
@@ -82,52 +90,36 @@ export default function CharacterSelector({
               color: '#4285F4',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              flexShrink: 0
             }}>
               <Users size={16} />
             </div>
-            <div>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0 }}>
+            <div style={{ minWidth: 0 }}>
+              <h3 style={{ fontSize: '0.98rem', fontWeight: 800, margin: 0, color: '#fff' }}>
                 {actorsCount > 0 ? 'Add or Switch Character' : 'Select Active Character'}
               </h3>
-              <span style={{ fontSize: '0.72rem', color: 'rgba(255, 255, 255, 0.45)' }}>
-                Add multiple actors side-by-side or replace the currently selected character
+              <span style={{ fontSize: '0.71rem', color: 'rgba(255, 255, 255, 0.48)', display: 'block' }}>
+                Add multiple actors side-by-side or replace the selected character
               </span>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
             {actorsCount > 0 && (
-              <div style={{ display: 'flex', backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: '8px', padding: '3px' }}>
+              <div className="atd-seg-group">
                 <button
                   type="button"
+                  className={`atd-seg-btn ${pickMode === 'add' ? 'is-primary' : ''}`}
                   onClick={() => setPickMode('add')}
-                  style={{
-                    border: 'none',
-                    borderRadius: '6px',
-                    padding: '4px 10px',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    backgroundColor: pickMode === 'add' ? '#10b981' : 'transparent',
-                    color: pickMode === 'add' ? '#fff' : 'rgba(255,255,255,0.65)'
-                  }}
+                  style={pickMode === 'add' ? { backgroundColor: '#10b981', borderColor: '#10b981' } : undefined}
                 >
                   + Add to Stage
                 </button>
                 <button
                   type="button"
+                  className={`atd-seg-btn ${pickMode === 'replace' ? 'is-primary' : ''}`}
                   onClick={() => setPickMode('replace')}
-                  style={{
-                    border: 'none',
-                    borderRadius: '6px',
-                    padding: '4px 10px',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    backgroundColor: pickMode === 'replace' ? '#4285F4' : 'transparent',
-                    color: pickMode === 'replace' ? '#fff' : 'rgba(255,255,255,0.65)'
-                  }}
                 >
                   Replace Active
                 </button>
@@ -137,25 +129,30 @@ export default function CharacterSelector({
               type="button"
               onClick={onClose}
               style={{
-                background: 'transparent',
+                background: 'rgba(255,255,255,0.05)',
                 border: 'none',
-                color: 'rgba(255, 255, 255, 0.5)',
+                borderRadius: '6px',
+                color: 'rgba(255, 255, 255, 0.65)',
                 cursor: 'pointer',
-                padding: '4px'
+                padding: '5px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
             >
-              <X size={18} />
+              <X size={16} />
             </button>
           </div>
         </div>
 
         {/* Search & Category Tabs */}
         <div style={{
-          padding: '14px 20px',
+          padding: '12px 18px',
           display: 'flex',
           flexDirection: 'column',
           gap: '10px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+          borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+          flexShrink: 0
         }}>
           {/* Search Input */}
           <div style={{ position: 'relative' }}>
@@ -186,7 +183,7 @@ export default function CharacterSelector({
             paddingBottom: '2px',
             scrollbarWidth: 'none'
           }}>
-            {['All', ...Object.keys(CHARACTER_CATEGORIES)].map(cat => {
+            {['All', 'Multi-Angle (Front + 3/4)', ...Object.keys(CHARACTER_CATEGORIES)].map(cat => {
               const isSelected = selectedCategory === cat;
               return (
                 <button
@@ -212,24 +209,30 @@ export default function CharacterSelector({
           </div>
         </div>
 
-        {/* Characters Grid */}
+        {/* Characters Scrollable Wrapper + Inner Grid (prevents flex-shrink row compression on mobile) */}
         <div style={{
           flex: 1,
+          minHeight: 0,
           overflowY: 'auto',
-          padding: '16px 20px',
+          WebkitOverflowScrolling: 'touch'
+        }}>
+        <div style={{
+          padding: '14px 16px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: '12px'
+          gridTemplateColumns: 'repeat(auto-fill, minmax(132px, 1fr))',
+          alignContent: 'start',
+          gap: '10px'
         }}>
           {charactersList.map(char => {
             const isSelected = activeCharacter?.id === char.id || activeCharacter?.baseId === char.id;
-            const thumb = char.sideAvatar || char.avatar || char.frontAvatar;
+            const thumb = getLocalCharacterPortraitUrl(char) || char.sideAvatar || char.avatar || char.frontAvatar;
+            const hasFront = hasDedicatedFrontRig(char);
 
             return (
               <div
                 key={char.id}
                 onClick={() => {
-                  onSelectCharacter(char, actorsCount > 0 ? pickMode : 'add');
+                  onSelectCharacter(char, actorsCount > 0 ? pickMode : 'add', 'front-side');
                   onClose();
                 }}
                 style={{
@@ -268,14 +271,14 @@ export default function CharacterSelector({
                   </div>
                 )}
 
-                <div style={{ width: '64px', height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '64px', height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <img
                     src={thumb}
                     alt={char.name}
                     loading="lazy"
                     style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain' }}
                     onError={(e) => {
-                      const fallback = char.sideAvatar || char.avatar || `https://assets.autodraft.kr/canvas-animations/characters/${char.baseId || 'deepak'}/Idle.png`;
+                      const fallback = char.sideAvatar || char.avatar || `/assets/characters/${char.baseId || 'deepak'}/three-quarter-front/Idle.png`;
                       if (e.target.src !== fallback) {
                         e.target.src = fallback;
                       }
@@ -303,9 +306,63 @@ export default function CharacterSelector({
                 }}>
                   {char.category}
                 </span>
+                <span style={{
+                  fontSize: '0.56rem',
+                  fontWeight: 700,
+                  color: hasFront ? '#34d399' : '#94a3b8',
+                  marginTop: '2px'
+                }}>
+                  {hasFront ? '2/6 Views (Front + 3/4)' : '1/6 View (3/4 Front)'}
+                </span>
+
+                {hasFront && (
+                  <div style={{ display: 'flex', gap: '4px', marginTop: '5px' }}>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectCharacter(char, actorsCount > 0 ? pickMode : 'add', 'front-side');
+                        onClose();
+                      }}
+                      style={{
+                        padding: '2px 6px',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255,255,255,0.16)',
+                        backgroundColor: 'rgba(255,255,255,0.08)',
+                        color: 'rgba(255,255,255,0.9)',
+                        fontSize: '0.56rem',
+                        fontWeight: 700,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      3/4
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectCharacter(char, actorsCount > 0 ? pickMode : 'add', 'front');
+                        onClose();
+                      }}
+                      style={{
+                        padding: '2px 6px',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(56,189,248,0.45)',
+                        backgroundColor: 'rgba(56,189,248,0.16)',
+                        color: '#7dd3fc',
+                        fontSize: '0.56rem',
+                        fontWeight: 700,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      FRONT
+                    </button>
+                  </div>
+                )}
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </div>

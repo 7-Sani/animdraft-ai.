@@ -1,0 +1,90 @@
+
+Cow.png
+size: 2988,1348
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: false
+  xy: 1378, 354
+  size: 489, 990
+  orig: 489, 990
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: false
+  xy: 1869, 481
+  size: 390, 863
+  orig: 390, 863
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 353
+  size: 1374, 991
+  orig: 1374, 991
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: true
+  xy: 1602, 70
+  size: 282, 711
+  orig: 282, 711
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 2315, 1086
+  size: 258, 668
+  orig: 258, 668
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 2315, 158
+  size: 926, 663
+  orig: 926, 663
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: true
+  xy: 1869, 378
+  size: 101, 98
+  orig: 101, 98
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: true
+  xy: 1338, 54
+  size: 297, 262
+  orig: 297, 262
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 928, 21
+  size: 408, 330
+  orig: 408, 330
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 1969, 381
+  size: 83, 98
+  orig: 83, 98
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: true
+  xy: 2, 2
+  size: 349, 924
+  orig: 349, 924
+  offset: 0, 0
+  index: -1
+White
+  rotate: false
+  xy: 2315, 4
+  size: 385, 152
+  orig: 385, 152
+  offset: 0, 0
+  index: -1

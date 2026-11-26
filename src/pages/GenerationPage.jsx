@@ -48,12 +48,12 @@ const GENERATION_PRESETS = {
     sampler: 'DPM++ 2M Karras',
     createdTime: 'Today at 01:25 AM',
     author: 'Biplab Studio',
-    image: 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp',
+    image: '/assets/backgrounds/CM2000335/templates/2.webp',
     variations: [
-      { id: '20466081', image: 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp', title: 'Shot 1: Wide Riverbed' },
-      { id: '20466082', image: 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp', title: 'Shot 2: Golden Hour Hut (Current)' },
-      { id: '20466083', image: 'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp', title: 'Shot 3: Temple & River' },
-      { id: '20466084', image: 'https://assets.autodraft.in/custom-models/CM2000335/templates/4.webp', title: 'Shot 4: Village Morning' }
+      { id: '20466081', image: '/assets/backgrounds/CM2000335/templates/1.webp', title: 'Shot 1: Wide Riverbed' },
+      { id: '20466082', image: '/assets/backgrounds/CM2000335/templates/2.webp', title: 'Shot 2: Golden Hour Hut (Current)' },
+      { id: '20466083', image: '/assets/backgrounds/CM2000335/templates/3.webp', title: 'Shot 3: Temple & River' },
+      { id: '20466084', image: '/assets/backgrounds/CM2000335/templates/4.webp', title: 'Shot 4: Village Morning' }
     ]
   }
 };
@@ -243,7 +243,7 @@ export default function GenerationPage() {
     if (lightingMode === targetMode) return;
     setLightingMode(targetMode);
     if (targetMode === 'night') {
-      setActiveImage('https://assets.autodraft.in/custom-models/CM2000335/templates/5.webp');
+      setActiveImage('/assets/backgrounds/CM2000335/templates/5.webp');
       showToast('Transformed scene into atmospheric Night-Time with moonlight shadows!', 'success');
     } else {
       setActiveImage(genData.variations[activeImageIndex].image);

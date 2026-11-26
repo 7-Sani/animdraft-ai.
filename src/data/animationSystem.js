@@ -176,13 +176,9 @@ export function getCharacterAnimations(char) {
   const baseId = char.baseId || char.id;
   const isAnimal = ANIMAL_BASE_IDS.includes(baseId) || char.category === 'Animals';
 
-  let list = [];
-
-  if (isAnimal) {
-    list = [...ANIMAL_ANIMATIONS];
-  } else {
-    // For human characters, return the verified clean built-in animations (all 394 items)
-    list = AUTODRAFT_ANIMATIONS.map(animName => {
+  let list = isAnimal
+    ? [...ANIMAL_ANIMATIONS]
+    : AUTODRAFT_ANIMATIONS.map(animName => {
       const existing = BUILTIN_ANIMATIONS.find(b => b.id === animName);
       if (existing) {
         return {
@@ -206,7 +202,6 @@ export function getCharacterAnimations(char) {
         supportedAngles: ['front', 'front-side', 'side', 'back', 'back-2']
       };
     });
-  }
 
   // If character has custom animations assigned, append or override
   if (Array.isArray(char.customAnimations)) {

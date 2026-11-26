@@ -8,8 +8,15 @@ import { CHARACTERS_DATA } from '../data/charactersData.js';
 
 const V10_BASE = 'https://assets.autodraft.kr/canvas-animations/characters/V10';
 const GAMMA_BASE = 'https://assets.autodraft.kr/canvas-animations/characters/gamma';
+const LOCAL_CHAR_BASE = '/assets/characters';
 
 export const SHARED_ANIMATION_URLS = {
+  human: `${LOCAL_CHAR_BASE}/animations/default.json`,
+  front: `${LOCAL_CHAR_BASE}/animations/front.json`,
+  animal: `${LOCAL_CHAR_BASE}/animations/animal.json`
+};
+
+const CDN_SHARED_ANIMATION_URLS = {
   human: `${V10_BASE}/animations/default.json`,
   front: `${V10_BASE}/animations/front.json`,
   animal: `${V10_BASE}/animations/animal.json`
@@ -55,6 +62,7 @@ const ANIMAL_IDS = new Set([
 ]);
 
 const bundleCache = new Map();
+const manifestCache = new Map();
 const animationBankCache = new Map();
 
 const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -432,34 +440,79 @@ export function isAnimalCharacter(character) {
 }
 
 /**
- * Resolve the active Spine asset URLs (atlas, json, webp) for any character + view angle.
- * Uses the verified V10 bucket (134/134 200 OK), switching cleanly to `_Front` turnarounds
- * when the `front` angle is selected and a `_Front` variant exists.
+ * Return the local migrated 3/4-Front preview portrait path under `public/assets/characters`.
  */
-export function resolveCharacterSpineUrls(character, angle = 'side') {
+export function getLocalCharacterPortraitUrl(character) {
+  const rawBase = character?.baseId || character?.id || 'deepak';
+  return `${LOCAL_CHAR_BASE}/${rawBase}/three-quarter-front/Idle.png`;
+}
+
+/**
+ * Fetch and cache a character's migrated local `character.json` 6-view manifest when present.
+ */
+export function loadCharacterManifest(character) {
+  const rawBase = character?.baseId || character?.id || 'deepak';
+  const manifestUrl = `${LOCAL_CHAR_BASE}/${rawBase}/character.json`;
+  if (!manifestCache.has(manifestUrl)) {
+    const promise = fetchWithRetry(manifestUrl, 'json').catch(() => null);
+    manifestCache.set(manifestUrl, promise);
+  }
+  return manifestCache.get(manifestUrl);
+}
+
+/**
+ * Resolve Spine asset URLs (atlas, json, webp) for any character + view angle,
+ * preferring migrated local bundles under `public/assets/characters/<id>/<view>/`
+ * with CDN fallback if a local file is absent.
+ */
+export function resolveCharacterSpineUrls(character, angle = 'front-side', manifest = null) {
   const rawBase = character?.baseId || character?.id || 'deepak';
   let resolvedId = character?.id || rawBase;
+  if (resolvedId.endsWith('_Front') && angle !== 'front') {
+    resolvedId = rawBase;
+  }
+
+  const manifestView = manifest?.views?.[angle];
+  if (manifestView?.available && manifestView.atlas && manifestView.json && manifestView.webp) {
+    const cdnId = manifestView.rigId || resolvedId;
+    return {
+      resolvedId: cdnId,
+      isFrontSkeleton: angle === 'front' || cdnId.endsWith('_Front'),
+      isAnimal: isAnimalCharacter(character),
+      atlasUrl: manifestView.atlas,
+      jsonUrl: manifestView.json,
+      webpUrl: manifestView.webp,
+      fallbackAtlasUrl: `${V10_BASE}/${cdnId}/${cdnId}.atlas`,
+      fallbackJsonUrl: `${V10_BASE}/${cdnId}/${cdnId}.json`,
+      fallbackWebpUrl: `${V10_BASE}/${cdnId}/${cdnId}.webp`
+    };
+  }
 
   if (angle === 'front' && !resolvedId.endsWith('_Front')) {
     const frontMatch = CHARACTERS_DATA.find(
       (c) => c.id === `${rawBase}_Front` || (c.baseId === rawBase && c.isFront)
     );
     if (frontMatch) resolvedId = frontMatch.id;
-  } else if (angle !== 'front' && resolvedId.endsWith('_Front')) {
-    resolvedId = rawBase;
   }
 
-  const baseDir = `${V10_BASE}/${resolvedId}/${resolvedId}`;
+  const viewFolder = resolvedId.endsWith('_Front') ? 'front' : 'three-quarter-front';
+  const localPrefix = `${LOCAL_CHAR_BASE}/${rawBase}/${viewFolder}/${resolvedId}`;
+  const cdnV10Prefix = `${V10_BASE}/${resolvedId}/${resolvedId}`;
+  const cdnGammaPrefix = `${GAMMA_BASE}/${rawBase}/${rawBase}`;
+
   return {
     resolvedId,
     isFrontSkeleton: resolvedId.endsWith('_Front'),
     isAnimal: isAnimalCharacter(character),
-    atlasUrl: `${baseDir}.atlas`,
-    jsonUrl: `${baseDir}.json`,
-    webpUrl: `${baseDir}.webp`,
-    fallbackAtlasUrl: `${GAMMA_BASE}/${rawBase}/${rawBase}.atlas`,
-    fallbackJsonUrl: `${GAMMA_BASE}/${rawBase}/${rawBase}.json`,
-    fallbackWebpUrl: `${GAMMA_BASE}/${rawBase}/${rawBase}.webp`
+    atlasUrl: `${localPrefix}.atlas`,
+    jsonUrl: `${localPrefix}.json`,
+    webpUrl: `${localPrefix}.webp`,
+    fallbackAtlasUrl: `${cdnV10Prefix}.atlas`,
+    fallbackJsonUrl: `${cdnV10Prefix}.json`,
+    fallbackWebpUrl: `${cdnV10Prefix}.webp`,
+    gammaAtlasUrl: `${cdnGammaPrefix}.atlas`,
+    gammaJsonUrl: `${cdnGammaPrefix}.json`,
+    gammaWebpUrl: `${cdnGammaPrefix}.webp`
   };
 }
 
@@ -478,19 +531,22 @@ async function fetchWithRetry(url, type = 'json') {
 }
 
 /**
- * Fetch and cache shared Spine animation banks (`default.json`, `front.json`, `animal.json`).
+ * Fetch and cache shared Spine animation banks (`default.json`, `front.json`, `animal.json`),
+ * reading from `public/assets/characters/animations/` first with CDN fallback.
  */
 export function fetchSharedAnimationBank(bankType = 'human') {
-  const url = SHARED_ANIMATION_URLS[bankType] || SHARED_ANIMATION_URLS.human;
-  if (!animationBankCache.has(url)) {
-    const promise = fetchWithRetry(url, 'json')
+  const localUrl = SHARED_ANIMATION_URLS[bankType] || SHARED_ANIMATION_URLS.human;
+  const cdnUrl = CDN_SHARED_ANIMATION_URLS[bankType] || CDN_SHARED_ANIMATION_URLS.human;
+  if (!animationBankCache.has(localUrl)) {
+    const promise = fetchWithRetry(localUrl, 'json')
+      .catch(() => fetchWithRetry(cdnUrl, 'json'))
       .catch((err) => {
-        animationBankCache.delete(url);
+        animationBankCache.delete(localUrl);
         throw err;
       });
-    animationBankCache.set(url, promise);
+    animationBankCache.set(localUrl, promise);
   }
-  return animationBankCache.get(url);
+  return animationBankCache.get(localUrl);
 }
 
 /**
@@ -498,12 +554,14 @@ export function fetchSharedAnimationBank(bankType = 'human') {
  * (without heavy baked animations so initialization is fast), raw built-in animations map,
  * and texture WebP URL.
  */
-export function loadCharacterSpineBundle(character, angle = 'side') {
-  const urls = resolveCharacterSpineUrls(character, angle);
-  const cacheKey = urls.resolvedId;
+export function loadCharacterSpineBundle(character, angle = 'front-side') {
+  const rawBase = character?.baseId || character?.id || 'deepak';
+  const cacheKey = `${rawBase}::${angle}`;
 
   if (!bundleCache.has(cacheKey)) {
     const promise = (async () => {
+      const manifest = await loadCharacterManifest(character);
+      const urls = resolveCharacterSpineUrls(character, angle, manifest);
       const fetchPair = async (atlasUrl, jsonUrl, webpUrl) => {
         const [atlasText, rawJson] = await Promise.all([
           fetchWithRetry(atlasUrl, 'text'),
@@ -516,7 +574,11 @@ export function loadCharacterSpineBundle(character, angle = 'side') {
       try {
         loaded = await fetchPair(urls.atlasUrl, urls.jsonUrl, urls.webpUrl);
       } catch {
-        loaded = await fetchPair(urls.fallbackAtlasUrl, urls.fallbackJsonUrl, urls.fallbackWebpUrl);
+        try {
+          loaded = await fetchPair(urls.fallbackAtlasUrl, urls.fallbackJsonUrl, urls.fallbackWebpUrl);
+        } catch {
+          loaded = await fetchPair(urls.gammaAtlasUrl || urls.fallbackAtlasUrl, urls.gammaJsonUrl || urls.fallbackJsonUrl, urls.gammaWebpUrl || urls.fallbackWebpUrl);
+        }
       }
 
       const builtInAnims38 = loaded.rawJson.animations || {};
@@ -541,6 +603,30 @@ export function loadCharacterSpineBundle(character, angle = 'side') {
   }
 
   return bundleCache.get(cacheKey);
+}
+
+/**
+ * Build a Spine 4.2 runtime bundle directly from user-uploaded custom
+ * `.atlas` text, `.json` skeleton/animation object, and texture URL.
+ */
+export function buildCustomSpineBundle({ atlasText, jsonData, textureUrl }) {
+  if (!atlasText || !jsonData || !textureUrl) {
+    throw new Error('Custom Spine bundle requires .atlas, .json, and texture image.');
+  }
+  const builtInAnims38 = isPlainObject(jsonData.animations) ? jsonData.animations : {};
+  const skeletonOnly38 = { ...jsonData, animations: {} };
+  const skeletonJson42 = convertSkeletonJson38To42(skeletonOnly38);
+
+  return {
+    resolvedId: jsonData?.skeleton?.name || 'custom-rig',
+    isFrontSkeleton: false,
+    isAnimal: false,
+    isCustom: true,
+    atlasText,
+    webpUrl: textureUrl,
+    skeletonJson42,
+    builtInAnims38
+  };
 }
 
 /**
@@ -619,9 +705,17 @@ export function prepareAnimationForSkeleton(rawAnim38, skeletonData) {
   const hasSlot = (name) => Boolean(skeletonData.findSlot(name));
   const hasEvent = (name) => skeletonData.events.some((e) => e.name === name);
 
-  // Remap "bone10" wrapper timelines to "root" for older characters (e.g., Boy_5, Prince, Constable)
+  // Remap "bone10" wrapper timelines to "bone8" (preserving root 0.3 scale) before falling back to "root"
   if (anim.bones && anim.bones.bone10 && !hasBone('bone10')) {
-    if (!anim.bones.root && hasBone('root')) {
+    if (hasBone('bone8')) {
+      if (!anim.bones.bone8) {
+        anim.bones.bone8 = anim.bones.bone10;
+      } else {
+        for (const [k, v] of Object.entries(anim.bones.bone10)) {
+          if (!anim.bones.bone8[k]) anim.bones.bone8[k] = v;
+        }
+      }
+    } else if (!anim.bones.root && hasBone('root')) {
       anim.bones.root = anim.bones.bone10;
     }
     delete anim.bones.bone10;

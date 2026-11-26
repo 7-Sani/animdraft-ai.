@@ -20,14 +20,16 @@ import {
   Unlock,
   Box,
   Route,
-  Camera
+  Camera,
+  Upload
 } from 'lucide-react';
-import { AUTODRAFT_POSES } from '../../data/autodraftAnimations';
 import {
   CAMERA_SHOT_PRESETS,
   CAMERA_ANGLE_PRESETS,
   EASING_OPTIONS,
-  DEFAULT_CAMERA_STATE
+  DEFAULT_CAMERA_STATE,
+  getCharacterAllSixViews,
+  resolveSupportedPose
 } from '../../utils/sceneAnimationMath';
 
 export default function EditorInspector({
@@ -42,7 +44,7 @@ export default function EditorInspector({
   onDuplicateActor,
   onRemoveActor,
   onUpdateActor,
-  selectedAngle = 'side',
+  selectedAngle = 'front-side',
   onAngleChange,
   charScale = 250,
   onCharScaleChange,
@@ -79,7 +81,9 @@ export default function EditorInspector({
   onRemoveTextOverlay,
   // Background controls
   currentBg = null,
+  onSelectBg,
   onChangeBg = () => {},
+  onResetBg,
   bgOpacity = 100,
   onBgOpacityChange = () => {},
   bgBlur = 0,
@@ -96,6 +100,9 @@ export default function EditorInspector({
   // Layer Stack controls
   layerVisibility = { char: true, bg: true, props: true, text: true },
   onToggleLayer = () => {},
+  // Active layer type — 'actor' | 'background' | 'camera' | null
+  activeLayerType = 'actor',
+  onSelectLayerType = () => {},
   // Camera & Motion Path controls
   cameraState = DEFAULT_CAMERA_STATE,
   onCameraStateChange,
@@ -104,6 +111,32 @@ export default function EditorInspector({
   onToggleMotionPath,
   onApplyMotionPathPreset
 }) {
+  const bgSectionRef = React.useRef(null);
+  const bgUploadInputRef = React.useRef(null);
+  const isBgSelected = activeLayerType === 'background';
+
+  const handleResetBackground = () => {
+    if (onResetBg) {
+      onResetBg();
+    } else {
+      onBgFitChange('cover');
+      onBgOpacityChange(100);
+      onBgBlurChange(0);
+      onToggleLayer('bg', true);
+    }
+  };
+
+  const handleBgUploadChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !onSelectBg) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      if (ev.target?.result) onSelectBg(ev.target.result);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
   const activeActorObj = actors.find(a => a.uid === activeActorId) || actors[0] || null;
   const activeProp = propsList.find(p => p.uid === activePropId) || null;
   const activeText = textOverlays.find(t => t.id === activeTextId) || null;
@@ -248,33 +281,63 @@ export default function EditorInspector({
         </button>
       </div>
 
+      {/* Layer Focus Tabs: Instant switching between Actor Properties & Background Plate Editor */}
+      <div style={{
+        padding: '8px 12px',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        backgroundColor: 'rgba(255, 255, 255, 0.015)',
+        flexShrink: 0
+      }}>
+        <div className="atd-seg-group" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)' }}>
+          <button
+            type="button"
+            data-inspector-tab="actor"
+            className={`atd-seg-btn ${!isBgSelected ? 'is-selected' : ''}`}
+            onClick={() => onSelectLayerType('actor')}
+          >
+            <User size={12} />
+            <span>Actor &amp; Stage</span>
+          </button>
+          <button
+            type="button"
+            data-inspector-tab="background"
+            className={`atd-seg-btn ${isBgSelected ? 'is-selected' : ''}`}
+            onClick={() => onSelectLayerType('background')}
+            style={isBgSelected ? { backgroundColor: 'rgba(16, 185, 129, 0.2)', borderColor: 'rgba(52, 211, 153, 0.5)', color: '#6ee7b7' } : undefined}
+          >
+            <ImageIcon size={12} />
+            <span>Background</span>
+          </button>
+        </div>
+      </div>
+
+      <input
+        ref={bgUploadInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handleBgUploadChange}
+        style={{ display: 'none' }}
+      />
+
       {/* Scrollable Inspector Body Wrapper (grid prevents flex-shrink compression on mobile) */}
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', WebkitOverflowScrolling: 'touch' }}>
-        <div style={{ padding: '14px 16px', display: 'grid', gridTemplateColumns: '1fr', gap: '18px', alignContent: 'start' }}>
+        <div style={{ padding: '12px', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignContent: 'start' }}>
+
+        {!isBgSelected && (
+        <>
 
         {/* SCENE CAST (Multi-Character Manager) */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+        <div className="atd-inspector-card">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <span className="atd-inspector-title">
               Stage Cast ({actors.length})
             </span>
             {onAddActorRequest && (
               <button
                 type="button"
+                className="atd-btn-tool is-emerald"
                 onClick={onAddActorRequest}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '3px',
-                  padding: '3px 8px',
-                  borderRadius: '6px',
-                  backgroundColor: 'rgba(16, 185, 129, 0.16)',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  color: '#34d399',
-                  fontSize: '0.68rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
+                style={{ height: '26px', padding: '0 8px', fontSize: '0.68rem' }}
               >
                 <Plus size={11} />
                 <span>Add Actor</span>
@@ -283,24 +346,16 @@ export default function EditorInspector({
           </div>
 
           {actors.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
               {actors.map((act, idx) => {
                 const isAct = act.uid === activeActorId;
                 return (
                   <button
                     key={act.uid}
                     type="button"
+                    className={`atd-btn-tool ${isAct ? 'is-selected' : ''}`}
                     onClick={() => onSelectActor && onSelectActor(act.uid)}
-                    style={{
-                      padding: '4px 8px',
-                      borderRadius: '8px',
-                      border: isAct ? '1px solid #4285F4' : '1px solid rgba(255,255,255,0.1)',
-                      backgroundColor: isAct ? 'rgba(66,133,244,0.22)' : 'rgba(255,255,255,0.04)',
-                      color: isAct ? '#93c5fd' : 'rgba(255,255,255,0.75)',
-                      fontSize: '0.68rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
-                    }}
+                    style={{ height: '26px', padding: '0 9px', fontSize: '0.69rem' }}
                   >
                     {(act.character?.name || `Actor ${idx + 1}`).split(' ')[0]}
                   </button>
@@ -311,19 +366,9 @@ export default function EditorInspector({
         </div>
 
         {!character ? (
-          <div style={{
-            padding: '18px 14px',
-            textAlign: 'center',
-            backgroundColor: 'rgba(255, 255, 255, 0.02)',
-            borderRadius: '12px',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
+          <div className="atd-inspector-card" style={{ padding: '18px 14px', textAlign: 'center', alignItems: 'center', gap: '8px' }}>
             <User size={18} color="#60a5fa" />
-            <div style={{ fontSize: '13px', fontWeight: '700', color: '#fff' }}>No Active Actor</div>
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#fff' }}>No Active Actor</div>
             <p style={{ fontSize: '12px', color: '#9ca3af', lineHeight: '1.4', margin: 0 }}>
               Add one or more characters to configure transform, rig angle, playback speed, and layer hierarchy.
             </p>
@@ -331,18 +376,19 @@ export default function EditorInspector({
         ) : (
           <>
             {/* SECTION 1: TRANSFORM & POSITION */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+            <div className="atd-inspector-card">
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                <span className="atd-inspector-title">
                   Transform &amp; Scale
                 </span>
-                <div style={{ display: 'flex', gap: '6px' }}>
+                <div style={{ display: 'flex', gap: '5px' }}>
                   {onDuplicateActor && activeActorId && (
                     <button
                       type="button"
+                      className="atd-btn-tool"
                       onClick={() => onDuplicateActor(activeActorId)}
                       title="Duplicate Active Actor"
-                      style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#34d399', padding: '3px 6px', fontSize: '0.65rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '3px' }}
+                      style={{ height: '24px', padding: '0 7px', fontSize: '0.66rem', color: '#6ee7b7' }}
                     >
                       <Copy size={11} />
                       <span>Clone</span>
@@ -351,9 +397,10 @@ export default function EditorInspector({
                   {onRemoveActor && activeActorId && (
                     <button
                       type="button"
+                      className="atd-btn-tool is-ghost"
                       onClick={() => onRemoveActor(activeActorId)}
                       title="Remove Active Actor"
-                      style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '6px', color: '#f87171', padding: '3px 6px', fontSize: '0.65rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '3px' }}
+                      style={{ height: '24px', width: '24px', padding: 0, color: '#fca5a5' }}
                     >
                       <Trash2 size={11} />
                     </button>
@@ -362,10 +409,10 @@ export default function EditorInspector({
               </div>
 
               {/* Scale Slider */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Actor Size:</span>
-                  <span style={{ fontWeight: 700, color: '#fff' }}>{charScale}px</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Actor Size</span>
+                  <span style={{ fontWeight: 700, color: '#f8fafc' }}>{charScale}px</span>
                 </div>
                 <input
                   type="range"
@@ -373,15 +420,15 @@ export default function EditorInspector({
                   max="500"
                   value={charScale}
                   onChange={(e) => onCharScaleChange && onCharScaleChange(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: '#4285F4' }}
+                  style={{ width: '100%', accentColor: '#4285F4', cursor: 'pointer' }}
                 />
               </div>
 
               {/* Position X */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Horizontal (X):</span>
-                  <span style={{ fontWeight: 700, color: '#fff' }}>{Math.round(canvasCharX)}%</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Horizontal (X)</span>
+                  <span style={{ fontWeight: 700, color: '#f8fafc' }}>{Math.round(canvasCharX)}%</span>
                 </div>
                 <input
                   type="range"
@@ -389,15 +436,15 @@ export default function EditorInspector({
                   max="96"
                   value={canvasCharX}
                   onChange={(e) => onCharXChange && onCharXChange(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: '#4285F4' }}
+                  style={{ width: '100%', accentColor: '#4285F4', cursor: 'pointer' }}
                 />
               </div>
 
               {/* Position Y */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Vertical (Y):</span>
-                  <span style={{ fontWeight: 700, color: '#fff' }}>{Math.round(canvasCharY)}%</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Vertical (Y)</span>
+                  <span style={{ fontWeight: 700, color: '#f8fafc' }}>{Math.round(canvasCharY)}%</span>
                 </div>
                 <input
                   type="range"
@@ -405,16 +452,16 @@ export default function EditorInspector({
                   max="78"
                   value={canvasCharY}
                   onChange={(e) => onCharYChange && onCharYChange(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: '#4285F4' }}
+                  style={{ width: '100%', accentColor: '#4285F4', cursor: 'pointer' }}
                 />
               </div>
 
               {/* Rotation Slider */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Rotation:</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Rotation</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontWeight: 700, color: '#c084fc' }}>{actorRotation}°</span>
+                    <span style={{ fontWeight: 700, color: '#d8b4fe' }}>{actorRotation}°</span>
                     {actorRotation !== 0 && onActorRotationChange && (
                       <button
                         type="button"
@@ -433,51 +480,24 @@ export default function EditorInspector({
                   max="180"
                   value={actorRotation}
                   onChange={(e) => onActorRotationChange && onActorRotationChange(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: '#c084fc' }}
+                  style={{ width: '100%', accentColor: '#c084fc', cursor: 'pointer' }}
                 />
               </div>
 
               {/* Flip Horizontal & Center Buttons */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+              <div className="atd-seg-group" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)' }}>
                 <button
                   type="button"
+                  className={`atd-seg-btn ${isFlippedX ? 'is-selected' : ''}`}
                   onClick={onToggleFlipX}
-                  style={{
-                    padding: '7px 10px',
-                    borderRadius: '8px',
-                    backgroundColor: isFlippedX ? 'rgba(66, 133, 244, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                    border: isFlippedX ? '1px solid #4285F4' : '1px solid rgba(255, 255, 255, 0.1)',
-                    color: isFlippedX ? '#60a5fa' : '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px'
-                  }}
                 >
                   <FlipHorizontal size={13} />
                   <span>Flip X</span>
                 </button>
-
                 <button
                   type="button"
+                  className="atd-seg-btn"
                   onClick={onCenterActor}
-                  style={{
-                    padding: '7px 10px',
-                    borderRadius: '8px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    color: '#fff',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px'
-                  }}
                 >
                   <Move size={13} />
                   <span>Center</span>
@@ -486,85 +506,81 @@ export default function EditorInspector({
             </div>
 
             {/* RIG ANGLE */}
-            {onAngleChange && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
-                  Camera Angle / Turnaround
-                </span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                  {AUTODRAFT_POSES.map(({ pose, label }) => {
-                    const isSel = selectedAngle === pose;
-                    return (
-                      <button
-                        key={pose}
-                        type="button"
-                        onClick={() => onAngleChange(pose)}
-                        style={{
-                          padding: '4px 8px',
-                          borderRadius: '6px',
-                          border: isSel ? '1px solid #4285F4' : '1px solid rgba(255,255,255,0.08)',
-                          backgroundColor: isSel ? 'rgba(66,133,244,0.2)' : 'rgba(255,255,255,0.04)',
-                          color: isSel ? '#93c5fd' : 'rgba(255,255,255,0.75)',
-                          fontSize: '0.66rem',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
+            {onAngleChange && (() => {
+              const targetChar = activeActorObj?.character || character;
+              const sixViews = getCharacterAllSixViews(targetChar);
+              const verifiedCount = sixViews.filter((v) => v.available).length;
+              const currPose = resolveSupportedPose(targetChar, selectedAngle);
+              return (
+                <div className="atd-inspector-card">
+                  <span className="atd-inspector-title">
+                    Character View / Turnaround ({verifiedCount}/6)
+                  </span>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px' }}>
+                    {sixViews.map(({ pose, label, available, folder }) => {
+                      const isSel = available && currPose === pose;
+                      return (
+                        <button
+                          key={pose}
+                          type="button"
+                          disabled={!available}
+                          title={available ? `Switch to ${label}` : `${label} rig unavailable in public/assets/characters/${targetChar?.id}/${folder}/`}
+                          className={`atd-btn-tool ${isSel ? 'is-selected' : ''}`}
+                          onClick={() => available && onAngleChange(pose)}
+                          style={{
+                            height: '24px',
+                            padding: '0 7px',
+                            fontSize: '0.64rem',
+                            opacity: available ? 1 : 0.4,
+                            cursor: available ? 'pointer' : 'not-allowed'
+                          }}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {/* SECTION 2: ACTIVE MOTION SPEED & LOOP */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+            <div className="atd-inspector-card">
+              <span className="atd-inspector-title">
                 Motion, Speed &amp; Loop
               </span>
 
               <div style={{
-                padding: '10px 12px',
+                padding: '8px 10px',
                 backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '10px',
+                border: '1px solid rgba(255, 255, 255, 0.07)',
+                borderRadius: '8px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '6px'
+                gap: '4px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#60a5fa' }}>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#93c5fd' }}>
                     {activeAnimation?.name || 'Idle'}
                   </span>
-                  <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.4)', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: '0.66rem', color: 'rgba(255,255,255,0.45)', fontFamily: 'monospace', fontVariantNumeric: 'tabular-nums' }}>
                     {activeAnimation?.duration || `${activeAnimation?.durationSec || 2.5}s`}
                   </span>
                 </div>
-                <span style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.5)' }}>
+                <span style={{ fontSize: '0.67rem', color: 'rgba(255,255,255,0.5)' }}>
                   Category: {activeAnimation?.category || 'General'}
                 </span>
               </div>
 
-              <div style={{ display: 'flex', gap: '6px' }}>
+              <div className="atd-seg-group" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
                 {[0.5, 1.0, 1.5, 2.0].map((spd) => {
                   const isSelected = playbackSpeed === spd;
                   return (
                     <button
                       key={spd}
                       type="button"
+                      className={`atd-seg-btn ${isSelected ? 'is-primary' : ''}`}
                       onClick={() => onSpeedChange && onSpeedChange(spd)}
-                      style={{
-                        flex: 1,
-                        padding: '6px 0',
-                        borderRadius: '6px',
-                        backgroundColor: isSelected ? '#4285F4' : 'rgba(255, 255, 255, 0.05)',
-                        border: 'none',
-                        color: '#fff',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
                     >
                       {spd}x
                     </button>
@@ -575,24 +591,13 @@ export default function EditorInspector({
               {onToggleLoop && (
                 <button
                   type="button"
+                  className={`atd-btn-tool ${isLooping ? 'is-emerald' : ''}`}
                   onClick={onToggleLoop}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: '8px',
-                    backgroundColor: isLooping ? 'rgba(16, 185, 129, 0.16)' : 'rgba(255,255,255,0.04)',
-                    border: isLooping ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(255,255,255,0.1)',
-                    color: isLooping ? '#34d399' : 'rgba(255,255,255,0.6)',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between'
-                  }}
+                  style={{ width: '100%', justifyContent: 'space-between', padding: '0 10px' }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Repeat size={13} />
-                    Loop Animation
+                    <span>Loop Animation</span>
                   </span>
                   <span>{isLooping ? 'ON' : 'OFF'}</span>
                 </button>
@@ -600,15 +605,15 @@ export default function EditorInspector({
             </div>
 
             {/* SECTION 3: VISUAL APPEARANCE */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+            <div className="atd-inspector-card">
+              <span className="atd-inspector-title">
                 Layer Appearance
               </span>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Opacity:</span>
-                  <span style={{ fontWeight: 700, color: '#fff' }}>{opacity}%</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', fontVariantNumeric: 'tabular-nums' }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>Opacity</span>
+                  <span style={{ fontWeight: 700, color: '#f8fafc' }}>{opacity}%</span>
                 </div>
                 <input
                   type="range"
@@ -616,17 +621,17 @@ export default function EditorInspector({
                   max="100"
                   value={opacity}
                   onChange={(e) => onOpacityChange && onOpacityChange(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: '#4285F4' }}
+                  style={{ width: '100%', accentColor: '#4285F4', cursor: 'pointer' }}
                 />
               </div>
 
-              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', cursor: 'pointer' }}>
-                <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Drop Shadow</span>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.78)' }}>
+                <span>Drop Shadow</span>
                 <input
                   type="checkbox"
                   checked={dropShadow}
                   onChange={(e) => onDropShadowChange && onDropShadowChange(e.target.checked)}
-                  style={{ accentColor: '#4285F4' }}
+                  style={{ accentColor: '#4285F4', cursor: 'pointer' }}
                 />
               </label>
             </div>
@@ -635,9 +640,9 @@ export default function EditorInspector({
 
         {/* SELECTED PROP PROPERTIES */}
         {activeProp && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '12px', borderRadius: '10px', backgroundColor: 'rgba(236,72,153,0.08)', border: '1px solid rgba(236,72,153,0.28)' }}>
+          <div className="atd-inspector-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#f472b6', textTransform: 'uppercase' }}>
+              <span className="atd-inspector-title" style={{ color: '#f472b6' }}>
                 Prop: {activeProp.prop?.name}
               </span>
               {onRemoveProp && (
@@ -651,9 +656,9 @@ export default function EditorInspector({
               )}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem' }}>
-                <span>Prop Size</span>
-                <span>{activeProp.scale}px</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ color: 'rgba(255,255,255,0.72)' }}>Prop Size</span>
+                <span style={{ fontWeight: 700, color: '#f8fafc' }}>{activeProp.scale}px</span>
               </div>
               <input
                 type="range"
@@ -661,13 +666,13 @@ export default function EditorInspector({
                 max="350"
                 value={activeProp.scale}
                 onChange={(e) => onUpdateProp && onUpdateProp(activeProp.uid, { scale: Number(e.target.value) })}
-                style={{ width: '100%', accentColor: '#ec4899' }}
+                style={{ width: '100%', accentColor: '#ec4899', cursor: 'pointer' }}
               />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem' }}>
-                <span>Prop Rotation</span>
-                <span>{activeProp.rotation || 0}°</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ color: 'rgba(255,255,255,0.72)' }}>Prop Rotation</span>
+                <span style={{ fontWeight: 700, color: '#f8fafc' }}>{activeProp.rotation || 0}°</span>
               </div>
               <input
                 type="range"
@@ -675,7 +680,7 @@ export default function EditorInspector({
                 max="180"
                 value={activeProp.rotation || 0}
                 onChange={(e) => onUpdateProp && onUpdateProp(activeProp.uid, { rotation: Number(e.target.value) })}
-                style={{ width: '100%', accentColor: '#ec4899' }}
+                style={{ width: '100%', accentColor: '#ec4899', cursor: 'pointer' }}
               />
             </div>
           </div>
@@ -683,9 +688,9 @@ export default function EditorInspector({
 
         {/* SELECTED TEXT OVERLAY PROPERTIES */}
         {activeText && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', borderRadius: '10px', backgroundColor: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.28)' }}>
+          <div className="atd-inspector-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase' }}>
+              <span className="atd-inspector-title" style={{ color: '#fbbf24' }}>
                 Text Overlay
               </span>
               {onRemoveTextOverlay && (
@@ -698,17 +703,17 @@ export default function EditorInspector({
               type="text"
               value={activeText.text}
               onChange={(e) => onUpdateTextOverlay && onUpdateTextOverlay(activeText.id, { text: e.target.value })}
-              style={{ padding: '6px 8px', borderRadius: '6px', backgroundColor: 'rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', fontSize: '0.75rem' }}
+              style={{ padding: '6px 8px', borderRadius: '6px', backgroundColor: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', fontSize: '0.75rem' }}
             />
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.7)' }}>Size: {activeText.fontSize || 24}px</span>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.72)' }}>Size: {activeText.fontSize || 24}px</span>
               <input
                 type="range"
                 min="12"
                 max="56"
                 value={activeText.fontSize || 24}
                 onChange={(e) => onUpdateTextOverlay && onUpdateTextOverlay(activeText.id, { fontSize: Number(e.target.value) })}
-                style={{ flex: 1, accentColor: '#fbbf24' }}
+                style={{ flex: 1, accentColor: '#fbbf24', cursor: 'pointer' }}
               />
               <input
                 type="color"
@@ -722,25 +727,20 @@ export default function EditorInspector({
 
         {/* MOTION PATH ANIMATION (Active Actor or Prop Scene Travel) */}
         {pathTarget && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', padding: '12px', borderRadius: '10px', backgroundColor: targetPath?.enabled ? 'rgba(245, 158, 11, 0.08)' : 'rgba(255,255,255,0.03)', border: targetPath?.enabled ? '1px solid rgba(245, 158, 11, 0.35)' : '1px solid rgba(255,255,255,0.08)' }}>
+          <div
+            className="atd-inspector-card"
+            style={targetPath?.enabled ? { borderColor: 'rgba(245, 158, 11, 0.35)', backgroundColor: 'rgba(245, 158, 11, 0.04)' } : undefined}
+          >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <Route size={13} />
+              <span className="atd-inspector-title" style={{ color: '#fcd34d' }}>
+                <Route size={13} color="#fbbf24" />
                 Motion Path
               </span>
               <button
                 type="button"
+                className={`atd-btn-tool ${targetPath?.enabled ? 'is-amber' : ''}`}
                 onClick={() => onToggleMotionPath && onToggleMotionPath(pathTargetType, pathTarget.uid)}
-                style={{
-                  padding: '3px 9px',
-                  borderRadius: '6px',
-                  border: '1px solid rgba(245, 158, 11, 0.45)',
-                  backgroundColor: targetPath?.enabled ? '#f59e0b' : 'rgba(245, 158, 11, 0.14)',
-                  color: targetPath?.enabled ? '#111827' : '#fbbf24',
-                  fontSize: '0.66rem',
-                  fontWeight: 800,
-                  cursor: 'pointer'
-                }}
+                style={{ height: '26px', padding: '0 9px', fontSize: '0.67rem' }}
               >
                 {targetPath?.enabled ? 'Path ON' : '+ Add Path'}
               </button>
@@ -757,17 +757,9 @@ export default function EditorInspector({
                   <button
                     key={preset.id}
                     type="button"
+                    className="atd-btn-tool"
                     onClick={() => onApplyMotionPathPreset(preset.id, pathTargetType, pathTarget.uid)}
-                    style={{
-                      padding: '4px 6px',
-                      borderRadius: '6px',
-                      backgroundColor: 'rgba(255,255,255,0.05)',
-                      border: '1px solid rgba(255,255,255,0.09)',
-                      color: 'rgba(255,255,255,0.8)',
-                      fontSize: '0.65rem',
-                      fontWeight: 600,
-                      cursor: 'pointer'
-                    }}
+                    style={{ height: '26px', padding: '0 6px', fontSize: '0.66rem', justifyContent: 'center' }}
                   >
                     {preset.label}
                   </button>
@@ -776,10 +768,10 @@ export default function EditorInspector({
             )}
 
             {targetPath?.enabled && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '4px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '2px', fontVariantNumeric: 'tabular-nums' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'rgba(255,255,255,0.7)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'rgba(255,255,255,0.72)' }}>
                       <span>Start (s)</span>
                       <span>{(targetPath.startTime ?? 0).toFixed(1)}s</span>
                     </div>
@@ -790,11 +782,11 @@ export default function EditorInspector({
                       step="0.1"
                       value={targetPath.startTime ?? 0}
                       onChange={(e) => patchTargetMotionPath({ startTime: Number(e.target.value) })}
-                      style={{ width: '100%', accentColor: '#f59e0b' }}
+                      style={{ width: '100%', accentColor: '#f59e0b', cursor: 'pointer' }}
                     />
                   </div>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'rgba(255,255,255,0.7)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'rgba(255,255,255,0.72)' }}>
                       <span>Duration</span>
                       <span>{(targetPath.duration ?? 3.5).toFixed(1)}s</span>
                     </div>
@@ -805,14 +797,14 @@ export default function EditorInspector({
                       step="0.1"
                       value={targetPath.duration ?? 3.5}
                       onChange={(e) => patchTargetMotionPath({ duration: Number(e.target.value) })}
-                      style={{ width: '100%', accentColor: '#f59e0b' }}
+                      style={{ width: '100%', accentColor: '#f59e0b', cursor: 'pointer' }}
                     />
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#34d399' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#6ee7b7' }}>
                       <span>End X (B)</span>
                       <span>{Math.round(targetPath.endX ?? 75)}%</span>
                     </div>
@@ -822,11 +814,11 @@ export default function EditorInspector({
                       max="96"
                       value={Math.round(targetPath.endX ?? 75)}
                       onChange={(e) => patchTargetMotionPath({ endX: Number(e.target.value) })}
-                      style={{ width: '100%', accentColor: '#34d399' }}
+                      style={{ width: '100%', accentColor: '#34d399', cursor: 'pointer' }}
                     />
                   </div>
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#34d399' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#6ee7b7' }}>
                       <span>End Y (B)</span>
                       <span>{Math.round(targetPath.endY ?? 12)}%</span>
                     </div>
@@ -836,7 +828,7 @@ export default function EditorInspector({
                       max="78"
                       value={Math.round(targetPath.endY ?? 12)}
                       onChange={(e) => patchTargetMotionPath({ endY: Number(e.target.value) })}
-                      style={{ width: '100%', accentColor: '#34d399' }}
+                      style={{ width: '100%', accentColor: '#34d399', cursor: 'pointer' }}
                     />
                   </div>
                 </div>
@@ -846,7 +838,8 @@ export default function EditorInspector({
                   onChange={(e) => patchTargetMotionPath({ easing: e.target.value })}
                   style={{
                     width: '100%',
-                    padding: '5px 8px',
+                    height: '28px',
+                    padding: '0 8px',
                     borderRadius: '6px',
                     backgroundColor: '#0c0d10',
                     border: '1px solid rgba(255,255,255,0.12)',
@@ -859,32 +852,34 @@ export default function EditorInspector({
                   ))}
                 </select>
 
-                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.71rem', color: 'rgba(255,255,255,0.78)', cursor: 'pointer' }}>
                   <span>Auto-Flip Along Path</span>
                   <input
                     type="checkbox"
                     checked={targetPath.autoOrient !== false}
                     onChange={(e) => patchTargetMotionPath({ autoOrient: e.target.checked })}
-                    style={{ accentColor: '#f59e0b' }}
+                    style={{ accentColor: '#f59e0b', cursor: 'pointer' }}
                   />
                 </label>
 
-                <div style={{ display: 'flex', gap: '6px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                   <button
                     type="button"
+                    className="atd-btn-tool"
                     onClick={() => patchTargetMotionPath({
                       controlX: Number((((targetPath.startX ?? 50) + (targetPath.endX ?? 75)) / 2).toFixed(1)),
                       controlY: Number((((targetPath.startY ?? 12) + (targetPath.endY ?? 12)) / 2).toFixed(1))
                     })}
-                    style={{ flex: 1, padding: '4px', borderRadius: '6px', backgroundColor: 'rgba(255,255,255,0.06)', border: 'none', color: '#cbd5e1', fontSize: '0.65rem', cursor: 'pointer' }}
+                    style={{ height: '26px', padding: '0 6px', fontSize: '0.66rem', justifyContent: 'center' }}
                   >
                     Straighten
                   </button>
                   {onApplyMotionPathPreset && (
                     <button
                       type="button"
+                      className="atd-btn-tool is-ghost"
                       onClick={() => onApplyMotionPathPreset('clear', pathTargetType, pathTarget.uid)}
-                      style={{ flex: 1, padding: '4px', borderRadius: '6px', backgroundColor: 'rgba(239,68,68,0.14)', border: 'none', color: '#fca5a5', fontSize: '0.65rem', cursor: 'pointer' }}
+                      style={{ height: '26px', padding: '0 6px', fontSize: '0.66rem', color: '#fca5a5', justifyContent: 'center' }}
                     >
                       Clear Path
                     </button>
@@ -896,43 +891,25 @@ export default function EditorInspector({
         )}
 
         {/* SECTION 4: LAYER HIERARCHY */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+        <div className="atd-inspector-card">
+          <span className="atd-inspector-title">
             Layer Hierarchy
           </span>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+          <div className="atd-seg-group" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)' }}>
             <button
               type="button"
+              className="atd-seg-btn"
               onClick={onBringToFront}
               disabled={!character && !activeProp}
-              style={{
-                padding: '6px 8px',
-                borderRadius: '6px',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                color: 'rgba(255, 255, 255, 0.85)',
-                fontSize: '0.7rem',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
             >
               Bring to Front
             </button>
             <button
               type="button"
+              className="atd-seg-btn"
               onClick={onSendToBack}
               disabled={!character && !activeProp}
-              style={{
-                padding: '6px 8px',
-                borderRadius: '6px',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                color: 'rgba(255, 255, 255, 0.85)',
-                fontSize: '0.7rem',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
             >
               Send to Back
             </button>
@@ -941,16 +918,20 @@ export default function EditorInspector({
 
         {/* ===== SECTION 4B: SCENE CAMERA & ANGLE (FRAME A -> FRAME B) ===== */}
         {cameraState && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: '12px', borderRadius: '10px', backgroundColor: 'rgba(249, 115, 22, 0.08)', border: '1px solid rgba(249, 115, 22, 0.28)' }}>
+          <div
+            className="atd-inspector-card"
+            style={(cameraState.nodeBEnabled || cameraState.showFrames) ? { borderColor: 'rgba(249, 115, 22, 0.35)', backgroundColor: 'rgba(249, 115, 22, 0.04)' } : undefined}
+          >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fb923c', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Camera size={13} />
+              <span className="atd-inspector-title" style={{ color: '#fdba74' }}>
+                <Camera size={13} color="#fb923c" />
                 Camera &amp; Angles (A → B)
               </span>
               <button
                 type="button"
+                className="atd-btn-tool is-ghost"
                 onClick={() => onCameraStateChange && onCameraStateChange({ ...DEFAULT_CAMERA_STATE })}
-                style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.64rem', cursor: 'pointer' }}
+                style={{ height: '22px', padding: '0 6px', fontSize: '0.64rem', color: '#94a3b8' }}
               >
                 Reset
               </button>
@@ -964,17 +945,9 @@ export default function EditorInspector({
                     <button
                       key={sh.id}
                       type="button"
+                      className={`atd-btn-tool ${sel ? 'is-orange' : ''}`}
                       onClick={() => onApplyCameraShot(sh.id)}
-                      style={{
-                        padding: '4px 7px',
-                        borderRadius: '6px',
-                        border: sel ? '1px solid #f97316' : '1px solid rgba(255,255,255,0.08)',
-                        backgroundColor: sel ? 'rgba(249, 115, 22, 0.24)' : 'rgba(255,255,255,0.04)',
-                        color: sel ? '#fed7aa' : 'rgba(255,255,255,0.75)',
-                        fontSize: '0.63rem',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
+                      style={{ height: '25px', padding: '0 7px', fontSize: '0.64rem' }}
                     >
                       {sh.label}
                     </button>
@@ -985,7 +958,7 @@ export default function EditorInspector({
 
             {onApplyCameraAngle && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span style={{ fontSize: '0.66rem', fontWeight: 700, color: 'rgba(255,255,255,0.55)' }}>Scene Camera Angle</span>
+                <span style={{ fontSize: '0.66rem', fontWeight: 700, color: 'rgba(255,255,255,0.52)' }}>Scene Camera Angle</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                   {CAMERA_ANGLE_PRESETS.map(ang => {
                     const sel = cameraState.anglePreset === ang.id;
@@ -993,17 +966,9 @@ export default function EditorInspector({
                       <button
                         key={ang.id}
                         type="button"
+                        className={`atd-btn-tool ${sel ? 'is-selected' : ''}`}
                         onClick={() => onApplyCameraAngle(ang.id)}
-                        style={{
-                          padding: '3px 7px',
-                          borderRadius: '6px',
-                          border: sel ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.08)',
-                          backgroundColor: sel ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.04)',
-                          color: sel ? '#bae6fd' : 'rgba(255,255,255,0.72)',
-                          fontSize: '0.62rem',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
+                        style={{ height: '24px', padding: '0 7px', fontSize: '0.63rem' }}
                       >
                         {ang.label}
                       </button>
@@ -1013,29 +978,29 @@ export default function EditorInspector({
               </div>
             )}
 
-            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}>
+            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.71rem', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}>
               <span>Animate Frame A → Frame B</span>
               <input
                 type="checkbox"
                 checked={Boolean(cameraState.nodeBEnabled)}
                 onChange={(e) => onCameraStateChange && onCameraStateChange(p => ({ ...p, enabled: true, nodeBEnabled: e.target.checked }))}
-                style={{ accentColor: '#f97316' }}
+                style={{ accentColor: '#f97316', cursor: 'pointer' }}
               />
             </label>
 
-            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}>
+            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.71rem', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}>
               <span>Edit Frames A/B on Canvas</span>
               <input
                 type="checkbox"
                 checked={Boolean(cameraState.showFrames)}
                 onChange={(e) => onCameraStateChange && onCameraStateChange(p => ({ ...p, enabled: true, showFrames: e.target.checked }))}
-                style={{ accentColor: '#38bdf8' }}
+                style={{ accentColor: '#38bdf8', cursor: 'pointer' }}
               />
             </label>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontVariantNumeric: 'tabular-nums' }}>
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#38bdf8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#7dd3fc' }}>
                   <span>A Zoom</span>
                   <span>{(cameraState.frameA?.zoom ?? 1).toFixed(2)}x</span>
                 </div>
@@ -1046,11 +1011,11 @@ export default function EditorInspector({
                   step="0.05"
                   value={cameraState.frameA?.zoom ?? 1}
                   onChange={(e) => patchCameraFrame('frameA', { zoom: Number(e.target.value) })}
-                  style={{ width: '100%', accentColor: '#38bdf8' }}
+                  style={{ width: '100%', accentColor: '#38bdf8', cursor: 'pointer' }}
                 />
               </div>
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#38bdf8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#7dd3fc' }}>
                   <span>A Tilt/Pitch</span>
                   <span>{cameraState.frameA?.pitch ?? 0}°</span>
                 </div>
@@ -1060,15 +1025,15 @@ export default function EditorInspector({
                   max="22"
                   value={cameraState.frameA?.pitch ?? 0}
                   onChange={(e) => patchCameraFrame('frameA', { pitch: Number(e.target.value) })}
-                  style={{ width: '100%', accentColor: '#38bdf8' }}
+                  style={{ width: '100%', accentColor: '#38bdf8', cursor: 'pointer' }}
                 />
               </div>
             </div>
 
             {cameraState.nodeBEnabled && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontVariantNumeric: 'tabular-nums' }}>
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#fb923c' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#fdba74' }}>
                     <span>B Zoom</span>
                     <span>{(cameraState.frameB?.zoom ?? 1.5).toFixed(2)}x</span>
                   </div>
@@ -1079,11 +1044,11 @@ export default function EditorInspector({
                     step="0.05"
                     value={cameraState.frameB?.zoom ?? 1.5}
                     onChange={(e) => patchCameraFrame('frameB', { zoom: Number(e.target.value) })}
-                    style={{ width: '100%', accentColor: '#f97316' }}
+                    style={{ width: '100%', accentColor: '#f97316', cursor: 'pointer' }}
                   />
                 </div>
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#fb923c' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#fdba74' }}>
                     <span>B Pan X</span>
                     <span>{Math.round(cameraState.frameB?.x ?? 50)}%</span>
                   </div>
@@ -1093,173 +1058,234 @@ export default function EditorInspector({
                     max="85"
                     value={Math.round(cameraState.frameB?.x ?? 50)}
                     onChange={(e) => patchCameraFrame('frameB', { x: Number(e.target.value) })}
-                    style={{ width: '100%', accentColor: '#f97316' }}
+                    style={{ width: '100%', accentColor: '#f97316', cursor: 'pointer' }}
                   />
                 </div>
               </div>
             )}
           </div>
         )}
+        </>
+        )}
 
-        {/* ===== SECTION 5: BACKGROUND ===== */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        {/* ===== SECTION 5: BACKGROUND PLATE & CANVAS ===== */}
+        <div
+          ref={bgSectionRef}
+          className="atd-inspector-card"
+          style={isBgSelected ? {
+            borderColor: 'rgba(52, 211, 153, 0.45)',
+            backgroundColor: 'rgba(16, 185, 129, 0.06)',
+            boxShadow: '0 0 0 1px rgba(52, 211, 153, 0.2)',
+            transition: 'all 0.2s ease'
+          } : { transition: 'all 0.2s ease' }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+            <div
+              className="atd-inspector-title"
+              style={{ cursor: 'pointer' }}
+              onClick={() => onSelectLayerType('background')}
+            >
+              <ImageIcon size={13} color={isBgSelected ? '#34d399' : '#a78bfa'} />
+              <span style={{ color: isBgSelected ? '#6ee7b7' : undefined }}>Background Plate</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <button
+                type="button"
+                onClick={() => onToggleLayer('bg', !(layerVisibility.bg !== false))}
+                title={layerVisibility.bg !== false ? 'Hide Background Plate' : 'Show Background Plate'}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px 4px', color: layerVisibility.bg !== false ? '#34d399' : '#ef4444', display: 'flex', alignItems: 'center' }}
+              >
+                {layerVisibility.bg !== false ? <Eye size={13} /> : <EyeOff size={13} />}
+              </button>
+              <button
+                type="button"
+                className="atd-btn-tool is-ghost"
+                onClick={handleResetBackground}
+                title="Reset background fit to Fill Frame, 100% opacity, 0px blur"
+                style={{ height: '22px', padding: '0 7px', fontSize: '0.64rem', color: '#94a3b8' }}
+              >
+                <RotateCcw size={11} />
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Active Background Plate Preview + Replace / Upload */}
           <div style={{
-            padding: '12px 16px',
-            borderBottom: '1px solid rgba(255,255,255,0.08)',
-            backgroundColor: 'rgba(255,255,255,0.02)',
-            margin: '0 -16px',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px'
+            gap: '8px',
+            padding: '6px 8px',
+            borderRadius: '8px',
+            backgroundColor: 'rgba(0,0,0,0.32)',
+            border: '1px solid rgba(255,255,255,0.08)'
           }}>
-            <ImageIcon size={13} color="#a78bfa" />
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
-              Background &amp; Canvas
-            </span>
+            <div style={{
+              width: '40px',
+              height: '28px',
+              borderRadius: '5px',
+              overflow: 'hidden',
+              flexShrink: 0,
+              border: '1px solid rgba(255,255,255,0.14)',
+              backgroundColor: currentBg === 'studio' ? '#1e222d' : '#121316',
+              background: (!currentBg || currentBg === 'transparent' || currentBg === 'grid' || currentBg === 'none')
+                ? 'linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.1) 75%)'
+                : (typeof currentBg === 'string' && (currentBg.startsWith('#') || currentBg.startsWith('rgb') || currentBg.startsWith('linear-gradient') || currentBg.startsWith('radial-gradient')))
+                ? currentBg
+                : currentBg === 'studio'
+                ? 'radial-gradient(circle at 50% 35%, #262933 0%, #0b0c0e 100%)'
+                : undefined
+            }}>
+              {currentBg && typeof currentBg === 'string' && !currentBg.startsWith('#') && !currentBg.startsWith('rgb') && !currentBg.startsWith('linear-gradient') && !currentBg.startsWith('radial-gradient') && !['transparent', 'studio', 'grid', 'none'].includes(currentBg) && (
+                <img
+                  src={currentBg}
+                  alt="Active plate preview"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              )}
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{
+                fontSize: '0.73rem',
+                fontWeight: 600,
+                color: currentBg ? '#f1f5f9' : 'rgba(255,255,255,0.45)',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap'
+              }}>
+                {bgNameTruncated}
+              </div>
+              <div style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.45)' }}>
+                {bgFit === 'contain' ? 'Fit Image' : bgFit === 'fill' ? 'Stretch' : 'Fill Frame'} • {bgOpacity}%
+              </div>
+            </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-            <span style={{
-              fontSize: '0.75rem',
-              color: currentBg ? '#e2e8f0' : 'rgba(255,255,255,0.35)',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-              flex: 1
-            }}>
-              {bgNameTruncated}
-            </span>
+          <div style={{ display: 'grid', gridTemplateColumns: onSelectBg ? '1fr 1fr' : '1fr', gap: '6px' }}>
             <button
               type="button"
+              className="atd-btn-tool"
               onClick={onChangeBg}
-              style={{
-                padding: '5px 10px',
-                borderRadius: '6px',
-                backgroundColor: 'rgba(167, 139, 250, 0.15)',
-                border: '1px solid rgba(167, 139, 250, 0.4)',
-                color: '#a78bfa',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                flexShrink: 0
-              }}
+              style={{ height: '27px', padding: '0 8px', fontSize: '0.68rem', color: '#c4b5fd', justifyContent: 'center' }}
             >
-              Change
+              <ImageIcon size={12} />
+              <span>Change Plate</span>
             </button>
+            {onSelectBg && (
+              <button
+                type="button"
+                className="atd-btn-tool"
+                onClick={() => bgUploadInputRef.current?.click()}
+                style={{ height: '27px', padding: '0 8px', fontSize: '0.68rem', color: '#93c5fd', justifyContent: 'center' }}
+              >
+                <Upload size={12} />
+                <span>Upload</span>
+              </button>
+            )}
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-              <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>BG Opacity:</span>
-              <span style={{ fontWeight: 700, color: '#fff' }}>{bgOpacity}%</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'rgba(255,255,255,0.6)' }}>Fit / Fill Mode</span>
+            <div className="atd-seg-group" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)' }}>
+              {[{ id: 'cover', label: 'Fill Frame' }, { id: 'contain', label: 'Fit Image' }, { id: 'fill', label: 'Stretch' }].map(f => (
+                <button
+                  key={f.id}
+                  type="button"
+                  data-bg-fit-btn={f.id}
+                  className={`atd-seg-btn ${bgFit === f.id ? 'is-selected' : ''}`}
+                  onClick={() => onBgFitChange(f.id)}
+                  style={{ padding: '0 4px', fontSize: '0.66rem' }}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem' }}>
+              <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>BG Opacity</span>
+              <span style={{ fontWeight: 700, color: '#f8fafc' }}>{bgOpacity}%</span>
             </div>
             <input
               type="range"
+              aria-label="BG Opacity"
               min="0"
               max="100"
               value={bgOpacity}
               onChange={(e) => onBgOpacityChange(Number(e.target.value))}
-              style={{ width: '100%', accentColor: '#a78bfa' }}
+              style={{ width: '100%', accentColor: '#a78bfa', cursor: 'pointer' }}
             />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-              <span style={{ color: 'rgba(255, 255, 255, 0.7)' }}>BG Blur:</span>
-              <span style={{ fontWeight: 700, color: '#fff' }}>{bgBlur}px</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem' }}>
+              <span style={{ color: 'rgba(255, 255, 255, 0.72)' }}>BG Blur</span>
+              <span style={{ fontWeight: 700, color: '#f8fafc' }}>{bgBlur}px</span>
             </div>
             <input
               type="range"
+              aria-label="BG Blur"
               min="0"
               max="20"
               value={bgBlur}
               onChange={(e) => onBgBlurChange(Number(e.target.value))}
-              style={{ width: '100%', accentColor: '#a78bfa' }}
+              style={{ width: '100%', accentColor: '#a78bfa', cursor: 'pointer' }}
             />
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
-            {[{ id: 'cover', label: 'Fill Frame' }, { id: 'contain', label: 'Fit Image' }].map(f => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => onBgFitChange(f.id)}
-                style={{
-                  padding: '5px',
-                  borderRadius: '6px',
-                  border: bgFit === f.id ? '1px solid #a78bfa' : '1px solid rgba(255,255,255,0.08)',
-                  backgroundColor: bgFit === f.id ? 'rgba(167,139,250,0.18)' : 'rgba(255,255,255,0.04)',
-                  color: bgFit === f.id ? '#ddd6fe' : 'rgba(255,255,255,0.75)',
-                  fontSize: '0.68rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                {f.label}
-              </button>
-            ))}
           </div>
 
           {/* Canvas Guides */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', paddingTop: '6px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
             {onToggleGrid && (
-              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
                 <span>Rule-of-Thirds Grid</span>
-                <input type="checkbox" checked={showGrid} onChange={onToggleGrid} style={{ accentColor: '#4285F4' }} />
+                <input type="checkbox" checked={showGrid} onChange={onToggleGrid} style={{ accentColor: '#4285F4', cursor: 'pointer' }} />
               </label>
             )}
             {onToggleSafeZones && (
-              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
                 <span>Safe Title &amp; Action Zones</span>
-                <input type="checkbox" checked={showSafeZones} onChange={onToggleSafeZones} style={{ accentColor: '#f59e0b' }} />
+                <input type="checkbox" checked={showSafeZones} onChange={onToggleSafeZones} style={{ accentColor: '#f59e0b', cursor: 'pointer' }} />
               </label>
             )}
             {onToggleSnapToGrid && (
-              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: 'rgba(255,255,255,0.75)', cursor: 'pointer' }}>
                 <span>Snap Positions to Grid</span>
-                <input type="checkbox" checked={snapToGrid} onChange={onToggleSnapToGrid} style={{ accentColor: '#10b981' }} />
+                <input type="checkbox" checked={snapToGrid} onChange={onToggleSnapToGrid} style={{ accentColor: '#10b981', cursor: 'pointer' }} />
               </label>
             )}
           </div>
         </div>
 
         {/* ===== SECTION 6: REAL SCENE LAYER STACK ===== */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <div style={{
-            padding: '12px 16px',
-            borderBottom: '1px solid rgba(255,255,255,0.08)',
-            backgroundColor: 'rgba(255,255,255,0.02)',
-            margin: '0 -16px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
+        <div className="atd-inspector-card">
+          <div className="atd-inspector-title">
             <Layers size={13} color="#34d399" />
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(255, 255, 255, 0.6)', textTransform: 'uppercase' }}>
+            <span>
               Scene Layers ({actors.length + propsList.length + textOverlays.length + 1})
             </span>
           </div>
 
           {actors.map((act, i) => {
-            const isAct = act.uid === activeActorId;
+            const isAct = !isBgSelected && act.uid === activeActorId;
             return (
               <div
                 key={act.uid}
+                data-layer-row="actor"
                 onClick={() => onSelectActor && onSelectActor(act.uid)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: '7px',
-                  padding: '7px 10px',
-                  borderRadius: '8px',
+                  padding: '6px 9px',
+                  borderRadius: '7px',
                   backgroundColor: isAct ? 'rgba(66,133,244,0.14)' : 'rgba(255,255,255,0.03)',
                   border: isAct ? '1px solid rgba(66,133,244,0.45)' : '1px solid rgba(255,255,255,0.07)',
                   cursor: 'pointer'
                 }}
               >
                 <User size={13} color="#60a5fa" style={{ flexShrink: 0 }} />
-                <span style={{ flex: 1, fontSize: '0.73rem', color: '#e2e8f0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ flex: 1, fontSize: '0.72rem', color: '#e2e8f0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {act.character?.name || `Actor ${i + 1}`}
                 </span>
                 {onUpdateActor && (
@@ -1287,24 +1313,25 @@ export default function EditorInspector({
           })}
 
           {propsList.map((pr) => {
-            const isSel = pr.uid === activePropId;
+            const isSel = !isBgSelected && pr.uid === activePropId;
             return (
               <div
                 key={pr.uid}
+                data-layer-row="prop"
                 onClick={() => onSelectProp && onSelectProp(pr.uid)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: '7px',
-                  padding: '7px 10px',
-                  borderRadius: '8px',
+                  padding: '6px 9px',
+                  borderRadius: '7px',
                   backgroundColor: isSel ? 'rgba(236,72,153,0.14)' : 'rgba(255,255,255,0.03)',
                   border: isSel ? '1px solid rgba(236,72,153,0.45)' : '1px solid rgba(255,255,255,0.07)',
                   cursor: 'pointer'
                 }}
               >
                 <Box size={13} color="#f472b6" style={{ flexShrink: 0 }} />
-                <span style={{ flex: 1, fontSize: '0.73rem', color: '#e2e8f0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ flex: 1, fontSize: '0.72rem', color: '#e2e8f0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {pr.prop?.name || 'Prop'}
                 </span>
                 {onUpdateProp && (
@@ -1320,23 +1347,39 @@ export default function EditorInspector({
             );
           })}
 
-          {/* Background Plate Row */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '7px 10px',
-            borderRadius: '8px',
-            backgroundColor: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(255,255,255,0.07)'
-          }}>
-            <ImageIcon size={13} color="#a78bfa" style={{ flexShrink: 0 }} />
-            <span style={{ flex: 1, fontSize: '0.73rem', color: '#e2e8f0' }}>
+          {/* Background Plate Row (Selectable Layer) */}
+          <div
+            data-layer-row="background"
+            role="button"
+            tabIndex={0}
+            onClick={() => onSelectLayerType('background')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectLayerType('background');
+              }
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 9px',
+              borderRadius: '7px',
+              backgroundColor: isBgSelected ? 'rgba(16, 185, 129, 0.14)' : 'rgba(255,255,255,0.03)',
+              border: isBgSelected ? '1px solid rgba(52, 211, 153, 0.5)' : '1px solid rgba(255,255,255,0.07)',
+              cursor: 'pointer'
+            }}
+          >
+            <ImageIcon size={13} color={isBgSelected ? '#34d399' : '#a78bfa'} style={{ flexShrink: 0 }} />
+            <span style={{ flex: 1, fontSize: '0.72rem', fontWeight: isBgSelected ? 700 : 500, color: isBgSelected ? '#6ee7b7' : '#e2e8f0' }}>
               Background Plate
             </span>
             <button
               type="button"
-              onClick={() => onToggleLayer('bg', !(layerVisibility.bg !== false))}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleLayer('bg', !(layerVisibility.bg !== false));
+              }}
               title={layerVisibility.bg !== false ? 'Hide Background' : 'Show Background'}
               style={{
                 background: 'none',
@@ -1357,13 +1400,13 @@ export default function EditorInspector({
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '7px 10px',
-            borderRadius: '8px',
+            padding: '6px 9px',
+            borderRadius: '7px',
             backgroundColor: 'rgba(255,255,255,0.03)',
             border: '1px solid rgba(255,255,255,0.07)'
           }}>
             <Type size={13} color="#fbbf24" style={{ flexShrink: 0 }} />
-            <span style={{ flex: 1, fontSize: '0.73rem', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ flex: 1, fontSize: '0.72rem', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '6px' }}>
               Text Overlays
               {textOverlays.length > 0 && (
                 <span style={{

@@ -11,6 +11,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { CINEMA_VOICES } from '../../data/cinemaDefaultData';
+import { speakDialogue, stopDialogue } from '../../utils/audioEngine';
 
 export const AD_PRESETS = [
   {
@@ -23,8 +24,8 @@ export const AD_PRESETS = [
     platform: 'Instagram Reels',
     aspect: '9:16',
     duration: '15s',
-    videoUrl: 'https://ovh-assets.autodraft.kr/ad-studio-preview-1.3x.mp4',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/1.webp',
+    videoUrl: '/assets/media/videos/ad-studio-preview-1.3x.mp4',
+    poster: '/assets/backgrounds/CM2000335/templates/1.webp',
     scenes: [
       { id: 1, title: 'Hook: Street Impact', text: 'Tired of heavy, uncomfortable shoes slowing your stride?', duration: '3.5s', shot: 'Extreme Close-Up' },
       { id: 2, title: 'Solution: Cloud Cushion', text: 'Meet AeroKicks: 180g of featherweight foam engineered for all-day comfort.', duration: '5.0s', shot: 'Product Macro Rotation' },
@@ -41,8 +42,8 @@ export const AD_PRESETS = [
     platform: 'YouTube Shorts',
     aspect: '9:16',
     duration: '30s',
-    videoUrl: 'https://az-assets.autodraft.kr/internal-assets/cimema-studio.mp4',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/2.webp',
+    videoUrl: '/assets/media/videos/cimema-studio.mp4',
+    poster: '/assets/backgrounds/CM2000335/templates/2.webp',
     scenes: [
       { id: 1, title: 'Hook: The Creator Burnout', text: 'Spending 6 hours editing one YouTube video? Stop wasting your nights.', duration: '5.0s', shot: 'Close-Up Screen Zoom' },
       { id: 2, title: 'Feature: 1-Click Storyboard', text: 'FlowCraft AI turns your raw ideas into full animation sequences in 60 seconds.', duration: '12.0s', shot: 'High-Tech UI Demo' },
@@ -59,8 +60,8 @@ export const AD_PRESETS = [
     platform: 'TikTok Ads',
     aspect: '9:16',
     duration: '15s',
-    videoUrl: 'https://az-assets.autodraft.kr/internal-assets/animation-studio.mp4',
-    poster: 'https://assets.autodraft.in/custom-models/CM2000335/templates/3.webp',
+    videoUrl: '/assets/media/videos/animation-studio.mp4',
+    poster: '/assets/backgrounds/CM2000335/templates/3.webp',
     scenes: [
       { id: 1, title: 'Sensory Hook', text: 'Hear that crisp morning crack? Pure nitrogen-infused cold brew bliss.', duration: '4.0s', shot: 'Slow-Motion Pouring Shot' },
       { id: 2, title: 'Craftsmanship', text: 'Roasted in small batches from high-altitude Himalayan estates.', duration: '6.0s', shot: 'Warm Coffee Farm Landscape' },
@@ -102,25 +103,22 @@ export default function AdStudio({ showToast = () => {}, onOpenStudio = () => {}
   };
 
   const handleAuditionVoice = (voiceId) => {
-    if (!('speechSynthesis' in window)) {
-      showToast('Speech synthesis not supported in this browser', 'info');
-      return;
-    }
     if (isPlayingVoice) {
-      window.speechSynthesis.cancel();
+      stopDialogue();
       setIsPlayingVoice(false);
       return;
     }
     const voice = CINEMA_VOICES.find(v => v.id === voiceId) || CINEMA_VOICES[0];
     const text = `${brandName}. ${productUsp} ${ctaText}!`;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 1.0;
-    u.pitch = voice.gender === 'Female' ? 1.1 : 0.95;
-    u.onstart = () => setIsPlayingVoice(true);
-    u.onend = () => setIsPlayingVoice(false);
-    u.onerror = () => setIsPlayingVoice(false);
-    window.speechSynthesis.speak(u);
+    speakDialogue({
+      text,
+      voiceId: voice.id,
+      volume: 85,
+      rate: 1.0,
+      pitchOverride: voice.gender === 'Female' ? 1.1 : 0.95,
+      onStart: () => setIsPlayingVoice(true),
+      onEnd: () => setIsPlayingVoice(false)
+    });
     showToast(`Auditioning ad voiceover (${voice.name})`, 'info');
   };
 

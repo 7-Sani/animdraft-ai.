@@ -191,7 +191,9 @@ export default function App() {
   useEffect(() => {
     try {
       window.sessionStorage.removeItem('animdraft_chunk_retry_once');
-    } catch {}
+    } catch {
+      // Ignore storage access restrictions
+    }
   }, []);
 
   return (

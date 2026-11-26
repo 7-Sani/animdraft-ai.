@@ -7,9 +7,9 @@ export default function AboutPage() {
   const videoRef = useRef(null);
 
   const carouselImages = [
-    'https://assets.autodraft.kr/images/about/carousel-1.webp',
-    'https://assets.autodraft.kr/images/about/carousel-2.webp',
-    'https://assets.autodraft.kr/images/about/carousel-3.webp'
+    '/assets/media/about/carousel-1.webp',
+    '/assets/media/about/carousel-2.webp',
+    '/assets/media/about/carousel-3.webp'
   ];
 
   useEffect(() => {
@@ -20,11 +20,11 @@ export default function AboutPage() {
   }, [carouselImages.length]);
 
   const team = [
-    { name: 'Sachin', src: 'https://assets.autodraft.kr/images/about/profile.webp', designation: 'Founder', desc: 'AI & Generative Systems' },
-    { name: 'Jay', src: 'https://assets.autodraft.kr/images/about/jay.webp', designation: 'Founder', desc: 'Animation Infrastructure & 2D Rigging' },
-    { name: 'Kaustubh', src: 'https://assets.autodraft.kr/images/about/kaustubh.webp', designation: 'Engineer', desc: 'Full Stack & Canvas Graphics' },
-    { name: 'Nimit', src: 'https://assets.autodraft.kr/images/about/profile.webp', designation: 'Engineer', desc: 'Machine Learning & LoRA Training' },
-    { name: 'Yash', src: 'https://assets.autodraft.kr/images/about/profile.webp', designation: 'Engineer', desc: 'Video Pipeline & Audio Synthesis' }
+    { name: 'Sachin', src: '/assets/media/about/profile.webp', designation: 'Founder', desc: 'AI & Generative Systems' },
+    { name: 'Jay', src: '/assets/media/about/jay.webp', designation: 'Founder', desc: 'Animation Infrastructure & 2D Rigging' },
+    { name: 'Kaustubh', src: '/assets/media/about/kaustubh.webp', designation: 'Engineer', desc: 'Full Stack & Canvas Graphics' },
+    { name: 'Nimit', src: '/assets/media/about/profile.webp', designation: 'Engineer', desc: 'Machine Learning & LoRA Training' },
+    { name: 'Yash', src: '/assets/media/about/profile.webp', designation: 'Engineer', desc: 'Video Pipeline & Audio Synthesis' }
   ];
 
   const values = [
@@ -183,8 +183,8 @@ export default function AboutPage() {
         }}>
           <video
             ref={videoRef}
-            src="https://assets.autodraft.kr/images/about/objective.webm"
-            poster="https://assets.autodraft.kr/images/about/objective.webp"
+            src="/assets/media/about/objective.webm"
+            poster="/assets/media/about/objective.webp"
             loop
             muted
             autoPlay

@@ -6,7 +6,7 @@ const DEFAULT_USER = {
   id: 'usr_enterprise_unlimited',
   name: 'AnimDraft Creator',
   email: 'creator@animdraft.ai',
-  avatar: 'https://assets.autodraft.kr/channel%20showcase%20/channels4_profile.jpg',
+  avatar: '/assets/channels/kahani-toonbox.jpg',
   credits: 999999,
   isUnlimited: true,
   plan: 'Enterprise Pro (100% Free Lifetime)',
@@ -19,8 +19,12 @@ export function AuthProvider({ children }) {
       const saved = localStorage.getItem('atd_user');
       if (saved) {
         const parsed = JSON.parse(saved);
+        const avatar = (parsed?.avatar && !parsed.avatar.includes('autodraft.kr/channel'))
+          ? parsed.avatar
+          : '/assets/channels/kahani-toonbox.jpg';
         return {
           ...parsed,
+          avatar,
           credits: 999999,
           isUnlimited: true,
           plan: 'Enterprise Pro (100% Free Lifetime)'
@@ -45,7 +49,9 @@ export function AuthProvider({ children }) {
       } else {
         localStorage.removeItem('atd_user');
       }
-    } catch {}
+    } catch {
+      // Ignore storage persistence errors
+    }
   }, [user]);
 
   const showToast = (message, type = 'info') => {

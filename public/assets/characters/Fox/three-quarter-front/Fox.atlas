@@ -1,0 +1,90 @@
+
+Fox.png
+size: 1800,1520
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+B_Leg1
+  rotate: false
+  xy: 1065, 16
+  size: 345, 804
+  orig: 345, 804
+  offset: 0, 0
+  index: -1
+B_Leg2
+  rotate: false
+  xy: 1412, 135
+  size: 293, 685
+  orig: 293, 685
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 2, 982
+  size: 1074, 536
+  orig: 1074, 536
+  offset: 0, 0
+  index: -1
+F_Leg1
+  rotate: false
+  xy: 810, 212
+  size: 253, 768
+  orig: 253, 768
+  offset: 0, 0
+  index: -1
+F_Leg2
+  rotate: true
+  xy: 2, 2
+  size: 227, 651
+  orig: 227, 651
+  offset: 0, 0
+  index: -1
+Face
+  rotate: true
+  xy: 2, 231
+  size: 749, 806
+  orig: 749, 806
+  offset: 0, 0
+  index: -1
+L_Eyeball
+  rotate: false
+  xy: 942, 133
+  size: 64, 77
+  orig: 64, 77
+  offset: 0, 0
+  index: -1
+Mouth
+  rotate: true
+  xy: 1620, 907
+  size: 280, 141
+  orig: 280, 141
+  offset: 0, 0
+  index: -1
+Nose
+  rotate: false
+  xy: 655, 3
+  size: 285, 207
+  orig: 285, 207
+  offset: 0, 0
+  index: -1
+R_Eyeball
+  rotate: false
+  xy: 942, 54
+  size: 52, 77
+  orig: 52, 77
+  offset: 0, 0
+  index: -1
+Tail
+  rotate: true
+  xy: 1078, 822
+  size: 696, 540
+  orig: 696, 540
+  offset: 0, 0
+  index: -1
+White
+  rotate: true
+  xy: 1620, 1189
+  size: 329, 178
+  orig: 329, 178
+  offset: 0, 0
+  index: -1

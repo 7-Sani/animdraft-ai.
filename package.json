@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint src scripts",
+    "typecheck": "tsc --noEmit",
+    "validate:assets": "node scripts/validate_character_assets.mjs",
+    "migrate:assets": "node scripts/migrate_character_assets.mjs",
+    "migrate:site-assets": "node scripts/migrate_site_assets.mjs"
   },
   "dependencies": {
     "@esotericsoftware/spine-webgl": "^4.2.120",
@@ -16,7 +21,13 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "typescript": "^7.0.2",
     "vite": "^8.3.5"
   }
 }
