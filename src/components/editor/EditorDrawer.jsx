@@ -306,13 +306,16 @@ export default function EditorDrawer({
         backgroundColor: 'rgba(255, 255, 255, 0.02)',
         flexShrink: 0
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
           <h3 style={{
             fontSize: '0.875rem',
             fontWeight: 800,
             color: '#fff',
             margin: 0,
-            letterSpacing: '-0.01em'
+            letterSpacing: '-0.01em',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
           }}>
             {getDrawerTitle()}
           </h3>
@@ -323,25 +326,28 @@ export default function EditorDrawer({
           onClick={onClose}
           title="Close Panel"
           style={{
-            padding: '5px',
-            borderRadius: '6px',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            border: 'none',
-            color: 'rgba(255, 255, 255, 0.6)',
+            padding: '6px',
+            minWidth: '30px',
+            minHeight: '30px',
+            borderRadius: '7px',
+            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: 'rgba(255, 255, 255, 0.85)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center'
+            justifyContent: 'center',
+            flexShrink: 0
           }}
           onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
-          onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.6)'}
+          onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.85)'}
         >
-          <X size={15} />
+          <X size={16} />
         </button>
       </div>
 
       {/* Drawer Content Body */}
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch', display: 'flex', flexDirection: 'column' }}>
         
         {/* TAB 1: CHARACTERS & BUILT-IN ANIMATIONS */}
         {/* TAB 1: CHARACTERS & BUILT-IN ANIMATIONS (AutoDraft Architecture) */}
@@ -364,21 +370,22 @@ export default function EditorDrawer({
 
         {/* TAB 2: ASSETS & SCENIC BACKGROUNDS / PROPS */}
         {(activePanel === 'assets' || activePanel === 'backgrounds') && (
-          <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '14px', height: '100%', overflowY: 'auto' }}>
+          <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '14px', flex: '0 0 auto', width: '100%', minWidth: 0, boxSizing: 'border-box' }}>
             {/* Sub-tab pills: Backgrounds vs Props */}
             <div style={{
               display: 'flex',
               backgroundColor: 'rgba(255, 255, 255, 0.05)',
               padding: '3px',
               borderRadius: '8px',
-              gap: '4px'
+              gap: '4px',
+              flexShrink: 0
             }}>
               <button
                 type="button"
                 onClick={() => setAssetSubTab('backgrounds')}
                 style={{
                   flex: 1,
-                  padding: '6px',
+                  padding: '7px 6px',
                   borderRadius: '6px',
                   backgroundColor: assetSubTab === 'backgrounds' ? '#4285F4' : 'transparent',
                   color: assetSubTab === 'backgrounds' ? '#fff' : 'rgba(255,255,255,0.6)',
@@ -396,7 +403,7 @@ export default function EditorDrawer({
                 onClick={() => setAssetSubTab('props')}
                 style={{
                   flex: 1,
-                  padding: '6px',
+                  padding: '7px 6px',
                   borderRadius: '6px',
                   backgroundColor: assetSubTab === 'props' ? '#4285F4' : 'transparent',
                   color: assetSubTab === 'props' ? '#fff' : 'rgba(255,255,255,0.6)',
@@ -414,7 +421,7 @@ export default function EditorDrawer({
             {/* SUB-VIEW 1: BACKGROUND PLATES */}
             {assetSubTab === 'backgrounds' && (
               <>
-                <div>
+                <div style={{ flexShrink: 0 }}>
                   <p style={{ color: 'rgba(255, 255, 255, 0.55)', fontSize: '0.75rem', margin: '0 0 10px 0', lineHeight: '1.4' }}>
                     Select from {ALL_BACKGROUNDS.length} official neural background plates across {BACKGROUND_CATEGORIES.length - 1} categories, chroma backdrops, or upload custom plates.
                   </p>
@@ -558,6 +565,7 @@ export default function EditorDrawer({
                     display: 'flex',
                     gap: '6px',
                     overflowX: 'auto',
+                    WebkitOverflowScrolling: 'touch',
                     paddingBottom: '8px',
                     scrollbarWidth: 'none',
                     marginBottom: '8px'
@@ -579,6 +587,7 @@ export default function EditorDrawer({
                             fontWeight: 600,
                             cursor: 'pointer',
                             whiteSpace: 'nowrap',
+                            flexShrink: 0,
                             transition: 'all 0.12s'
                           }}
                         >
@@ -591,7 +600,7 @@ export default function EditorDrawer({
 
                 {/* Solid / Chroma Backdrops Section */}
                 {(bgCategory === 'All' || bgCategory === 'Chroma & Solid') && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#60a5fa', display: 'flex', alignItems: 'center', gap: '5px' }}>
                         <Palette size={12} />
@@ -665,7 +674,7 @@ export default function EditorDrawer({
                   if (visibleUrls.length === 0) return null;
 
                   return (
-                    <div key={categoryName} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div key={categoryName} style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.8)' }}>
                           {categoryName}
@@ -746,7 +755,7 @@ export default function EditorDrawer({
 
             {/* SUB-VIEW 2: OFFICIAL PROPS & ACCESSORIES ({ALL_PROPS.length} Items) */}
             {assetSubTab === 'props' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flexShrink: 0, width: '100%', minWidth: 0 }}>
                 <p style={{ color: 'rgba(255, 255, 255, 0.55)', fontSize: '0.75rem', margin: '0', lineHeight: '1.4' }}>
                   Equip weapons, items, vehicles, and tools directly onto the 2D canvas stage.
                 </p>
@@ -832,8 +841,10 @@ export default function EditorDrawer({
                   display: 'flex',
                   gap: '6px',
                   overflowX: 'auto',
+                  WebkitOverflowScrolling: 'touch',
                   paddingBottom: '8px',
-                  scrollbarWidth: 'none'
+                  scrollbarWidth: 'none',
+                  flexShrink: 0
                 }}>
                   {PROPS_CATEGORIES.map((cat) => {
                     const isSelected = propCategory === cat;
@@ -852,6 +863,7 @@ export default function EditorDrawer({
                           fontWeight: 600,
                           cursor: 'pointer',
                           whiteSpace: 'nowrap',
+                          flexShrink: 0,
                           transition: 'all 0.12s'
                         }}
                       >
@@ -1623,7 +1635,7 @@ export default function EditorDrawer({
 
         {/* TAB 7: THUMBNAIL GENERATOR */}
         {activePanel === 'thumbnail-gen' && (
-          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px', height: '100%', overflowY: 'auto' }}>
+          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px', flex: '0 0 auto', width: '100%', boxSizing: 'border-box' }}>
             <div>
               <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.75rem', margin: '0 0 12px 0', lineHeight: '1.4' }}>
                 Capture 4K thumbnails with titles, badges, and branding for YouTube, Shorts &amp; Reels.

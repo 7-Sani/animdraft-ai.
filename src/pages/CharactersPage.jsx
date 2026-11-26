@@ -1723,6 +1723,7 @@ export default function CharactersPage() {
             display: 'flex',
             gap: '8px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
             paddingBottom: '12px',
             scrollbarWidth: 'none'
           }}>
@@ -1743,6 +1744,7 @@ export default function CharactersPage() {
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     transition: 'all 0.15s'
                   }}
                 >
@@ -1759,13 +1761,13 @@ export default function CharactersPage() {
             justifyContent: 'space-between',
             gap: '16px',
             marginTop: '16px',
-            padding: '16px 20px',
+            padding: '14px 16px',
             backgroundColor: '#111215',
             borderRadius: '16px',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             flexWrap: 'wrap'
           }}>
-            <div style={{ position: 'relative', flex: '1', minWidth: '260px', maxWidth: '480px' }}>
+            <div style={{ position: 'relative', flex: '1 1 220px', minWidth: 'min(220px, 100%)', maxWidth: '480px' }}>
               <Search size={16} color="rgba(255, 255, 255, 0.4)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
@@ -1957,6 +1959,7 @@ export default function CharactersPage() {
             display: 'flex',
             gap: '8px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
             paddingBottom: '12px',
             scrollbarWidth: 'none'
           }}>
@@ -1978,6 +1981,7 @@ export default function CharactersPage() {
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     transition: 'all 0.15s',
                     display: 'flex',
                     alignItems: 'center',
@@ -2004,20 +2008,21 @@ export default function CharactersPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '16px',
+            gap: '12px',
+            flexWrap: 'wrap',
             marginTop: '16px',
-            padding: '16px 20px',
+            padding: '14px 16px',
             backgroundColor: '#111215',
             borderRadius: '16px',
             border: '1px solid rgba(255, 255, 255, 0.08)'
           }}>
-            <div style={{ position: 'relative', flex: '1', maxWidth: '480px' }}>
+            <div style={{ position: 'relative', flex: '1 1 220px', minWidth: 'min(220px, 100%)', maxWidth: '480px' }}>
               <Search size={16} color="rgba(255, 255, 255, 0.4)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
                 value={bgSearchQuery}
                 onChange={(e) => setBgSearchQuery(e.target.value)}
-                placeholder={`Search ${ALL_BACKGROUNDS.length} high-definition neural background plates...`}
+                placeholder={`Search ${ALL_BACKGROUNDS.length} high-definition background plates...`}
                 style={{
                   width: '100%',
                   padding: '10px 14px 10px 40px',
@@ -2026,7 +2031,8 @@ export default function CharactersPage() {
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   color: '#fff',
                   fontSize: '0.85rem',
-                  outline: 'none'
+                  outline: 'none',
+                  boxSizing: 'border-box'
                 }}
               />
             </div>
@@ -2210,7 +2216,7 @@ export default function CharactersPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '24px'
+            padding: '12px'
           }}
         >
           <div
@@ -2221,21 +2227,23 @@ export default function CharactersPage() {
               borderRadius: '20px',
               maxWidth: '920px',
               width: '100%',
-              overflow: 'hidden',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
               boxShadow: '0 32px 80px rgba(0, 0, 0, 0.8)',
               display: 'flex',
               flexDirection: 'column'
             }}
           >
             <div style={{
-              padding: '16px 20px',
+              padding: '14px 16px',
               borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
+              gap: '12px'
             }}>
-              <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0, color: '#fff' }}>
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0, color: '#fff', wordBreak: 'break-word' }}>
                   {selectedBgModal.title}
                 </h3>
                 <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)' }}>
@@ -2246,41 +2254,50 @@ export default function CharactersPage() {
                 type="button"
                 onClick={() => setSelectedBgModal(null)}
                 style={{
-                  background: 'none',
+                  background: 'rgba(255,255,255,0.06)',
                   border: 'none',
-                  color: 'rgba(255,255,255,0.7)',
-                  cursor: 'pointer'
+                  borderRadius: '8px',
+                  padding: '6px',
+                  color: 'rgba(255,255,255,0.8)',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div style={{ backgroundColor: '#000', maxHeight: '550px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ backgroundColor: '#000', maxHeight: 'min(52vh, 520px)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img
                 src={selectedBgModal.url}
                 alt={selectedBgModal.title}
-                style={{ width: '100%', maxHeight: '550px', objectFit: 'contain' }}
+                style={{ width: '100%', maxHeight: 'min(52vh, 520px)', objectFit: 'contain' }}
               />
             </div>
 
-            <div style={{ padding: '16px 20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+            <div style={{ padding: '14px 16px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '10px' }}>
               <a
                 href={selectedBgModal.url}
                 target="_blank"
                 rel="noreferrer"
                 download
                 style={{
-                  padding: '10px 18px',
+                  padding: '10px 16px',
                   borderRadius: '10px',
                   backgroundColor: 'rgba(255, 255, 255, 0.08)',
                   color: '#fff',
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
                   fontWeight: 600,
                   textDecoration: 'none',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px'
+                  justifyContent: 'center',
+                  gap: '6px',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
                 }}
               >
                 <Download size={14} />
@@ -2291,16 +2308,19 @@ export default function CharactersPage() {
                 to={`/studio?bg=${encodeURIComponent(selectedBgModal.url)}&mode=timeline`}
                 onClick={() => setSelectedBgModal(null)}
                 style={{
-                  padding: '10px 22px',
+                  padding: '10px 18px',
                   borderRadius: '10px',
                   backgroundColor: '#4285F4',
                   color: '#fff',
-                  fontSize: '0.85rem',
+                  fontSize: '0.82rem',
                   fontWeight: 700,
                   textDecoration: 'none',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: '6px',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                   boxShadow: '0 4px 16px rgba(66, 133, 244, 0.4)'
                 }}
               >
@@ -2325,7 +2345,7 @@ export default function CharactersPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '24px'
+            padding: '12px'
           }}
         >
           <div
@@ -2333,10 +2353,11 @@ export default function CharactersPage() {
             style={{
               backgroundColor: '#111215',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '24px',
+              borderRadius: '20px',
               maxWidth: '840px',
               width: '100%',
-              overflow: 'hidden',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
               boxShadow: '0 32px 80px rgba(0, 0, 0, 0.8)',
               display: 'flex',
               flexDirection: 'column'
@@ -2347,10 +2368,11 @@ export default function CharactersPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '18px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+              padding: '14px 16px',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              gap: '10px'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
                 <span style={{
                   padding: '4px 10px',
                   borderRadius: '6px',
@@ -2361,7 +2383,7 @@ export default function CharactersPage() {
                 }}>
                   {selectedCharacter.category}
                 </span>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0 }}>
                   {selectedCharacter.name}
                 </h3>
               </div>
@@ -2370,11 +2392,16 @@ export default function CharactersPage() {
                 type="button"
                 onClick={() => setSelectedCharacter(null)}
                 style={{
-                  backgroundColor: 'transparent',
+                  backgroundColor: 'rgba(255,255,255,0.06)',
                   border: 'none',
-                  color: 'rgba(255, 255, 255, 0.5)',
+                  borderRadius: '8px',
+                  color: 'rgba(255, 255, 255, 0.75)',
                   cursor: 'pointer',
-                  padding: '4px'
+                  padding: '6px',
+                  flexShrink: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
               >
                 <X size={20} />
@@ -2382,12 +2409,12 @@ export default function CharactersPage() {
             </div>
 
             {/* Modal Body: Left live animated stage, right specs & animation testing */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', minHeight: '420px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', minHeight: '360px' }}>
               
               {/* Left: Interactive Character Stage with Live Animations */}
               <div style={{
                 flex: '1.1',
-                minWidth: '320px',
+                minWidth: 'min(280px, 100%)',
                 backgroundColor: '#07080a',
                 display: 'flex',
                 flexDirection: 'column',
@@ -2528,8 +2555,8 @@ export default function CharactersPage() {
               {/* Right: Live Animation Presets & Rigging Metadata */}
               <div style={{
                 flex: '1.2',
-                minWidth: '320px',
-                padding: '24px',
+                minWidth: 'min(280px, 100%)',
+                padding: '16px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '14px',
@@ -2623,11 +2650,11 @@ export default function CharactersPage() {
                 </div>
 
                 {/* Modal Action CTA */}
-                <div style={{ marginTop: 'auto', display: 'flex', gap: '8px' }}>
+                <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   <Link
                     to={`/studio?character=${selectedCharacter.id}&anim=${modalActiveAnim}&mode=timeline`}
                     style={{
-                      flex: 1.2,
+                      flex: '1.2 1 140px',
                       padding: '10px 14px',
                       borderRadius: '10px',
                       backgroundColor: '#4285F4',
@@ -2640,6 +2667,7 @@ export default function CharactersPage() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '6px',
+                      whiteSpace: 'nowrap',
                       boxShadow: '0 4px 16px rgba(66, 133, 244, 0.35)'
                     }}
                   >
@@ -2650,7 +2678,7 @@ export default function CharactersPage() {
                   <Link
                     to={`/character-playground?character=${selectedCharacter.id}&anim=${modalActiveAnim}`}
                     style={{
-                      flex: 1,
+                      flex: '1 1 110px',
                       padding: '10px 12px',
                       borderRadius: '10px',
                       backgroundColor: 'rgba(255, 255, 255, 0.08)',
@@ -2663,7 +2691,8 @@ export default function CharactersPage() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      gap: '6px'
+                      gap: '6px',
+                      whiteSpace: 'nowrap'
                     }}
                   >
                     <Sparkles size={14} />
@@ -2685,7 +2714,9 @@ export default function CharactersPage() {
                       fontWeight: 600,
                       display: 'flex',
                       alignItems: 'center',
+                      justifyContent: 'center',
                       gap: '4px',
+                      whiteSpace: 'nowrap',
                       textDecoration: 'none'
                     }}
                   >
@@ -2714,7 +2745,7 @@ export default function CharactersPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '24px'
+            padding: '12px'
           }}
         >
           <div
@@ -2725,21 +2756,23 @@ export default function CharactersPage() {
               borderRadius: '20px',
               maxWidth: '640px',
               width: '100%',
-              overflow: 'hidden',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
               boxShadow: '0 32px 80px rgba(0, 0, 0, 0.8)',
               display: 'flex',
               flexDirection: 'column'
             }}
           >
             <div style={{
-              padding: '16px 20px',
+              padding: '14px 16px',
               borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
+              gap: '12px'
             }}>
-              <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#fff' }}>
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: '#fff', wordBreak: 'break-word' }}>
                   {selectedPropModal.name}
                 </h3>
                 <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>
@@ -2750,10 +2783,16 @@ export default function CharactersPage() {
                 type="button"
                 onClick={() => setSelectedPropModal(null)}
                 style={{
-                  background: 'none',
+                  background: 'rgba(255,255,255,0.06)',
                   border: 'none',
-                  color: 'rgba(255,255,255,0.7)',
-                  cursor: 'pointer'
+                  borderRadius: '8px',
+                  padding: '6px',
+                  color: 'rgba(255,255,255,0.8)',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
               >
                 <X size={20} />
@@ -2762,11 +2801,12 @@ export default function CharactersPage() {
 
             <div style={{
               backgroundColor: '#050608',
-              height: '320px',
+              height: 'min(42vh, 320px)',
+              minHeight: '190px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '32px',
+              padding: '20px',
               backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(66, 133, 244, 0.08) 0%, transparent 70%)'
             }}>
               <img
@@ -2782,34 +2822,38 @@ export default function CharactersPage() {
             </div>
 
             <div style={{
-              padding: '16px 20px',
+              padding: '14px 16px',
               borderTop: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '12px'
             }}>
-              <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', fontFamily: 'monospace' }}>
+              <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)', fontFamily: 'monospace' }}>
                 Asset: {selectedPropModal.id}
               </div>
 
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginLeft: 'auto' }}>
                 <a
                   href={selectedPropModal.url || selectedPropModal.thumbnail || selectedPropModal.image}
                   target="_blank"
                   rel="noreferrer"
                   download={`${selectedPropModal.id}.png`}
                   style={{
-                    padding: '10px 18px',
+                    padding: '10px 16px',
                     borderRadius: '10px',
                     backgroundColor: 'rgba(255, 255, 255, 0.08)',
                     color: '#fff',
-                    fontSize: '0.85rem',
+                    fontSize: '0.82rem',
                     fontWeight: 600,
                     textDecoration: 'none',
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '6px'
+                    justifyContent: 'center',
+                    gap: '6px',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0
                   }}
                 >
                   <Download size={14} />
@@ -2820,16 +2864,19 @@ export default function CharactersPage() {
                   to={`/studio?prop=${encodeURIComponent(selectedPropModal.id)}&mode=timeline`}
                   onClick={() => setSelectedPropModal(null)}
                   style={{
-                    padding: '10px 22px',
+                    padding: '10px 18px',
                     borderRadius: '10px',
                     backgroundColor: '#4285F4',
                     color: '#fff',
-                    fontSize: '0.85rem',
+                    fontSize: '0.82rem',
                     fontWeight: 700,
                     textDecoration: 'none',
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
+                    justifyContent: 'center',
                     gap: '6px',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     boxShadow: '0 4px 16px rgba(66, 133, 244, 0.4)'
                   }}
                 >

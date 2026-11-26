@@ -1186,8 +1186,8 @@ body {
     -webkit-overflow-scrolling: touch;
   }
   .atd-editor-drawer {
-    width: calc(100vw - 64px) !important;
-    max-width: calc(100vw - 64px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
   .atd-editor-inspector {
     position: absolute !important;
@@ -1392,7 +1392,7 @@ body {
     left: 74px;
     top: 0;
     bottom: 0;
-    z-index: 35;
+    z-index: 48;
     box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
   }
 }
@@ -1612,6 +1612,7 @@ body {
   .atd-editor-drawer-container {
     left: 44px !important;
     width: calc(100vw - 44px) !important;
+    z-index: 48 !important;
   }
   .atd-timeline-label-col {
     width: 72px !important;

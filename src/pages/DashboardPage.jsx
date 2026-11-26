@@ -2037,9 +2037,9 @@ export default function DashboardPage() {
               </div>
 
               {/* Search & Angle Toggle */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', width: '100%', maxWidth: '100%' }}>
                 {assetLibSubTab === 'characters' && (
-                  <div style={{ display: 'flex', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: '6px', padding: '2px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div style={{ display: 'flex', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: '6px', padding: '2px', border: '1px solid rgba(255,255,255,0.08)', flexShrink: 0 }}>
                     <button
                       type="button"
                       onClick={() => setAssetCharAngle('side')}
@@ -2075,7 +2075,7 @@ export default function DashboardPage() {
                   </div>
                 )}
 
-                <div style={{ position: 'relative', width: '240px' }}>
+                <div style={{ position: 'relative', flex: '1 1 200px', minWidth: '160px', maxWidth: '320px' }}>
                   <Search size={14} color="rgba(255,255,255,0.4)" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
                   <input
                     type="text"
@@ -2110,7 +2110,7 @@ export default function DashboardPage() {
             {/* Sub-view: CHARACTERS */}
             {assetLibSubTab === 'characters' && (
               <div>
-                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', paddingBottom: '12px', marginBottom: '14px' }}>
                   {['All', ...Object.keys(CHARACTER_CATEGORIES)].map(cat => (
                     <button
                       key={cat}
@@ -2125,7 +2125,8 @@ export default function DashboardPage() {
                         fontSize: '0.74rem',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        whiteSpace: 'nowrap'
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                       }}
                     >
                       {cat} {cat === 'All' ? `(${CHARACTERS_DATA.filter(c => !c.isFront).length})` : `(${CHARACTER_CATEGORIES[cat]?.length || 0})`}
@@ -2201,7 +2202,7 @@ export default function DashboardPage() {
             {/* Sub-view: ANIMATIONS */}
             {assetLibSubTab === 'animations' && (
               <div>
-                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', paddingBottom: '12px', marginBottom: '14px' }}>
                   {ANIMATION_CATEGORIES.map(cat => (
                     <button
                       key={cat}
@@ -2216,7 +2217,8 @@ export default function DashboardPage() {
                         fontSize: '0.74rem',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        whiteSpace: 'nowrap'
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                       }}
                     >
                       {cat}
@@ -2284,7 +2286,7 @@ export default function DashboardPage() {
             {/* Sub-view: BACKGROUNDS */}
             {assetLibSubTab === 'backgrounds' && (
               <div>
-                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', paddingBottom: '12px', marginBottom: '14px' }}>
                   {['All', ...BACKGROUND_CATEGORIES.filter(c => c !== 'All')].map(cat => (
                     <button
                       key={cat}
@@ -2299,7 +2301,8 @@ export default function DashboardPage() {
                         fontSize: '0.74rem',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        whiteSpace: 'nowrap'
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                       }}
                     >
                       {cat}
@@ -2355,8 +2358,8 @@ export default function DashboardPage() {
                           {bg.category}
                         </span>
                       </div>
-                      <div style={{ padding: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '140px' }}>
+                      <div style={{ padding: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
                           {bg.title}
                         </span>
                         <button
@@ -2370,7 +2373,9 @@ export default function DashboardPage() {
                             border: 'none',
                             fontSize: '0.72rem',
                             fontWeight: 700,
-                            cursor: 'pointer'
+                            cursor: 'pointer',
+                            whiteSpace: 'nowrap',
+                            flexShrink: 0
                           }}
                         >
                           Use Backdrop
@@ -2385,7 +2390,7 @@ export default function DashboardPage() {
             {/* Sub-view: PROPS */}
             {assetLibSubTab === 'props' && (
               <div>
-                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', paddingBottom: '12px', marginBottom: '14px' }}>
                   {PROPS_CATEGORIES.map(cat => (
                     <button
                       key={cat}
@@ -2400,7 +2405,8 @@ export default function DashboardPage() {
                         fontSize: '0.74rem',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        whiteSpace: 'nowrap'
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                       }}
                     >
                       {cat}
