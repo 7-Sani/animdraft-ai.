@@ -571,6 +571,22 @@ export default function StudioPage() {
     updatePropByUid(activePropItem.uid, patchOrFn);
   }, [activePropItem?.uid, updatePropByUid]);
 
+  // Track whether playback was started explicitly (Play Scene) vs automatic visual preview on selection
+  const allowSceneAudioRef = useRef(false);
+
+  const startPreviewPlayback = useCallback(() => {
+    allowSceneAudioRef.current = false;
+    setIsTimelinePlaying(true);
+  }, []);
+
+  const handleToggleTimelinePlayback = useCallback(() => {
+    setIsTimelinePlaying(prev => {
+      const next = !prev;
+      allowSceneAudioRef.current = next;
+      return next;
+    });
+  }, []);
+
   // Clear stage completely back to professional blank canvas
   const handleClearStage = () => {
     setStageActors([]);
@@ -585,6 +601,7 @@ export default function StudioPage() {
     setActiveTextId(null);
     setCameraState({ ...DEFAULT_CAMERA_STATE });
     setIsPathMode(false);
+    allowSceneAudioRef.current = false;
     setIsTimelinePlaying(false);
     showToast('Canvas stage cleared — ready for new scene', 'info');
   };
@@ -602,7 +619,7 @@ export default function StudioPage() {
     setActiveActorId(actor1.uid);
     setCharAction(demoAnim1.name);
     setCurrentBg('/assets/backgrounds/CM2000335/templates/1.webp');
-    setIsTimelinePlaying(true);
+    startPreviewPlayback();
     showToast('Multi-character demo scene loaded onto canvas', 'success');
   };
 
@@ -628,7 +645,7 @@ export default function StudioPage() {
       const nextAnim = foundAnim || { id: animP, name: animP.replace(/_/g, ' '), category: 'Action', durationSec: 3.0 };
       setStageActors(prev => prev.map((a, i) => (i === 0 ? { ...a, animation: nextAnim } : a)));
       setCharAction(nextAnim.name);
-      setIsTimelinePlaying(true);
+      startPreviewPlayback();
     }
     const bgP = searchParams.get('bg');
     if (bgP) setCurrentBg(bgP);
@@ -641,7 +658,7 @@ export default function StudioPage() {
         setActivePropId(pr.uid);
       }
     }
-  }, [searchParams]);
+  }, [searchParams, startPreviewPlayback]);
 
   // Voiceover TTS & Multi-Clip Dialogue Audio Track State
   const initialVoiceText =
@@ -667,7 +684,7 @@ export default function StudioPage() {
       muted: false
     }
   ]);
-  const [audioSyncEnabled, setAudioSyncEnabled] = useState(true);
+  const [audioSyncEnabled, setAudioSyncEnabled] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [playingAudioClipId, setPlayingAudioClipId] = useState(null);
   const audioElRef = useRef(null);
@@ -934,10 +951,11 @@ export default function StudioPage() {
     prevTimelinePlayingRef.current = isTimelinePlaying;
     if (isTimelinePlaying && !wasPlaying) {
       triggeredClipsRef.current.clear();
-      if (audioSyncEnabled && !isAudioMuted && audioVolume > 0) {
+      if (allowSceneAudioRef.current && audioSyncEnabled && !isAudioMuted && audioVolume > 0) {
         startStudioAudio(timelineCurrentTime);
       }
     } else if (!isTimelinePlaying && wasPlaying) {
+      allowSceneAudioRef.current = false;
       triggeredClipsRef.current.clear();
       stopAllStudioAudio();
     }
@@ -954,7 +972,7 @@ export default function StudioPage() {
       triggeredClipsRef.current.clear();
       stopAllStudioAudio();
     }
-    if (!audioSyncEnabled || isAudioMuted || audioVolume <= 0) return;
+    if (!allowSceneAudioRef.current || !audioSyncEnabled || isAudioMuted || audioVolume <= 0) return;
 
     // Stop currently playing clip once playhead passes its trimmed end
     if (isAudioPlaying && playingAudioClipId) {
@@ -1121,7 +1139,7 @@ export default function StudioPage() {
       const uid = targetUid || activePropId;
       updatePropByUid(uid, (pr) => ({ motionPath: buildMotionPathPreset(presetId, pr.x, pr.y) }));
       setIsPathMode(true);
-      setIsTimelinePlaying(true);
+      startPreviewPlayback();
       showToast(`Applied ${presetId} path to prop`, 'success');
       return;
     }
@@ -1130,9 +1148,9 @@ export default function StudioPage() {
     if (!uid) return;
     updateActorByUid(uid, (act) => ({ motionPath: buildMotionPathPreset(presetId, act.x, act.y) }));
     setIsPathMode(true);
-    setIsTimelinePlaying(true);
+    startPreviewPlayback();
     showToast(`Applied ${presetId} path to actor`, 'success');
-  }, [activePropId, resolvedActiveActorId, updatePropByUid, updateActorByUid, showToast]);
+  }, [activePropId, resolvedActiveActorId, startPreviewPlayback, updatePropByUid, updateActorByUid, showToast]);
 
   const handleApplyCameraShot = useCallback((shotId) => {
     const preset = CAMERA_SHOT_PRESETS.find(s => s.id === shotId);
@@ -1151,9 +1169,9 @@ export default function StudioPage() {
       };
       return next;
     });
-    if (preset.nodeBEnabled) setIsTimelinePlaying(true);
+    if (preset.nodeBEnabled) startPreviewPlayback();
     showToast(`Camera Shot: ${preset.label}`, 'info');
-  }, [showToast]);
+  }, [showToast, startPreviewPlayback]);
 
   const handleApplyCameraAngle = useCallback((angleId) => {
     const preset = CAMERA_ANGLE_PRESETS.find(a => a.id === angleId);
@@ -1238,7 +1256,7 @@ export default function StudioPage() {
 
   // AI Video generation simulation
   const handleGenerateVideo = (motion, strength) => {
-    setIsTimelinePlaying(true);
+    startPreviewPlayback();
     showToast(`Synthesized camera motion (${motion}) at ${strength}% strength! Playing sequence.`, 'success');
   };
 
@@ -1393,7 +1411,7 @@ export default function StudioPage() {
       setCharAction(idleAnim?.name || 'Idle');
       setIsCharSelectorOpen(false);
       setActiveTimelineTab('animation');
-      setIsTimelinePlaying(true);
+      startPreviewPlayback();
       showToast(`Replaced actor with ${char.name} (${next.length} on stage)`, 'success');
       pushHistorySnapshot(next, resolvedActiveActorId);
       return;
@@ -1416,7 +1434,7 @@ export default function StudioPage() {
     setCharAction(idleAnim?.name || 'Idle');
     setIsCharSelectorOpen(false);
     setActiveTimelineTab('animation');
-    setIsTimelinePlaying(true);
+    startPreviewPlayback();
     showToast(`Added ${char.name} to Stage (${next.length} actor${next.length > 1 ? 's' : ''})!`, 'success');
     pushHistorySnapshot(next, newActor.uid);
   };
@@ -1428,7 +1446,7 @@ export default function StudioPage() {
       : (anim || { id: 'Idle', name: 'Idle', category: 'Daily Life & Gestures', durationSec: 2.5 });
     const displayName = safeAnim.name || safeAnim.id || 'Idle';
     setCharAction(displayName);
-    setIsTimelinePlaying(true);
+    startPreviewPlayback();
     if (resolvedActiveActorId) {
       const next = stageActors.map(a =>
         a.uid === resolvedActiveActorId ? { ...a, animation: safeAnim } : a
@@ -1967,7 +1985,7 @@ export default function StudioPage() {
                 isDraggingChar={isDraggingChar}
                 setIsDraggingChar={setIsDraggingChar}
                 isPlaying={isTimelinePlaying}
-                onTogglePlay={() => setIsTimelinePlaying(!isTimelinePlaying)}
+                onTogglePlay={handleToggleTimelinePlayback}
                 playbackSpeed={playbackSpeed}
                 isLooping={isLooping}
                 currentTime={timelineCurrentTime}
@@ -2052,7 +2070,7 @@ export default function StudioPage() {
             <div style={{ display: 'flex', flexDirection: 'column', flexShrink: 0, minWidth: 0, width: '100%', overflow: 'hidden' }}>
               <AnimationPlayer
                 isPlaying={isTimelinePlaying}
-                onTogglePlay={() => setIsTimelinePlaying(!isTimelinePlaying)}
+                onTogglePlay={handleToggleTimelinePlayback}
                 currentTime={timelineCurrentTime}
                 onCurrentTimeChange={(nextTime) => {
                   triggeredClipsRef.current.clear();
