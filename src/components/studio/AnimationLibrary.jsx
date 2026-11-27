@@ -158,6 +158,7 @@ export default function AnimationLibrary({
             display: 'flex',
             gap: '6px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
             padding: '8px 14px',
             borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
             scrollbarWidth: 'none',
@@ -188,6 +189,7 @@ export default function AnimationLibrary({
                     fontWeight: isSelected ? 700 : 500,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -203,6 +205,7 @@ export default function AnimationLibrary({
             flex: 1,
             minHeight: 0,
             overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
             padding: '12px 14px',
             display: 'grid',
             gridTemplateColumns: 'repeat(2, 1fr)',
@@ -394,6 +397,7 @@ export default function AnimationLibrary({
             flex: 1,
             minHeight: 0,
             overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
             padding: '12px 14px',
             display: 'grid',
             gridTemplateColumns: 'repeat(2, 1fr)',

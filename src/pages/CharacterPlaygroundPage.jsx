@@ -660,14 +660,19 @@ export default function CharacterPlaygroundPage() {
         </div>
 
         {/* Scrollable Toolbox Content */}
-        <div style={{
-          flex: 1,
-          overflowY: 'auto',
-          padding: '16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '18px'
-        }}>
+        <div
+          className="atd-playground-sections"
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
+            padding: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '18px'
+          }}
+        >
 
           {/* SECTION 1: ADD SPINE / SELECT CHARACTER */}
           <div style={{

@@ -141,7 +141,7 @@ export default function AnimationFilters({
         backgroundColor: 'rgba(255, 255, 255, 0.03)'
       }}>
         {/* Left: Back Button, Character Portrait & Name */}
-        <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '8px', minWidth: 0, flex: 1 }}>
           {/* Back button to character selection */}
           <button
             type="button"
@@ -155,7 +155,8 @@ export default function AnimationFilters({
               color: 'rgba(255, 255, 255, 0.75)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              flexShrink: 0
             }}
             onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
             onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.75)'}
@@ -195,7 +196,8 @@ export default function AnimationFilters({
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
-            maxWidth: '120px'
+            minWidth: 0,
+            flex: 1
           }}>
             {charDisplayName}
           </span>
@@ -212,6 +214,7 @@ export default function AnimationFilters({
           background: 'linear-gradient(90deg, #564DFF 0%, rgba(255, 163, 142, 0.89) 100%)',
           letterSpacing: '-0.01em',
           userSelect: 'none',
+          flexShrink: 0,
           boxShadow: '0 2px 8px rgba(86, 77, 255, 0.35)'
         }}>
           Selected

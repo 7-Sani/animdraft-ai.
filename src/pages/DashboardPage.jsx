@@ -2158,9 +2158,9 @@ export default function DashboardPage() {
                           e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
                         }}
                       >
-                        <div style={{ height: '170px', backgroundColor: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '12px', position: 'relative' }}>
+                        <div style={{ height: '170px', backgroundColor: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '28px 12px 10px', boxSizing: 'border-box', position: 'relative' }}>
                           <img src={avatarUrl} alt={char.name} style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain' }} loading="lazy" />
-                          <span style={{ position: 'absolute', top: '8px', left: '8px', fontSize: '0.62rem', fontWeight: 700, backgroundColor: 'rgba(0,0,0,0.6)', padding: '2px 6px', borderRadius: '4px', color: '#60a5fa' }}>
+                          <span style={{ position: 'absolute', top: '8px', left: '8px', maxWidth: 'calc(100% - 16px)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '0.62rem', fontWeight: 700, backgroundColor: 'rgba(0,0,0,0.68)', padding: '2px 6px', borderRadius: '4px', color: '#60a5fa' }}>
                             {char.category}
                           </span>
                         </div>

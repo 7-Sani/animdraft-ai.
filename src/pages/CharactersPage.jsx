@@ -707,6 +707,7 @@ export default function CharactersPage() {
           display: 'flex',
           gap: '8px',
           overflowX: 'auto',
+          WebkitOverflowScrolling: 'touch',
           paddingBottom: '12px',
           scrollbarWidth: 'none'
         }}>
@@ -723,6 +724,7 @@ export default function CharactersPage() {
               fontWeight: 700,
               cursor: 'pointer',
               whiteSpace: 'nowrap',
+              flexShrink: 0,
               transition: 'all 0.15s'
             }}
           >
@@ -752,6 +754,7 @@ export default function CharactersPage() {
                   fontWeight: 700,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
+                  flexShrink: 0,
                   transition: 'all 0.15s'
                 }}
               >
@@ -779,7 +782,7 @@ export default function CharactersPage() {
           justifyContent: 'space-between',
           gap: '16px',
           marginTop: '16px',
-          padding: '16px 20px',
+          padding: '14px 16px',
           backgroundColor: '#111215',
           borderRadius: '16px',
           border: '1px solid rgba(255, 255, 255, 0.08)'
@@ -787,8 +790,8 @@ export default function CharactersPage() {
           {/* Search Input */}
           <div style={{
             position: 'relative',
-            flex: '1',
-            minWidth: '240px',
+            flex: '1 1 220px',
+            minWidth: 'min(220px, 100%)',
             maxWidth: '460px'
           }}>
             <Search size={16} color="rgba(255, 255, 255, 0.4)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
@@ -805,13 +808,14 @@ export default function CharactersPage() {
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 color: '#fff',
                 fontSize: '0.85rem',
-                outline: 'none'
+                outline: 'none',
+                boxSizing: 'border-box'
               }}
             />
           </div>
 
           {/* Angle Switcher (Front vs Side 3/4) */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>
               Turnaround View:
             </span>
@@ -894,6 +898,8 @@ export default function CharactersPage() {
                   style={{
                     position: 'relative',
                     aspectRatio: '1/1',
+                    padding: '36px 8px 8px',
+                    boxSizing: 'border-box',
                     backgroundColor: 'rgba(0, 0, 0, 0.4)',
                     display: 'flex',
                     alignItems: 'center',
@@ -914,7 +920,9 @@ export default function CharactersPage() {
                       }
                     }}
                     style={{
-                      height: '80%',
+                      height: '100%',
+                      maxHeight: '100%',
+                      maxWidth: '100%',
                       objectFit: 'contain',
                       filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.4))',
                       transition: 'transform 0.2s'
@@ -924,14 +932,18 @@ export default function CharactersPage() {
                   {/* Category Pill Tag */}
                   <div style={{
                     position: 'absolute',
-                    top: '10px',
-                    left: '10px',
-                    padding: '3px 8px',
+                    top: '8px',
+                    left: '8px',
+                    maxWidth: 'calc(100% - 82px)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                    padding: '3px 7px',
                     borderRadius: '6px',
-                    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+                    backgroundColor: 'rgba(0, 0, 0, 0.7)',
                     border: `1px solid ${categoryColor}`,
                     color: categoryColor,
-                    fontSize: '0.65rem',
+                    fontSize: '0.62rem',
                     fontWeight: 700,
                     backdropFilter: 'blur(4px)'
                   }}>
@@ -941,15 +953,16 @@ export default function CharactersPage() {
                   {/* Rigged Badge */}
                   <div style={{
                     position: 'absolute',
-                    top: '10px',
-                    right: '10px',
+                    top: '8px',
+                    right: '8px',
                     padding: '3px 6px',
                     borderRadius: '6px',
                     backgroundColor: 'rgba(66, 133, 244, 0.2)',
                     color: '#60a5fa',
-                    fontSize: '0.62rem',
+                    fontSize: '0.6rem',
                     fontWeight: 800,
-                    letterSpacing: '0.02em'
+                    letterSpacing: '0.02em',
+                    whiteSpace: 'nowrap'
                   }}>
                     SPINE 2D
                   </div>
@@ -1112,6 +1125,7 @@ export default function CharactersPage() {
             display: 'flex',
             gap: '8px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
             paddingBottom: '12px',
             scrollbarWidth: 'none'
           }}>
@@ -1136,6 +1150,7 @@ export default function CharactersPage() {
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     transition: 'all 0.15s'
                   }}
                 >
@@ -1160,6 +1175,7 @@ export default function CharactersPage() {
             alignItems: 'center',
             gap: '8px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
             paddingBottom: '6px',
             scrollbarWidth: 'none'
           }}>
@@ -1169,6 +1185,7 @@ export default function CharactersPage() {
               fontWeight: 700,
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
+              flexShrink: 0,
               marginRight: '4px'
             }}>
               Track Layers:
@@ -1194,6 +1211,7 @@ export default function CharactersPage() {
                     fontWeight: 600,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     transition: 'all 0.15s'
                   }}
                 >
@@ -1212,15 +1230,15 @@ export default function CharactersPage() {
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '16px',
+            gap: '14px',
             marginTop: '16px',
-            padding: '16px 20px',
+            padding: '14px 16px',
             backgroundColor: '#111215',
             borderRadius: '16px',
             border: '1px solid rgba(255, 255, 255, 0.08)'
           }}>
             {/* Search Input */}
-            <div style={{ position: 'relative', flex: '1', minWidth: '240px', maxWidth: '420px' }}>
+            <div style={{ position: 'relative', flex: '1 1 220px', minWidth: 'min(220px, 100%)', maxWidth: '420px' }}>
               <Search size={16} color="rgba(255, 255, 255, 0.4)" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
@@ -1235,13 +1253,14 @@ export default function CharactersPage() {
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   color: '#fff',
                   fontSize: '0.85rem',
-                  outline: 'none'
+                  outline: 'none',
+                  boxSizing: 'border-box'
                 }}
               />
             </div>
 
             {/* Angle Switcher */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>
                 Motion Angle:
               </span>
@@ -1270,6 +1289,7 @@ export default function CharactersPage() {
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       cursor: 'pointer',
+                      whiteSpace: 'nowrap',
                       transition: 'all 0.15s'
                     }}
                   >
@@ -1280,7 +1300,7 @@ export default function CharactersPage() {
             </div>
 
             {/* Test Actor Quick Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%' }}>
               <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>
                 Test Actor:
               </span>
@@ -1299,7 +1319,8 @@ export default function CharactersPage() {
                   fontSize: '0.75rem',
                   fontWeight: 600,
                   outline: 'none',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  maxWidth: '100%'
                 }}
               >
                 {CHARACTERS_DATA.filter(c => !c.isFront).slice(0, 30).map(c => (
@@ -1345,7 +1366,7 @@ export default function CharactersPage() {
                   gap: '12px'
                 }}>
                   {/* Left: Motion Name & Category Badge */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
                     <div style={{
                       padding: '5px 12px',
                       borderRadius: '8px',
@@ -1361,32 +1382,33 @@ export default function CharactersPage() {
                       <StageCatIcon size={13} />
                       <span>{stageCatInfo.category.toUpperCase()}</span>
                     </div>
-                    <div>
-                      <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#fff' }}>
+                    <div style={{ minWidth: 0 }}>
+                      <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#fff', wordBreak: 'break-word' }}>
                         {String(selectedAnim || 'Idle').replace(/_/g, ' ')}
                       </h2>
-                      <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', fontFamily: 'monospace' }}>
+                      <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', fontFamily: 'monospace', display: 'block' }}>
                         Spine Track: 0 • AnimDraft Official Motion Clip • Testing on {testCharForAnim?.name || 'Deepak'}
                       </span>
                     </div>
                   </div>
 
                   {/* Right: Quick Action CTAs */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                     <Link
                       to={`/character-playground?character=${testCharForAnim?.id || 'deepak'}&anim=${selectedAnim}`}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: '6px',
-                        padding: '8px 16px',
+                        padding: '8px 14px',
                         borderRadius: '10px',
                         backgroundColor: 'rgba(255, 255, 255, 0.06)',
                         border: '1px solid rgba(255, 255, 255, 0.12)',
                         color: '#fff',
                         fontSize: '0.78rem',
                         fontWeight: 700,
-                        textDecoration: 'none'
+                        textDecoration: 'none',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       <Sparkles size={14} color="#ec4899" />
@@ -1399,13 +1421,14 @@ export default function CharactersPage() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '6px',
-                        padding: '8px 18px',
+                        padding: '8px 16px',
                         borderRadius: '10px',
                         backgroundColor: '#4285F4',
                         color: '#fff',
                         fontSize: '0.78rem',
                         fontWeight: 700,
                         textDecoration: 'none',
+                        whiteSpace: 'nowrap',
                         boxShadow: '0 4px 16px rgba(66, 133, 244, 0.4)'
                       }}
                     >
@@ -1418,7 +1441,7 @@ export default function CharactersPage() {
                 {/* Main Stage Canvas Viewport */}
                 <div style={{
                   position: 'relative',
-                  height: '360px',
+                  height: 'clamp(240px, 44vh, 360px)',
                   backgroundColor: '#07080a',
                   display: 'flex',
                   alignItems: 'center',
@@ -1577,7 +1600,7 @@ export default function CharactersPage() {
                   </div>
 
                   {/* Center: Mode Toggle, Flip & Angle */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                     <button
                       type="button"
                       onClick={() => setAnimStageMode(m => m === 'gif' ? 'auto' : 'gif')}
@@ -1593,7 +1616,8 @@ export default function CharactersPage() {
                         color: '#fff',
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       <Film size={13} />
@@ -1614,7 +1638,8 @@ export default function CharactersPage() {
                         color: isAnimStageFlipped ? '#60a5fa' : '#fff',
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       <FlipHorizontal size={13} />
@@ -1632,7 +1657,8 @@ export default function CharactersPage() {
                         color: '#fff',
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       View: {animPoseAngle === 'front' ? 'Front' : 'Side (3/4)'}
@@ -1640,7 +1666,7 @@ export default function CharactersPage() {
                   </div>
 
                   {/* Right: Quick Actor Switcher */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', maxWidth: '100%' }}>
                     <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', fontWeight: 600 }}>
                       Active Actor:
                     </span>
@@ -1659,7 +1685,8 @@ export default function CharactersPage() {
                         fontSize: '0.75rem',
                         fontWeight: 700,
                         cursor: 'pointer',
-                        outline: 'none'
+                        outline: 'none',
+                        maxWidth: '100%'
                       }}
                     >
                       {CHARACTERS_DATA.filter(c => !c.isFront).map((c) => (
@@ -2567,7 +2594,7 @@ export default function CharactersPage() {
                   <h4 style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', fontWeight: 800, margin: '0 0 8px 0' }}>
                     Live Animation Preview
                   </h4>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
+                  <div className="atd-char-modal-anim-grid">
                     {(isAnimalCharacter(selectedCharacter)
                       ? ANIMAL_ANIMATIONS.slice(0, 9).map(a => ({ id: a.id, label: a.name, icon: '🐾' }))
                       : MODAL_ANIM_PRESETS

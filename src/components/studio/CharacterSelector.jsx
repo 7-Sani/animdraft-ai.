@@ -170,7 +170,8 @@ export default function CharacterSelector({
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 color: '#fff',
                 fontSize: '0.8rem',
-                outline: 'none'
+                outline: 'none',
+                boxSizing: 'border-box'
               }}
             />
           </div>
@@ -180,6 +181,7 @@ export default function CharacterSelector({
             display: 'flex',
             gap: '6px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
             paddingBottom: '2px',
             scrollbarWidth: 'none'
           }}>
@@ -199,7 +201,8 @@ export default function CharacterSelector({
                     fontSize: '0.7rem',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    whiteSpace: 'nowrap'
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0
                   }}
                 >
                   {cat}
