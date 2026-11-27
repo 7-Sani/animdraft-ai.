@@ -693,17 +693,41 @@ export default function StudioPage() {
   const triggeredClipsRef = useRef(new Set());
 
   // Resizable & Collapsible Bottom Timeline/Tracks Panel State
-  const [timelineHeight, setTimelineHeight] = useState(() => (typeof window !== 'undefined' && window.innerWidth <= 640 ? 172 : 215));
-  const [isTimelineCollapsed, setIsTimelineCollapsed] = useState(false);
+  const [timelineHeight, setTimelineHeight] = useState(() => {
+    if (typeof window === 'undefined') return 215;
+    if (window.innerHeight <= 520) return 112;
+    if (window.innerWidth <= 640) return 172;
+    return 215;
+  });
+  const [isTimelineCollapsed, setIsTimelineCollapsed] = useState(() => typeof window !== 'undefined' && window.innerHeight <= 520);
   const [isResizingTimeline, setIsResizingTimeline] = useState(false);
   const timelineResizeStartRef = useRef({ mouseY: 0, initialHeight: 215 });
+  const wasShortViewportRef = useRef(typeof window !== 'undefined' && window.innerHeight <= 520);
+
+  useEffect(() => {
+    const syncCompactTimeline = () => {
+      if (typeof window === 'undefined') return;
+      const isShort = window.innerHeight <= 520;
+      if (isShort) {
+        setTimelineHeight((prev) => Math.min(prev, 112));
+        if (!wasShortViewportRef.current) {
+          setIsTimelineCollapsed(true);
+        }
+      }
+      wasShortViewportRef.current = isShort;
+    };
+    window.addEventListener('resize', syncCompactTimeline);
+    return () => window.removeEventListener('resize', syncCompactTimeline);
+  }, []);
 
   useEffect(() => {
     if (!isResizingTimeline) return undefined;
     const handlePointerMove = (e) => {
       const dy = timelineResizeStartRef.current.mouseY - e.clientY;
-      const maxH = typeof window !== 'undefined' ? Math.max(240, Math.round(window.innerHeight * 0.62)) : 460;
-      const nextH = Math.max(92, Math.min(maxH, timelineResizeStartRef.current.initialHeight + dy));
+      const winH = typeof window !== 'undefined' ? window.innerHeight : 760;
+      const maxH = winH <= 520 ? Math.max(120, Math.round(winH * 0.48)) : Math.max(240, Math.round(winH * 0.62));
+      const minH = winH <= 520 ? 72 : 92;
+      const nextH = Math.max(minH, Math.min(maxH, timelineResizeStartRef.current.initialHeight + dy));
       setTimelineHeight(Math.round(nextH));
       if (isTimelineCollapsed && dy > 16) {
         setIsTimelineCollapsed(false);

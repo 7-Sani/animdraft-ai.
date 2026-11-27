@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import AuthModal from './components/AuthModal';
 import ErrorBoundary from './components/ErrorBoundary';
 import PageLoadingSpinner from './components/PageLoadingSpinner';
+import LandscapeGuard from './components/LandscapeGuard';
 
 // Auto-recover once if a stale lazy chunk fails to load after a deploy/rebuild
 function lazyWithRetry(importer) {
@@ -201,6 +202,7 @@ export default function App() {
       <AuthProvider>
         <Router>
           <ScrollToTop />
+          <LandscapeGuard />
           <MainLayout />
         </Router>
       </AuthProvider>

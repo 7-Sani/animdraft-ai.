@@ -60,7 +60,7 @@ export default function AnimationPlayer({
   const playheadPercent = Math.min(100, Math.max(0, (currentTime / totalDuration) * 100));
 
   return (
-    <div style={{
+    <div className="atd-anim-player" style={{
       minHeight: '58px',
       backgroundColor: '#111215',
       borderTop: '1px solid rgba(255, 255, 255, 0.08)',

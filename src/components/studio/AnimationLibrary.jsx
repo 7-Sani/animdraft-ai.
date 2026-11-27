@@ -261,7 +261,7 @@ export default function AnimationLibrary({
         /* ============================================================== */
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, flex: 1, overflow: 'hidden' }}>
           {/* Header & Search */}
-          <div style={{
+          <div className="atd-char-picker-header" style={{
             padding: '12px 14px',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             display: 'flex',
@@ -365,7 +365,7 @@ export default function AnimationLibrary({
             </div>
 
             {/* Category Filter Pills (AutoDraft N7r component) */}
-            <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+            <div className="atd-char-cat-pills" style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
               {characterCategories.map(cat => {
                 const isSelected = charCategory === cat;
                 return (
