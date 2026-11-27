@@ -660,30 +660,41 @@ export default function StudioPage() {
     }
   }, [searchParams, startPreviewPlayback]);
 
-  // Voiceover TTS & Multi-Clip Dialogue Audio Track State
-  const initialVoiceText =
-    searchParams.get('voiceText') ||
-    'Long ago, deep in the sacred river valley, lived a brave young villager named Deepak...';
+  // Voiceover TTS & Multi-Clip Dialogue Audio Track State (starts empty unless ?voiceText= is passed)
+  const initialVoiceText = searchParams.get('voiceText') || '';
   const initialVoiceVoice = searchParams.get('voiceVoice') || 'Rohan';
   const [voiceText, setVoiceText] = useState(initialVoiceText);
   const [voiceVoice, setVoiceVoice] = useState(initialVoiceVoice);
   const [audioTrack, setAudioTrack] = useState(null);
-  const [audioClips, setAudioClips] = useState(() => [
-    {
-      id: 'clip-voiceover-1',
-      kind: 'tts',
-      title: `Voiceover (${initialVoiceVoice})`,
-      text: initialVoiceText,
-      voiceId: initialVoiceVoice,
-      url: null,
-      startTime: 0.4,
-      duration: 3.7,
-      trimStart: 0,
-      sourceDuration: 4.2,
-      gain: 100,
-      muted: false
-    }
-  ]);
+  const createVoiceoverClip = useCallback((text, voiceId) => ({
+    id: 'clip-voiceover-1',
+    kind: 'tts',
+    title: `Voiceover (${voiceId || 'Rohan'})`,
+    text,
+    voiceId: voiceId || 'Rohan',
+    url: null,
+    startTime: 0.4,
+    duration: 3.7,
+    trimStart: 0,
+    sourceDuration: 4.2,
+    gain: 100,
+    muted: false
+  }), []);
+  const [audioClips, setAudioClips] = useState(() =>
+    initialVoiceText.trim() ? [createVoiceoverClip(initialVoiceText, initialVoiceVoice)] : []
+  );
+  const upsertVoiceoverClip = useCallback((text, voiceId) => {
+    setAudioClips(prev => {
+      const idx = prev.findIndex(c => c.id === 'clip-voiceover-1');
+      const v = voiceId || voiceVoice || 'Rohan';
+      if (idx === -1) {
+        return [...prev, createVoiceoverClip(text, v)];
+      }
+      return prev.map(c => (c.id === 'clip-voiceover-1'
+        ? { ...c, text: text ?? c.text, voiceId: v, title: `Voiceover (${v})` }
+        : c));
+    });
+  }, [createVoiceoverClip, voiceVoice]);
   const [audioSyncEnabled, setAudioSyncEnabled] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [playingAudioClipId, setPlayingAudioClipId] = useState(null);
@@ -877,6 +888,11 @@ export default function StudioPage() {
       return;
     }
     if (forceVoiceover === true) {
+      if (!voiceText || !voiceText.trim()) {
+        showToast('Enter dialogue script text first', 'info');
+        return;
+      }
+      upsertVoiceoverClip(voiceText, voiceVoice);
       speakDialogue({
         text: voiceText,
         voiceId: voiceVoice,
@@ -888,7 +904,7 @@ export default function StudioPage() {
       return;
     }
     startStudioAudio(timelineCurrentTime);
-  }, [audioVolume, isAudioMuted, isAudioPlaying, playbackSpeed, playSingleClip, playingAudioClipId, showToast, startStudioAudio, stopAllStudioAudio, timelineCurrentTime, voiceText, voiceVoice]);
+  }, [audioVolume, isAudioMuted, isAudioPlaying, playbackSpeed, playSingleClip, playingAudioClipId, showToast, startStudioAudio, stopAllStudioAudio, timelineCurrentTime, upsertVoiceoverClip, voiceText, voiceVoice]);
 
   // Multi-Clip Audio CRUD Handlers synced cleanly with timeline & EditorDrawer
   const handleAddAudioClip = useCallback((clipInput) => {
@@ -1043,15 +1059,19 @@ export default function StudioPage() {
     }
     const vText = searchParams.get('voiceText');
     const vVoice = searchParams.get('voiceVoice');
-    if (vText) {
-      setVoiceText(vText);
-      setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, text: vText } : c)));
-    }
     if (vVoice) {
       setVoiceVoice(vVoice);
       setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, voiceId: vVoice, title: `Voiceover (${vVoice})` } : c)));
     }
-  }, [searchParams]);
+    if (vText && vText.trim()) {
+      setVoiceText(vText);
+      setAudioClips(prev => {
+        const exists = prev.some(c => c.id === 'clip-voiceover-1');
+        if (!exists) return [...prev, createVoiceoverClip(vText, vVoice || initialVoiceVoice)];
+        return prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, text: vText } : c));
+      });
+    }
+  }, [createVoiceoverClip, initialVoiceVoice, searchParams]);
 
   // Stop active audio on unmount
   useEffect(() => () => stopAllStudioAudio(), [stopAllStudioAudio]);
@@ -1859,12 +1879,14 @@ export default function StudioPage() {
                   setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1' ? { ...c, voiceId: nextVoice, title: `Voiceover (${nextVoice})` } : c)));
                 }}
                 onSynthesizeAudio={(text, voice) => {
+                  const nextText = (text ?? voiceText ?? '').trim();
+                  const nextVoice = voice || voiceVoice;
                   if (text) setVoiceText(text);
                   if (voice) setVoiceVoice(voice);
-                  setAudioClips(prev => prev.map(c => (c.id === 'clip-voiceover-1'
-                    ? { ...c, text: text || c.text, voiceId: voice || c.voiceId, title: `Voiceover (${voice || c.voiceId})` }
-                    : c)));
-                  showToast(`Synced voiceover dialogue track (${voice || voiceVoice})`, 'success');
+                  if (nextText) {
+                    upsertVoiceoverClip(nextText, nextVoice);
+                  }
+                  showToast(`Synced voiceover dialogue track (${nextVoice})`, 'success');
                 }}
                 audioTrack={audioTrack}
                 onSelectAudioTrack={(track) => {

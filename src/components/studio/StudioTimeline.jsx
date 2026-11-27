@@ -146,10 +146,13 @@ export default function StudioTimeline({
   const resolvedAudioClips = useMemo(() => {
     if (Array.isArray(audioClips)) return audioClips;
     if (Array.isArray(localAudioClips)) return localAudioClips;
+    if (!audioTrack?.url && !String(voiceText || '').trim()) {
+      return [];
+    }
     return [{
       id: 'standalone-audio-1',
       kind: audioTrack?.url ? (audioTrack.kind || 'upload') : 'tts',
-      title: audioTrack?.title || (voiceText ? `Voiceover (${voiceVoice})` : 'Voiceover Track'),
+      title: audioTrack?.title || `Voiceover (${voiceVoice})`,
       text: voiceText,
       voiceId: voiceVoice,
       url: audioTrack?.url || null,
