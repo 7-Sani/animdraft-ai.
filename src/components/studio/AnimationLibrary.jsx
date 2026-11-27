@@ -1,10 +1,12 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import AnimationFilters from './AnimationFilters';
 import AnimationCard from './AnimationCard';
-import { 
+import {
   AUTODRAFT_ANIMATIONS,
   AUTODRAFT_FRONT_ANIMATIONS,
-  getAnimationCategory, 
+  ANIMATION_TRACK_TYPES,
+  getAnimationCategory,
+  getAnimationTrackType,
   searchAnimationMatches,
   getAnimationMotionType
 } from '../../data/autodraftAnimations';
@@ -12,7 +14,8 @@ import { ANIMAL_ANIMATIONS } from '../../data/animationSystem';
 import { CHARACTERS_DATA } from '../../data/charactersData';
 import { getLocalCharacterPortraitUrl, isAnimalCharacter } from '../../utils/spineConverter';
 import { hasDedicatedFrontRig, resolveSupportedPose } from '../../utils/sceneAnimationMath';
-import { Search, X, Check, Footprints, MessageSquare, Swords, Music, Smile, Activity } from 'lucide-react';
+import ActorLayerControls from './ActorLayerControls';
+import { Search, X, Check, Layers, Hand, Footprints, Smile, Activity, MessageSquare, Swords, Music } from 'lucide-react';
 
 const ANIM_FILTER_TABS = [
   { id: 'All', label: 'All (394)' },
@@ -34,11 +37,14 @@ export default function AnimationLibrary({
   actors = [],
   activeActorId = null,
   onSelectActor,
-  onRemoveActor
+  onUpdateActor,
+  onRemoveActor,
+  libraryTrackRequest = null
 }) {
   const [viewMode, setViewMode] = useState(character ? 'animations' : 'characters'); // 'animations' or 'characters'
   const [charPickMode, setCharPickMode] = useState('add'); // 'add' | 'replace'
   const [animCategory, setAnimCategory] = useState('All');
+  const [animTrackRole, setAnimTrackRole] = useState('all'); // 'all' | 'full_body' | 'hand_part' | 'leg_part' | 'expression'
   const [animSearch, setAnimSearch] = useState('');
   const [charSearch, setCharSearch] = useState('');
   const [charCategory, setCharCategory] = useState('All');
@@ -47,6 +53,18 @@ export default function AnimationLibrary({
   const isAnimal = isAnimalCharacter(character);
   const activePose = resolveSupportedPose(character, selectedAngle);
   const isFrontView = !isAnimal && activePose === 'front' && hasDedicatedFrontRig(character);
+  const activeActorObj = useMemo(
+    () => actors.find((a) => a.uid === activeActorId) || actors[0] || null,
+    [actors, activeActorId]
+  );
+
+  useEffect(() => {
+    if (libraryTrackRequest?.role) {
+      setViewMode('animations');
+      setAnimTrackRole(libraryTrackRequest.role);
+      setAnimCategory('All');
+    }
+  }, [libraryTrackRequest]);
 
   // Switch automatically between character picker and animation list when active stage actor changes
   useEffect(() => {
@@ -56,6 +74,7 @@ export default function AnimationLibrary({
     } else if (nextKey !== prevActorKeyRef.current) {
       setViewMode('animations');
       setAnimCategory('All');
+      setAnimTrackRole('all');
     }
     prevActorKeyRef.current = nextKey;
   }, [activeActorId, character?.id]);
@@ -67,8 +86,29 @@ export default function AnimationLibrary({
     return AUTODRAFT_ANIMATIONS;
   }, [isAnimal, isFrontView]);
 
+  const trackRoleCounts = useMemo(() => {
+    const counts = { all: poseBaseAnimations.length, full_body: 0, hand_part: 0, leg_part: 0, expression: 0 };
+    if (isAnimal) {
+      counts.full_body = poseBaseAnimations.length;
+      return counts;
+    }
+    for (const item of poseBaseAnimations) {
+      const title = typeof item === 'string' ? item : (item.id || item.name || '');
+      const role = getAnimationTrackType(title);
+      if (counts[role] !== undefined) counts[role] += 1;
+    }
+    return counts;
+  }, [poseBaseAnimations, isAnimal]);
+
   const filteredAnimations = useMemo(() => {
     let list = poseBaseAnimations;
+
+    if (!isAnimal && animTrackRole !== 'all') {
+      list = list.filter((item) => {
+        const title = typeof item === 'string' ? item : (item.id || item.name || '');
+        return getAnimationTrackType(title) === animTrackRole;
+      });
+    }
 
     if (animCategory !== 'All') {
       list = list.filter(item => {
@@ -88,7 +128,7 @@ export default function AnimationLibrary({
     }
 
     return list;
-  }, [poseBaseAnimations, animCategory, animSearch]);
+  }, [poseBaseAnimations, isAnimal, animTrackRole, animCategory, animSearch]);
 
   // 2. Filtered AutoDraft Characters
   const filteredCharacters = useMemo(() => {
@@ -153,6 +193,72 @@ export default function AnimationLibrary({
             onRemoveActor={onRemoveActor}
           />
 
+          {/* AutoDraft Custom Anim Controls Strip (Stacked Body + Hands + Legs + Face + Speaking + Blink) */}
+          {activeActorObj && onUpdateActor && (
+            <div style={{ padding: '8px 12px 4px 12px', flexShrink: 0 }}>
+              <ActorLayerControls
+                variant="compact"
+                actor={activeActorObj}
+                onUpdateActor={onUpdateActor}
+                onBrowseLayer={(role) => setAnimTrackRole(role || 'all')}
+              />
+            </div>
+          )}
+
+          {/* Track Layer Role Switcher (Full Body vs Hands vs Legs vs Facial Expressions) */}
+          {!isAnimal && (
+            <div
+              data-testid="animation-track-tabs"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '5px',
+                padding: '6px 14px',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                flexShrink: 0,
+                backgroundColor: 'rgba(255,255,255,0.015)'
+              }}
+            >
+              {[
+                { id: 'all', label: `All (${trackRoleCounts.all})`, icon: Layers },
+                { id: 'full_body', label: `Body (${trackRoleCounts.full_body})`, icon: Activity },
+                { id: 'hand_part', label: `Hands (${trackRoleCounts.hand_part})`, icon: Hand },
+                { id: 'leg_part', label: `Legs (${trackRoleCounts.leg_part})`, icon: Footprints },
+                { id: 'expression', label: `Facial (${trackRoleCounts.expression})`, icon: Smile }
+              ].map(({ id, label, icon: Icon }) => {
+                const isSel = animTrackRole === id;
+                const trackMeta = ANIMATION_TRACK_TYPES.find((t) => t.id === id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    data-testid={`track-role-tab-${id}`}
+                    onClick={() => setAnimTrackRole(id)}
+                    title={trackMeta?.label || label}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      padding: '4px 8px',
+                      borderRadius: '7px',
+                      border: isSel ? '1px solid rgba(96, 165, 250, 0.7)' : '1px solid rgba(255, 255, 255, 0.08)',
+                      backgroundColor: isSel ? 'rgba(66, 133, 244, 0.24)' : 'rgba(255, 255, 255, 0.04)',
+                      color: isSel ? '#dbeafe' : 'rgba(255, 255, 255, 0.72)',
+                      fontSize: '0.67rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Icon size={11} />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {/* Quick Category Filter Strip */}
           <div style={{
             display: 'flex',
@@ -169,7 +275,7 @@ export default function AnimationLibrary({
               const isSelected = animCategory === tab.id;
               const Icon = tab.icon;
               const tabLabel = tab.id === 'All'
-                ? `All (${poseBaseAnimations.length})`
+                ? 'All Themes'
                 : tab.label;
               return (
                 <button
@@ -215,8 +321,15 @@ export default function AnimationLibrary({
           }}>
             {filteredAnimations.map((animItem) => {
               const rawTitle = typeof animItem === 'string' ? animItem : (animItem.id || animItem.name || '');
+              const normRaw = rawTitle.replace(/[\s_]/g, '').toLowerCase();
               const activeTitle = typeof activeAnimation === 'string' ? activeAnimation : (activeAnimation?.id || activeAnimation?.name || '');
-              const isSelected = activeTitle.replace(/[\s_]/g, '').toLowerCase() === rawTitle.replace(/[\s_]/g, '').toLowerCase();
+              const activeSet = [
+                activeTitle,
+                activeActorObj?.handAnimation,
+                activeActorObj?.legAnimation,
+                activeActorObj?.expressionAnimation
+              ].filter(Boolean).map((s) => String(s).replace(/[\s_]/g, '').toLowerCase());
+              const isSelected = activeSet.includes(normRaw);
 
               return (
                 <AnimationCard

@@ -41,7 +41,9 @@ export default function EditorDrawer({
   actors = [],
   activeActorId = null,
   onSelectActor,
+  onUpdateActor,
   onRemoveActor,
+  libraryTrackRequest = null,
   // Background & Canvas Settings state
   currentBg,
   onSelectBg,
@@ -363,7 +365,9 @@ export default function EditorDrawer({
               actors={actors}
               activeActorId={activeActorId}
               onSelectActor={onSelectActor}
+              onUpdateActor={onUpdateActor}
               onRemoveActor={onRemoveActor}
+              libraryTrackRequest={libraryTrackRequest}
             />
           </div>
         )}

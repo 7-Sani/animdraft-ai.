@@ -406,12 +406,17 @@ export default function SpineCanvasActor({
     };
   }, []);
 
+  const tracksKey = Array.isArray(tracks)
+    ? tracks.map((t) => (t ? `${t.track}:${t.name}:${t.loop !== false ? '1' : '0'}` : '')).join('|')
+    : '';
+
   // 2. Apply animation changes (single-track smart layering OR multi-track array)
   useEffect(() => {
     const rt = runtimeRef.current;
     if (status !== 'ready' || !rt) return;
 
     const { skeletonData, skeletonJson, skeleton, state, bundle, sharedBank, fallbackHumanBank } = rt;
+    const currentlyPlaying = livePropsRef.current.isPlaying;
 
     const resolveAndRead = (reqAnim) => {
       const resolved = resolveAnimationKey(
@@ -430,9 +435,10 @@ export default function SpineCanvasActor({
 
     try {
       if (Array.isArray(tracks) && tracks.length > 0) {
-        // Multi-track playground mode
+        // Multi-track composition mode (Base 0 + Hands 1 + Legs 2 + Face 3 + Speaking 4 + Blink 5)
         const activeTrackIndices = new Set();
-        const isPaused = !livePropsRef.current.isPlaying;
+        const isPaused = !currentlyPlaying;
+        let tracksDirty = false;
         for (const tr of tracks) {
           if (!tr || !tr.name || tr.name === 'None') continue;
           const animObj = resolveAndRead(tr.name);
@@ -448,6 +454,7 @@ export default function SpineCanvasActor({
             }
             const entry = state.setAnimation(tr.track, animObj.name, wantLoop);
             entry.mixDuration = isPaused ? 0 : 0.14;
+            tracksDirty = true;
           } else {
             currentEntry.loop = wantLoop;
           }
@@ -465,6 +472,7 @@ export default function SpineCanvasActor({
         }
         const t0 = state.getCurrent(0);
         if (t0 && onAnimationDuration) onAnimationDuration(t0.animation.duration || 2.5);
+        if (!tracksDirty && !clearedAny) return;
       } else {
         // Studio / Modal single selection mode with intelligent partial-track support
         const animObj = resolveAndRead(animation || 'Idle');
@@ -522,7 +530,7 @@ export default function SpineCanvasActor({
       rt.lastScrub = null;
 
       // Immediately pose a frame so paused previews reflect the newly chosen pose!
-      if (!livePropsRef.current.isPlaying) {
+      if (!currentlyPlaying) {
         const scrub = livePropsRef.current.scrubTime;
         const curr0 = state.getCurrent(0);
         const dur = curr0?.animation?.duration || 2.0;
@@ -541,7 +549,7 @@ export default function SpineCanvasActor({
     } catch (err) {
       console.error('Spine animation apply error:', err);
     }
-  }, [status, animation, tracks, isLooping]);
+  }, [status, animation, tracksKey, isLooping]);
 
   // 3. Dedicated requestAnimationFrame WebGL render loop
   useEffect(() => {

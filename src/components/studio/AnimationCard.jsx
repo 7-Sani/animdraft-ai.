@@ -19,11 +19,16 @@ import { isAnimalCharacter } from '../../utils/spineConverter';
 export function getAnimationCategoryInfo(animName) {
   const cat = getAnimationCategory(animName);
   const track = getAnimationTrackType(animName);
+  const explicitTrackLabel =
+    track === 'hand_part' ? 'Hands' :
+    track === 'leg_part' ? 'Legs' :
+    track === 'expression' ? 'Face' :
+    null;
 
   if (cat === 'Locomotion & Walking') {
     return {
       category: 'Locomotion',
-      trackLabel: track === 'leg_part' ? 'Legs' : 'Full',
+      trackLabel: explicitTrackLabel || 'Full',
       color: '#3b82f6',
       bg: 'rgba(59, 130, 246, 0.15)',
       Icon: Footprints,
@@ -33,7 +38,7 @@ export function getAnimationCategoryInfo(animName) {
   if (cat === 'Dialogue & LipSync') {
     return {
       category: 'LipSync & Talk',
-      trackLabel: 'Speech',
+      trackLabel: explicitTrackLabel || 'Speech',
       color: '#10b981',
       bg: 'rgba(16, 185, 129, 0.15)',
       Icon: MessageSquare,
@@ -43,7 +48,7 @@ export function getAnimationCategoryInfo(animName) {
   if (cat === 'Action & Combat') {
     return {
       category: 'Action & Combat',
-      trackLabel: 'Combat',
+      trackLabel: explicitTrackLabel || 'Combat',
       color: '#ef4444',
       bg: 'rgba(239, 68, 68, 0.15)',
       Icon: Swords,
@@ -53,7 +58,7 @@ export function getAnimationCategoryInfo(animName) {
   if (cat === 'Dance & Celebration') {
     return {
       category: 'Dance & Cheer',
-      trackLabel: 'Dance',
+      trackLabel: explicitTrackLabel || 'Dance',
       color: '#ec4899',
       bg: 'rgba(236, 72, 153, 0.15)',
       Icon: Music,
@@ -63,7 +68,7 @@ export function getAnimationCategoryInfo(animName) {
   if (cat === 'Emotions & Expressions') {
     return {
       category: 'Emotions',
-      trackLabel: track === 'expression' ? 'Face' : 'Emotion',
+      trackLabel: explicitTrackLabel || 'Emotion',
       color: '#f59e0b',
       bg: 'rgba(245, 158, 11, 0.15)',
       Icon: Smile,
@@ -72,7 +77,7 @@ export function getAnimationCategoryInfo(animName) {
   }
   return {
     category: 'Daily Gestures',
-    trackLabel: track === 'hand_part' ? 'Hands' : 'Pose',
+    trackLabel: explicitTrackLabel || 'Pose',
     color: '#8b5cf6',
     bg: 'rgba(139, 92, 246, 0.15)',
     Icon: Activity,

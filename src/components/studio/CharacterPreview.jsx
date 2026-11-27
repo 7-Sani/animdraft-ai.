@@ -17,11 +17,15 @@ import {
   Maximize2,
   Plus,
   Route,
-  Camera
+  Camera,
+  Mic,
+  MicOff,
+  Sliders
 } from 'lucide-react';
 import { getAutodraftAnimationThumbnail, getAnimationMotionType, getAnimationTrackType } from '../../data/autodraftAnimations';
 import SpineCanvasActor from './SpineCanvasActor';
 import { getLocalCharacterPortraitUrl } from '../../utils/spineConverter';
+import { buildActorSpineTracks, formatAnimLabel, getActorFilterCss } from '../../utils/actorLayerUtils';
 import {
   evaluateMotionPath,
   evaluateCameraFrame,
@@ -119,7 +123,9 @@ export default function CharacterPreview({
   onTogglePathMode,
   onToggleMotionPath,
   onApplyMotionPathPreset,
-  onAngleChange
+  onAngleChange,
+  onActorSkeletonReady,
+  onOpenActorControls
 }) {
   const [localShowGrid, setLocalShowGrid] = useState(false);
   const showGrid = typeof showGridProp === 'boolean' ? showGridProp : localShowGrid;
@@ -1160,7 +1166,13 @@ export default function CharacterPreview({
             const actorPoses = getCharacterAvailablePoses(actor.character);
             const angleCss3D = getCharacterAngleTransform(actAngle, hasDedicatedFrontRig(actor.character));
 
-            const isPartialLayerAnim = getAnimationTrackType(actAnimTitle) !== 'full';
+            const actorTracks = buildActorSpineTracks(actor, actLoop);
+            const hasLayeredParts = Boolean(
+              actor.handAnimation || actor.legAnimation || actor.expressionAnimation || actor.isSpeaking || actor.customBundle
+            );
+            const isPartialLayerAnim = getAnimationTrackType(actAnimTitle) !== 'full_body' || hasLayeredParts;
+            const actorFilterCss = getActorFilterCss(actor, actShadow);
+            const actBlendMode = actor.blendMode || 'normal';
 
             const getPerActorImage = () => {
               const charObj = actor.character;
@@ -1208,7 +1220,8 @@ export default function CharacterPreview({
                     transformOrigin: 'bottom center',
                     cursor: actor.locked ? 'not-allowed' : isDraggingChar ? 'grabbing' : 'grab',
                     touchAction: 'none',
-                    filter: actShadow ? 'drop-shadow(0 14px 28px rgba(0,0,0,0.65))' : 'none',
+                    filter: actorFilterCss,
+                    mixBlendMode: actBlendMode,
                     opacity: actOpacity / 100,
                     transition: isDraggingChar || isRotating || isResizingChar || pathEval.active ? 'none' : 'bottom 0.1s ease, left 0.1s ease, transform 0.1s ease',
                     display: 'flex',
@@ -1294,7 +1307,9 @@ export default function CharacterPreview({
                     ) : (
                       <SpineCanvasActor
                         character={actor.character}
+                        customBundle={actor.customBundle || null}
                         animation={actAnimTitle}
+                        tracks={actorTracks}
                         angle={actAngle}
                         isPlaying={isPlaying}
                         playbackSpeed={actSpeed}
@@ -1302,15 +1317,20 @@ export default function CharacterPreview({
                         scrubTime={!isPlaying ? currentTime : null}
                         height={actScale}
                         renderScale={camLiveScale}
+                        drawBones={Boolean(actor.drawBones)}
+                        hiddenSlots={actor.hiddenSlots || null}
+                        onSkeletonReady={(meta) => onActorSkeletonReady && onActorSkeletonReady(actor.uid, meta)}
                       />
                     )}
                   </div>
 
                   {/* Floating Quick Action Pill above Active Actor */}
-                  {isActive && (
+                  {isActive && (() => {
+                    const pinPillInsideTop = (baseStageBox.height > 0 && (baseStageBox.height < 280 || actScale > baseStageBox.height * 0.68)) || actY > 28;
+                    return (
                     <div className="atd-actor-pill" style={{
                       position: 'absolute',
-                      top: '-42px',
+                      top: pinPillInsideTop ? '6px' : '-42px',
                       left: '50%',
                       transform: `translateX(-50%) ${actFlip ? 'scaleX(-1)' : 'scaleX(1)'}`,
                       backgroundColor: 'rgba(17, 18, 21, 0.94)',
@@ -1404,6 +1424,41 @@ export default function CharacterPreview({
                           {actorPoses.find(p => p.pose === actAngle)?.label || '3/4 FRONT'}
                         </button>
                       )}
+                      {onUpdateActor && actor.uid !== 'primary-actor' && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onUpdateActor(actor.uid, { isSpeaking: !actor.isSpeaking });
+                          }}
+                          title={actor.isSpeaking ? 'Speaking: YES (Click to mute lip-sync)' : 'Speaking: NO (Click to enable lip-sync)'}
+                          style={{
+                            background: actor.isSpeaking ? 'rgba(16, 185, 129, 0.24)' : 'none',
+                            border: actor.isSpeaking ? '1px solid rgba(52, 211, 153, 0.5)' : 'none',
+                            borderRadius: '5px',
+                            color: actor.isSpeaking ? '#6ee7b7' : 'rgba(255,255,255,0.65)',
+                            cursor: 'pointer',
+                            padding: '2px 4px',
+                            display: 'flex',
+                            alignItems: 'center'
+                          }}
+                        >
+                          {actor.isSpeaking ? <Mic size={12} /> : <MicOff size={12} />}
+                        </button>
+                      )}
+                      {onOpenActorControls && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenActorControls();
+                          }}
+                          title="Open Character Custom Controls (Hands, Legs, Face, Blend, Slots)"
+                          style={{ background: 'none', border: 'none', color: '#93c5fd', cursor: 'pointer', padding: '2px', display: 'flex' }}
+                        >
+                          <Sliders size={12} />
+                        </button>
+                      )}
                       {onDuplicateActor && actor.uid !== 'primary-actor' && (
                         <button
                           type="button"
@@ -1425,10 +1480,16 @@ export default function CharacterPreview({
                         </button>
                       )}
                       <span style={{ fontSize: '0.68rem', color: '#4ade80', fontWeight: 700, paddingLeft: '6px', borderLeft: '1px solid rgba(255,255,255,0.1)' }}>
-                        {actor.animation?.name || actAnimTitle || 'Idle'}
+                        {[
+                          actor.animation?.name || formatAnimLabel(actAnimTitle) || 'Idle',
+                          actor.handAnimation ? '+Hands' : null,
+                          actor.legAnimation ? '+Legs' : null,
+                          actor.expressionAnimation ? '+Face' : null
+                        ].filter(Boolean).join(' ')}
                       </span>
                     </div>
-                  )}
+                    );
+                  })()}
                 </div>
               </React.Fragment>
             );

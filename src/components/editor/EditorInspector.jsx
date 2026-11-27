@@ -21,7 +21,10 @@ import {
   Box,
   Route,
   Camera,
-  Upload
+  Upload,
+  Sparkles,
+  Blend,
+  Activity
 } from 'lucide-react';
 import {
   CAMERA_SHOT_PRESETS,
@@ -31,6 +34,13 @@ import {
   getCharacterAllSixViews,
   resolveSupportedPose
 } from '../../utils/sceneAnimationMath';
+import {
+  BLEND_MODE_OPTIONS,
+  CHARACTER_FILTER_PRESETS,
+  formatAnimLabel,
+  getActorBaseAnimKey
+} from '../../utils/actorLayerUtils';
+import ActorLayerControls from '../studio/ActorLayerControls';
 
 export default function EditorInspector({
   isOpen = true,
@@ -109,10 +119,14 @@ export default function EditorInspector({
   onApplyCameraShot,
   onApplyCameraAngle,
   onToggleMotionPath,
-  onApplyMotionPathPreset
+  onApplyMotionPathPreset,
+  actorSkeletonMeta = null,
+  onBrowseLayer = null,
+  showToast = null
 }) {
   const bgSectionRef = React.useRef(null);
   const bgUploadInputRef = React.useRef(null);
+  const customRigInputRef = React.useRef(null);
   const isBgSelected = activeLayerType === 'background';
 
   const handleResetBackground = () => {
@@ -544,7 +558,17 @@ export default function EditorInspector({
               );
             })()}
 
-            {/* SECTION 2: ACTIVE MOTION SPEED & LOOP */}
+            {/* SECTION 2: LAYERED ANIM CONTROLS (Base, Hands, Legs, Facial, Speaking, Blink) */}
+            {activeActorObj && onUpdateActor && (
+              <ActorLayerControls
+                variant="inspector"
+                actor={activeActorObj}
+                onUpdateActor={onUpdateActor}
+                onBrowseLayer={onBrowseLayer}
+              />
+            )}
+
+            {/* SECTION 2B: ACTIVE MOTION SPEED & LOOP */}
             <div className="atd-inspector-card">
               <span className="atd-inspector-title">
                 Motion, Speed &amp; Loop
@@ -561,7 +585,7 @@ export default function EditorInspector({
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#93c5fd' }}>
-                    {activeAnimation?.name || 'Idle'}
+                    {formatAnimLabel(getActorBaseAnimKey(activeActorObj)) || activeAnimation?.name || 'Idle'}
                   </span>
                   <span style={{ fontSize: '0.66rem', color: 'rgba(255,255,255,0.45)', fontFamily: 'monospace', fontVariantNumeric: 'tabular-nums' }}>
                     {activeAnimation?.duration || `${activeAnimation?.durationSec || 2.5}s`}
@@ -604,10 +628,11 @@ export default function EditorInspector({
               )}
             </div>
 
-            {/* SECTION 3: VISUAL APPEARANCE */}
-            <div className="atd-inspector-card">
-              <span className="atd-inspector-title">
-                Layer Appearance
+            {/* SECTION 3: VISUAL APPEARANCE, BLENDING & COLOR GRADING */}
+            <div className="atd-inspector-card" data-testid="inspector-appearance-card">
+              <span className="atd-inspector-title" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <Blend size={12} color="#60a5fa" />
+                Appearance &amp; Blending
               </span>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -625,6 +650,55 @@ export default function EditorInspector({
                 />
               </div>
 
+              {activeActorObj && onUpdateActor && (
+                <>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <span style={{ fontSize: '0.68rem', color: 'rgba(255, 255, 255, 0.65)', fontWeight: 700 }}>
+                      Blending Mode
+                    </span>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4px' }}>
+                      {BLEND_MODE_OPTIONS.map((bm) => {
+                        const isSel = (activeActorObj.blendMode || 'normal') === bm.id;
+                        return (
+                          <button
+                            key={bm.id}
+                            type="button"
+                            data-testid={`blend-mode-${bm.id}`}
+                            className={`atd-btn-tool ${isSel ? 'is-selected' : ''}`}
+                            onClick={() => onUpdateActor(activeActorObj.uid, { blendMode: bm.id })}
+                            style={{ height: '24px', padding: '0 6px', fontSize: '0.64rem', justifyContent: 'center' }}
+                          >
+                            {bm.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <span style={{ fontSize: '0.68rem', color: 'rgba(255, 255, 255, 0.65)', fontWeight: 700 }}>
+                      Scene Tone / Color Grade
+                    </span>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4px' }}>
+                      {CHARACTER_FILTER_PRESETS.map((preset) => {
+                        const isSel = (activeActorObj.colorPreset || 'none') === preset.id;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            className={`atd-btn-tool ${isSel ? 'is-primary' : ''}`}
+                            onClick={() => onUpdateActor(activeActorObj.uid, { colorPreset: preset.id })}
+                            style={{ height: '24px', padding: '0 6px', fontSize: '0.64rem', justifyContent: 'center' }}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+
               <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.73rem', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.78)' }}>
                 <span>Drop Shadow</span>
                 <input
@@ -635,6 +709,205 @@ export default function EditorInspector({
                 />
               </label>
             </div>
+
+            {/* SECTION 4: RIGGING, SKELETON BONES, ANATOMY SLOTS & CUSTOM SPINE */}
+            {activeActorObj && onUpdateActor && (() => {
+              const hiddenSlotList = Array.isArray(activeActorObj.hiddenSlots) ? activeActorObj.hiddenSlots : [];
+              const hiddenSet = new Set(hiddenSlotList.map((s) => String(s).toLowerCase()));
+              const rigSlots = Array.isArray(actorSkeletonMeta?.slots) ? actorSkeletonMeta.slots : [];
+              const boneCount = Array.isArray(actorSkeletonMeta?.bones) ? actorSkeletonMeta.bones.length : 0;
+
+              const toggleSlotVisibility = (slotId) => {
+                const lower = String(slotId).toLowerCase();
+                const exists = hiddenSlotList.some((s) => String(s).toLowerCase() === lower);
+                const nextHidden = exists
+                  ? hiddenSlotList.filter((s) => String(s).toLowerCase() !== lower)
+                  : [...hiddenSlotList, slotId];
+                onUpdateActor(activeActorObj.uid, { hiddenSlots: nextHidden });
+              };
+
+              const handleCustomRigFiles = async (e) => {
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0) return;
+                const atlasFile = files.find((f) => /\.atlas(\.txt)?$/i.test(f.name));
+                const jsonFile = files.find((f) => /\.json$/i.test(f.name));
+                const texFile = files.find((f) => /\.(png|webp|jpe?g)$/i.test(f.name));
+                if (!atlasFile || !jsonFile || !texFile) {
+                  if (showToast) showToast('Select all 3 Spine files together: .atlas, .json, and .png/.webp', 'warning');
+                  return;
+                }
+                try {
+                  const [atlasText, jsonText] = await Promise.all([atlasFile.text(), jsonFile.text()]);
+                  const jsonData = JSON.parse(jsonText);
+                  if (activeActorObj.customBundle?.textureUrl?.startsWith('blob:')) {
+                    URL.revokeObjectURL(activeActorObj.customBundle.textureUrl);
+                  }
+                  const textureUrl = URL.createObjectURL(texFile);
+                  const customAnims = Object.keys(jsonData?.animations || {});
+                  const defaultClip = customAnims.find((k) => /idle/i.test(k)) || customAnims[0] || 'Idle';
+                  onUpdateActor(activeActorObj.uid, {
+                    customBundle: {
+                      atlasText,
+                      jsonData,
+                      textureUrl,
+                      name: jsonFile.name.replace(/\.json$/i, ''),
+                      id: Date.now()
+                    },
+                    animation: {
+                      id: defaultClip,
+                      name: defaultClip.replace(/_/g, ' '),
+                      category: 'Custom Rig',
+                      durationSec: 2.5
+                    },
+                    handAnimation: null,
+                    legAnimation: null,
+                    expressionAnimation: null
+                  });
+                  if (showToast) showToast(`Loaded custom Spine rig (${jsonFile.name}) onto stage!`, 'success');
+                } catch (err) {
+                  console.error('Custom Spine import error:', err);
+                  if (showToast) showToast('Invalid Spine JSON or bundle files.', 'error');
+                }
+              };
+
+              return (
+                <div className="atd-inspector-card" data-testid="inspector-rig-slots-card">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+                    <span className="atd-inspector-title" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      <Activity size={12} color="#34d399" />
+                      Rig Bones &amp; Anatomy Slots
+                    </span>
+                    {boneCount > 0 && (
+                      <span style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.45)', fontWeight: 700 }}>
+                        {boneCount} bones
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Lock Actor + Show Bones Wireframe */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+                    <button
+                      type="button"
+                      data-testid="inspector-draw-bones-toggle"
+                      className={`atd-btn-tool ${activeActorObj.drawBones ? 'is-selected' : ''}`}
+                      onClick={() => onUpdateActor(activeActorObj.uid, { drawBones: !activeActorObj.drawBones })}
+                      style={{ justifyContent: 'space-between', padding: '0 8px', fontSize: '0.67rem' }}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        {activeActorObj.drawBones ? <Eye size={11} /> : <EyeOff size={11} />}
+                        <span>Rig Bones</span>
+                      </span>
+                      <span>{activeActorObj.drawBones ? 'ON' : 'OFF'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`atd-btn-tool ${activeActorObj.locked ? 'is-amber' : ''}`}
+                      onClick={() => onUpdateActor(activeActorObj.uid, { locked: !activeActorObj.locked })}
+                      style={{ justifyContent: 'space-between', padding: '0 8px', fontSize: '0.67rem' }}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        {activeActorObj.locked ? <Lock size={11} /> : <Unlock size={11} />}
+                        <span>Lock Pos</span>
+                      </span>
+                      <span>{activeActorObj.locked ? 'ON' : 'OFF'}</span>
+                    </button>
+                  </div>
+
+                  {/* Anatomy & Built-in Props Slot Visibility */}
+                  {rigSlots.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span style={{ fontSize: '0.67rem', color: 'rgba(255,255,255,0.65)', fontWeight: 700 }}>
+                          Slots &amp; Props ({rigSlots.length - hiddenSlotList.length}/{rigSlots.length})
+                        </span>
+                        {hiddenSlotList.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => onUpdateActor(activeActorObj.uid, { hiddenSlots: [] })}
+                            style={{ background: 'none', border: 'none', color: '#60a5fa', fontSize: '0.63rem', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                          >
+                            Show All
+                          </button>
+                        )}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', maxHeight: '112px', overflowY: 'auto', paddingRight: '2px' }}>
+                        {rigSlots.map((slot) => {
+                          const slotKey = slot.id || slot.name;
+                          const isHidden = hiddenSet.has(String(slotKey).toLowerCase());
+                          return (
+                            <button
+                              key={slotKey}
+                              type="button"
+                              onClick={() => toggleSlotVisibility(slotKey)}
+                              title={isHidden ? `Show slot ${slot.name || slotKey}` : `Hide slot ${slot.name || slotKey}`}
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '3px',
+                                padding: '2px 7px',
+                                borderRadius: '6px',
+                                border: isHidden ? '1px solid rgba(248, 113, 113, 0.35)' : '1px solid rgba(255, 255, 255, 0.1)',
+                                backgroundColor: isHidden ? 'rgba(239, 68, 68, 0.1)' : 'rgba(255, 255, 255, 0.04)',
+                                color: isHidden ? 'rgba(252, 165, 165, 0.75)' : 'rgba(255, 255, 255, 0.82)',
+                                fontSize: '0.63rem',
+                                fontWeight: 600,
+                                textDecoration: isHidden ? 'line-through' : 'none',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              {isHidden ? <EyeOff size={9} /> : <Eye size={9} />}
+                              <span>{slot.name || slotKey}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Per-Actor Custom Spine Rig Upload (.atlas + .json + .png/.webp) */}
+                  <input
+                    ref={customRigInputRef}
+                    type="file"
+                    multiple
+                    accept=".atlas,.txt,.json,image/png,image/webp,image/jpeg"
+                    onChange={handleCustomRigFiles}
+                    style={{ display: 'none' }}
+                  />
+                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                    <button
+                      type="button"
+                      className="atd-btn-tool"
+                      onClick={() => customRigInputRef.current?.click()}
+                      style={{ flex: 1, justifyContent: 'center', fontSize: '0.67rem' }}
+                      title="Upload .atlas + .json + .png/.webp Spine 2D character files"
+                    >
+                      <Upload size={11} />
+                      <span>{activeActorObj.customBundle ? 'Swap Custom Rig' : 'Upload Custom Rig'}</span>
+                    </button>
+                    {activeActorObj.customBundle && (
+                      <button
+                        type="button"
+                        className="atd-btn-tool is-ghost"
+                        onClick={() => {
+                          if (activeActorObj.customBundle?.textureUrl?.startsWith('blob:')) {
+                            URL.revokeObjectURL(activeActorObj.customBundle.textureUrl);
+                          }
+                          onUpdateActor(activeActorObj.uid, {
+                            customBundle: null,
+                            animation: { id: 'Idle', name: 'Idle', category: 'Daily Life & Gestures', durationSec: 2.5 }
+                          });
+                        }}
+                        style={{ padding: '0 8px', fontSize: '0.65rem', color: '#fca5a5' }}
+                      >
+                        Reset Rig
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
           </>
         )}
 

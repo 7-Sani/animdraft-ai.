@@ -15,6 +15,7 @@ import {
 import CharacterPanel from '../components/studio/CharacterPanel';
 import AnimationLibrary from '../components/studio/AnimationLibrary';
 import CharacterSelector from '../components/studio/CharacterSelector';
+import { getActorLayerPatchForAnimation } from '../utils/actorLayerUtils';
 import CharacterPreview from '../components/studio/CharacterPreview';
 import AnimationPlayer from '../components/studio/AnimationPlayer';
 import StudioTimeline from '../components/studio/StudioTimeline';
@@ -255,6 +256,17 @@ function createStageActor(char, opts = {}) {
       motionType: 'idle',
       durationSec: 2.5
     },
+    handAnimation: opts.handAnimation ?? null,
+    legAnimation: opts.legAnimation ?? null,
+    expressionAnimation: opts.expressionAnimation ?? null,
+    isSpeaking: opts.isSpeaking ?? false,
+    speakingStyle: opts.speakingStyle || 'Lipsing_Loop_No_Movement',
+    autoBlink: opts.autoBlink ?? true,
+    blendMode: opts.blendMode || 'normal',
+    colorPreset: opts.colorPreset || 'none',
+    hiddenSlots: opts.hiddenSlots ?? [],
+    drawBones: opts.drawBones ?? false,
+    customBundle: opts.customBundle ?? null,
     angle: opts.angle || 'front-side',
     scale: opts.scale ?? 250,
     x: opts.x ?? 50,
@@ -480,6 +492,23 @@ export default function StudioPage() {
   // Scene Camera Framing & Camera Angle State (Frame A -> Frame B + Shot Angles)
   const [cameraState, setCameraState] = useState(() => ({ ...DEFAULT_CAMERA_STATE }));
   const [isPathMode, setIsPathMode] = useState(false);
+
+  // Per-Actor Spine Skeleton Metadata (Bones & Slots) & Layer Browse Request
+  const [actorSkeletonMetaByUid, setActorSkeletonMetaByUid] = useState({});
+  const [libraryTrackRequest, setLibraryTrackRequest] = useState(null);
+
+  const handleActorSkeletonReady = useCallback((uid, meta) => {
+    if (!uid || !meta) return;
+    setActorSkeletonMetaByUid((prev) => ({ ...prev, [uid]: meta }));
+  }, []);
+
+  const handleBrowseActorLayer = useCallback((role) => {
+    setLibraryTrackRequest({ role: role || 'all', nonce: Date.now() });
+    setActiveDockPanel('characters');
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setIsInspectorOpen(false);
+    }
+  }, []);
 
   const handleResetBg = useCallback(() => {
     setBgFit('cover');
@@ -1483,22 +1512,32 @@ export default function StudioPage() {
     pushHistorySnapshot(next, newActor.uid);
   };
 
-  // Animation selection handler: activates animation on currently selected actor
+  // Animation selection handler: stacks partial tracks (Hands/Legs/Facial) or swaps Base body cleanly
   const handleSelectAnimation = (anim) => {
     const safeAnim = typeof anim === 'string'
       ? { id: anim, name: anim.replace(/_/g, ' '), category: 'Action', durationSec: 3.0 }
       : (anim || { id: 'Idle', name: 'Idle', category: 'Daily Life & Gestures', durationSec: 2.5 });
     const displayName = safeAnim.name || safeAnim.id || 'Idle';
-    setCharAction(displayName);
+    const { trackType, patch } = getActorLayerPatchForAnimation(safeAnim);
+
+    if (trackType === 'full_body') {
+      setCharAction(displayName);
+    }
     startPreviewPlayback();
     if (resolvedActiveActorId) {
       const next = stageActors.map(a =>
-        a.uid === resolvedActiveActorId ? { ...a, animation: safeAnim } : a
+        a.uid === resolvedActiveActorId ? { ...a, ...patch } : a
       );
       setStageActors(next);
       pushHistorySnapshot(next, resolvedActiveActorId);
     }
-    showToast(`Applied "${displayName}" to ${selectedCharPreset?.name || 'Actor'}!`, 'info');
+
+    const layerToastPrefix =
+      trackType === 'hand_part' ? 'Stacked Hand Layer' :
+      trackType === 'leg_part' ? 'Stacked Leg Layer' :
+      trackType === 'expression' ? 'Stacked Facial Expression' :
+      'Applied';
+    showToast(`${layerToastPrefix} "${displayName}" to ${selectedCharPreset?.name || 'Actor'}!`, 'info');
   };
 
   // Handle URL query parameters on mount
@@ -1833,7 +1872,9 @@ export default function StudioPage() {
                 actors={stageActors}
                 activeActorId={resolvedActiveActorId}
                 onSelectActor={(uid) => { setActiveActorId(uid); setActivePropId(null); setActiveTextId(null); setActiveLayerType('actor'); }}
+                onUpdateActor={updateActorByUid}
                 onRemoveActor={handleRemoveActor}
+                libraryTrackRequest={libraryTrackRequest}
                 currentBg={currentBg}
                 onSelectBg={setCurrentBg}
                 aspectRatio={aspectRatio}
@@ -1956,6 +1997,14 @@ export default function StudioPage() {
                 onToggleMotionPath={handleToggleMotionPathForTarget}
                 onApplyMotionPathPreset={handleApplyMotionPathPreset}
                 onAngleChange={setStudioCharAngle}
+                onActorSkeletonReady={handleActorSkeletonReady}
+                onOpenActorControls={() => {
+                  setActiveLayerType('actor');
+                  setIsInspectorOpen(true);
+                  if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+                    setActiveDockPanel(null);
+                  }
+                }}
               />
             </div>
           )}
@@ -2065,6 +2114,14 @@ export default function StudioPage() {
                 onToggleMotionPath={handleToggleMotionPathForTarget}
                 onApplyMotionPathPreset={handleApplyMotionPathPreset}
                 onAngleChange={setStudioCharAngle}
+                onActorSkeletonReady={handleActorSkeletonReady}
+                onOpenActorControls={() => {
+                  setActiveLayerType('actor');
+                  setIsInspectorOpen(true);
+                  if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+                    setActiveDockPanel(null);
+                  }
+                }}
               />
             </div>
 
@@ -2279,6 +2336,9 @@ export default function StudioPage() {
             onApplyCameraAngle={handleApplyCameraAngle}
             onToggleMotionPath={handleToggleMotionPathForTarget}
             onApplyMotionPathPreset={handleApplyMotionPathPreset}
+            actorSkeletonMeta={actorSkeletonMetaByUid[resolvedActiveActorId] || null}
+            onBrowseLayer={handleBrowseActorLayer}
+            showToast={showToast}
           />
 
         </div>

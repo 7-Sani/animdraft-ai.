@@ -464,7 +464,13 @@ export default function StudioTimeline({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', minWidth: 0 }}>
                   <Film size={12} color="#60a5fa" />
                   <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#93c5fd', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {rowAnimName} ({act.animation?.durationSec || 2.5}s loop)
+                    {[
+                      rowAnimName,
+                      act.handAnimation ? '+Hands' : null,
+                      act.legAnimation ? '+Legs' : null,
+                      act.expressionAnimation ? '+Face' : null,
+                      act.isSpeaking ? 'Speaking' : null
+                    ].filter(Boolean).join(' • ')} ({act.animation?.durationSec || 2.5}s loop)
                   </span>
                 </div>
                 <span className="atd-hide-mobile" style={{ fontSize: '0.58rem', fontWeight: 700, color: 'rgba(147, 197, 253, 0.7)', backgroundColor: 'rgba(66,133,244,0.3)', padding: '1px 5px', borderRadius: '4px', whiteSpace: 'nowrap', flexShrink: 0 }}>
